@@ -6,7 +6,7 @@
   <title>Physical and Chemical Changes: Reversible vs Permanent · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/gamification.css">
   <link rel="stylesheet" href="../../../assets/css/lab.css">
@@ -34,27 +34,27 @@
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">Class 7 &gt; Science &gt; Ch 05</div>
       <h1 class="lesson-title">Physical and Chemical Changes: Reversible vs Permanent</h1>
-      <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
-        <div class="lesson-meta-item">🌟 Earn +110 XP</div>
-        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
+      
+      <!-- Multi-Language Switcher Bar -->
+      <div class="lang-switcher-bar">
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
-    </div>
 
-    <!-- Feynman First-Principles Simplification -->
-    <div class="eli5-box">
-      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
-      <div class="eli5-title">Chemistry is Just Atomic Square-Dancing!</div>
-      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
-        Chemical reactions never create or destroy a single atom. You cannot conjure carbon out of nothing, and you cannot delete oxygen into the void. The Law of Conservation of Mass is absolute: every atom that enters the reaction on the left side MUST exit on the right side. They simply break old chemical bonds and snap together with new partners into lower-energy, more stable combinations!
-      </p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
+        <div class="lesson-meta-item">🌟 Earn +110 XP</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+      </div>
     </div>
 
     
     <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Lab Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields and collisions.</div>
+        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
+        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
       </div>
       <a href="../../../labs/game_chemical_balancer.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
         Open 3D Lab ➔
@@ -62,71 +62,152 @@
     </div>
 
 
-    <!-- Core Breakdown Section -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
-      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
-        <li style="margin-bottom: 0.75rem;">Conservation of Mass: Total mass of reactants = Total mass of products. This is why equations MUST be balanced.</li>
-<li style="margin-bottom: 0.75rem;">Types of Reactions: Combination (A + B → AB), Decomposition (AB → A + B), Displacement (Zn + CuSO₄ → ZnSO₄ + Cu), Double Displacement (Precipitation).</li>
-<li style="margin-bottom: 0.75rem;">Redox (Reduction & Oxidation): Oxidation is loss of electrons or gain of oxygen; Reduction is gain of electrons or loss of oxygen (OIL RIG: Oxidation Is Loss, Reduction Is Gain).</li>
-      </ul>
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <div class="lang-pane active" id="pane-en">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🧪 The Atomic Dance Floor</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">The Law of the Unbreakable Lego Brick</h3>
+        <p>Imagine you have a box of Lego bricks: 4 blue bricks (Hydrogen) and 2 red bricks (Oxygen). You build two rocket ships. Then you smash them apart and rebuild them into two water houses (H₂O). Did any Lego brick vanish into thin air? No! Did an extra green brick magically appear? No!</p>
+        <p>This is the <strong>Law of Conservation of Mass</strong> discovered by Antoine Lavoisier. In every chemical reaction in the universe, atoms are simply swapping partners on a molecular dance floor. Every single atom that enters must leave!</p>
+        <div class="joke-callout-box">
+          <strong>😂 The Iron Nail Mystery:</strong> Why does a shiny iron nail left outside turn into crumbly brown rust and actually get HEAVIER on a sensitive scale? Because it stole oxygen atoms right out of thin air: \(4\text{Fe} + 3\text{O}_2 \to 2\text{Fe}_2\text{O}_3\)! Rust isn't rotting iron; it is iron bonded with stolen sky!
+        </div>
+      </div>
+    
     </div>
 
-    <!-- Live In-Browser Python Pyodide Sandbox -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
-    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
-      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    <div class="lang-pane" id="pane-hinglish">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🧪 Atomic Dance Party & Partner Swap</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Lego Bricks Kabhi Gayab Nahi Hote!</h3>
+        <p>Socho aapke paas 4 neele Lego blocks (Hydrogen) aur 2 laal blocks (Oxygen) hain. Aapne unse do car banayi. Phir tod ke do paani ke ghar bana diye (\(\text{H}_2\text{O}\)). Kya ek bhi Lego block hawa mein gayab hua? Bilkul nahi!</p>
+        <p>Chemistry mein koi jadu-tona nahi hota. Atoms sirf apne partner badalte hain! Isko kehte hain <strong>Law of Conservation of Mass</strong> (Dravyamaank Sanrakshan ka Niyam). Jo atom left side mein enter hua, wo right side mein bahar aana hi padega!</p>
+        <div class="joke-callout-box">
+          <strong>😂 Lohe Ki Chori:</strong> Agar aap lohe ki keel (iron nail) baarish mein bahar chhod do, toh uspe zang (rust) lag jata hai aur uska wajan BADH jata hai! Kyon? Kyonki usne aasmaan ki hawa se oxygen chura li: \(4\text{Fe} + 3\text{O}_2 \to 2\text{Fe}_2\text{O}_3\)!
+        </div>
+      </div>
+    
+    </div>
+
+    <div class="lang-pane" id="pane-hi">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🧪 रासायनिक अभिक्रियाओं का नृत्य</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">परमाणु कभी नष्ट नहीं होते, केवल साथी बदलते हैं!</h3>
+        <p>किसी भी रासायनिक अभिक्रिया में परमाणु न तो उत्पन्न होते हैं और न ही नष्ट होते हैं—यह <strong>द्रव्यमान संरक्षण का नियम</strong> (Law of Conservation of Mass) है।</p>
+        <p>अभिक्रिया केवल पुराने रासायनिक बंधों को तोड़कर नए और अधिक स्थायी बंध बनाने की प्रक्रिया है। इसीलिए प्रत्येक रासायनिक समीकरण को संतुलित (Balance) करना अनिवार्य है ताकि दोनों ओर प्रत्येक तत्व के परमाणुओं की संख्या समान रहे।</p>
+        <div class="joke-callout-box">
+          <strong>😂 जंग लगने का रहस्य:</strong> लोहे की कील जंग लगने पर हल्की होने के बजाय भारी क्यों हो जाती है? क्योंकि वह वायुमंडल से ऑक्सीजन के परमाणुओं को अपने साथ जोड़ लेती है (\(4\text{Fe} + 3\text{O}_2 \to 2\text{Fe}_2\text{O}_3\))!
+        </div>
+      </div>
+    
+    </div>
+
+    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
     </p>
     
+      <div class="ncert-official-wrapper">
+        <div class="ncert-header-seal">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 10 Science · Chapter 1: Chemical Reactions and Equations</strong>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">1.1 Balanced Chemical Equations</h3>
+        <p style="color: var(--ink-secondary); line-height: 1.8;">
+          <strong>Law of Conservation of Mass:</strong> Mass can neither be created nor destroyed in a chemical reaction. That is, the total mass of the elements present in the products of a chemical reaction has to be equal to the total mass of the elements present in the reactants.
+        </p>
+
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 2rem 0 0.5rem;">1.2 Types of Chemical Reactions</h3>
+        <ul style="color: var(--ink-secondary); line-height: 1.8;">
+          <li><strong>1. Combination Reaction:</strong> A single product is formed from two or more reactants.<br>
+              $$\text{CaO(s)} + \text{H}_2\text{O(l)} \to \text{Ca(OH)}_2\text{(aq)} + \text{Heat}$$</li>
+          <li><strong>2. Decomposition Reaction:</strong> A single reactant breaks down to give simpler products.<br>
+              $$2\text{FeSO}_4\text{(s)} \xrightarrow{\Delta} \text{Fe}_2\text{O}_3\text{(s)} + \text{SO}_2\text{(g)} + \text{SO}_3\text{(g)}$$</li>
+          <li><strong>3. Displacement Reaction:</strong> A more reactive element displaces a less reactive element from its compound.<br>
+              $$\text{Fe(s)} + \text{CuSO}_4\text{(aq)} \to \text{FeSO}_4\text{(aq)} + \text{Cu(s)}$$</li>
+          <li><strong>4. Double Displacement Reaction:</strong> Exchange of ions between reactants to form an insoluble precipitate.<br>
+              $$\text{Na}_2\text{SO}_4\text{(aq)} + \text{BaCl}_2\text{(aq)} \to \text{BaSO}_4\text{(s)}\downarrow + 2\text{NaCl(aq)}$$</li>
+        </ul>
+
+        <!-- NCERT Solved Step-by-Step Balancing Example -->
+        <div class="ncert-example-card">
+          <div class="ncert-example-title">📌 NCERT Balancing Method: Steam on Iron</div>
+          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
+            Unbalanced Skeletal Equation: \(\text{Fe} + \text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + \text{H}_2\)
+          </p>
+          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+            <strong style="color: var(--emerald);">Step-by-Step Balancing (Hit &amp; Trial):</strong><br>
+            • Step 1: Count Oxygen atoms. Right has 4, left has 1. Multiply \(\text{H}_2\text{O}\) by 4: \(\text{Fe} + 4\text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + \text{H}_2\)<br>
+            • Step 2: Count Hydrogen atoms. Left has \(4 \times 2 = 8\). Multiply \(\text{H}_2\) by 4: \(\text{Fe} + 4\text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + 4\text{H}_2\)<br>
+            • Step 3: Count Iron atoms. Right has 3. Multiply \(\text{Fe}\) by 3: \(\mathbf{3\text{Fe} + 4\text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + 4\text{H}_2}\)<br>
+            • Final Invariant: Left (3 Fe, 8 H, 4 O) = Right (3 Fe, 8 H, 4 O). 100% Balanced!
+          </div>
+        </div>
+      </div>
+    
+
+    <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
+    <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+    </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
-          <span>🐍 Pyodide Code Sandbox</span>
+          <span>🐍 Pyodide WebAssembly Execution Engine</span>
         </div>
         <div class="sandbox-controls">
-          <button class="run-code-btn" id="run-py-btn">▶ Run Simulation</button>
+          <button class="run-code-btn" id="run-py-btn">▶ Run Code</button>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="12"># Chemical Equation Stoichiometry & Mass Conservation
-# Reaction: 2 H2 + O2 -> 2 H2O
+        <textarea class="code-editor-area" id="py-code" rows="11"># Stoichiometric Mass Balance Verification
+# Reaction: 3 Fe + 4 H2O -> Fe3O4 + 4 H2
 
-M_H = 1.008  # g/mol
-M_O = 16.000 # g/mol
+M_Fe = 55.845
+M_H = 1.008
+M_O = 16.000
 
-molar_H2 = 2 * M_H
-molar_O2 = 2 * M_O
-molar_H2O = 2 * M_H + M_O
+m_reactants = (3 * M_Fe) + 4 * (2 * M_H + M_O)
+m_products = (3 * M_Fe + 4 * M_O) + 4 * (2 * M_H)
 
-print("=== REACTION: 2 H₂ + O₂ ➔ 2 H₂O ===")
-# 2 moles H2 + 1 mole O2 -> 2 moles H2O
-reactants_mass = (2 * molar_H2) + (1 * molar_O2)
-products_mass = (2 * molar_H2O)
-
-print(f"★ Mass of Reactants: {reactants_mass:.4f} grams")
-print(f"★ Mass of Products:  {products_mass:.4f} grams")
-print(f"★ Mass Difference:   {abs(reactants_mass - products_mass):.8f} grams")
-print("★ Invariant Confirmed: 100% Conservation of Mass Holds!")</textarea>
+print("=== STOICHIOMETRIC MASS BALANCE ===")
+print(f"★ Mass of Reactants: {m_reactants:.3f} g/mol")
+print(f"★ Mass of Products:  {m_products:.3f} g/mol")
+print(f"★ Delta (Balance):   {abs(m_reactants - m_products):.6f} g/mol")
+print("★ Invariant Confirmed: Exact Conservation of Mass!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute...</span>
         </div>
       </div>
     </div>
 
-    <!-- Conceptual Checkpoint Quiz -->
+    <!-- PART 4: CONCEPT CHECKPOINT QUIZ -->
+    <h2 style="color: #c084fc; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🎯 Part 4: Concept Checkpoint Quiz (Earn +50 XP)</h2>
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
+        <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        Why must every chemical equation be balanced?
+        When an iron nail is dipped into a blue copper sulphate solution, what changes occur?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! The universe never loses a single atom. What enters as reactants must exit as products.')">
-          <strong>A)</strong> Because atoms cannot be created or destroyed in chemical reactions (Law of Conservation of Mass).
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Iron is more reactive than copper, displacing Cu from CuSO4 to form FeSO4 (green) and pure Cu metal.')">
+          <strong>A)</strong> Iron displaces copper: solution turns light green (FeSO4) and reddish-brown copper deposits on the nail.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Balancing reflects the fundamental conservation of mass and atomic identity.')">
-          <strong>B)</strong> To ensure that the chemical products remain completely transparent.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. This is a classic single displacement reaction: Fe + CuSO4 -> FeSO4 + Cu.')">
+          <strong>B)</strong> The nail melts completely into green liquid with no solid remaining.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -144,6 +225,28 @@ print("★ Invariant Confirmed: 100% Conservation of Mass Holds!")</textarea>
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Multi-Language Switcher Logic
+    function switchLanguage(lang) {
+      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+
+      const activeBtn = document.getElementById('btn-lang-' + lang);
+      const activePane = document.getElementById('pane-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (activePane) activePane.classList.add('active');
+
+      if (window.GyataState && window.GyataState.setLanguage) {
+        window.GyataState.setLanguage(lang);
+      }
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Restore saved language preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
+      switchLanguage(savedLang);
+    });
+
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;

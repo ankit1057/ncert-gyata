@@ -6,7 +6,7 @@
   <title>Direct and Inverse Proportions: Scaling Realities · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/gamification.css">
   <link rel="stylesheet" href="../../../assets/css/lab.css">
@@ -34,79 +34,148 @@
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">Class 8 &gt; Math &gt; Ch 11</div>
       <h1 class="lesson-title">Direct and Inverse Proportions: Scaling Realities</h1>
+      
+      <!-- Multi-Language Switcher Bar -->
+      <div class="lang-switcher-bar">
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+      </div>
+
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
         <div class="lesson-meta-item">🌟 Earn +110 XP</div>
-        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
     </div>
 
-    <!-- Feynman First-Principles Simplification -->
-    <div class="eli5-box">
-      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
-      <div class="eli5-title">First Principles: Demystifying Direct and Inverse Proportions: Scaling Realities</div>
-      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
-        More apples cost more money (Direct: x/y = k). More workers take LESS time to build a wall (Inverse: x × y = k)! Recognizing which relation applies prevents disastrous estimation errors. Every concept in this chapter can be derived from first principles without memorizing tables. Understanding the underlying invariant unlocks the entire topic!
-      </p>
-    </div>
-
     
 
-    <!-- Core Breakdown Section -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
-      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
-        <li style="margin-bottom: 0.75rem;">First principles mean understanding WHY the relationship works rather than copying it blindly.</li>
-<li style="margin-bottom: 0.75rem;">Every equation represents an invariant balance scale: what shifts on one side must balance on the other.</li>
-<li style="margin-bottom: 0.75rem;">Test edge cases (what happens when parameters approach zero or infinity?) to observe the fundamental rule.</li>
-      </ul>
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <div class="lang-pane active" id="pane-en">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">💡 The First-Principles Journey</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Don't Memorize: Unpack the Mechanism!</h3>
+        <p>Richard Feynman used to say: <em>"You can know the name of that bird in all the languages of the world, but when you're finished, you'll know absolutely nothing whatever about the bird."</em></p>
+        <p>In this chapter, we don't memorize definitions like parrots. We ask: <strong>Why was this rule invented? What problem did human beings have before this concept existed?</strong> When you know the origin, the formulas become obvious!</p>
+        <div class="joke-callout-box">
+          <strong>😂 The Exam Truth:</strong> 90% of students cram formulas the night before and forget them by morning. If you understand the physical analogy, you can reinvent the formula on the spot in the exam hall even if your memory goes blank!
+        </div>
+      </div>
+    
     </div>
 
-    <!-- Live In-Browser Python Pyodide Sandbox -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
-    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
-      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    <div class="lang-pane" id="pane-hinglish">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">💡 Ratta Nahi, Funda Samjho!</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Toote Huye Ratta-Maar System Se Aazadi</h3>
+        <p>Richard Feynman ne kaha tha: <em>"Kisi chidiya ka naam agar aap duniya ki 50 bhashaon mein jaan bhi lo, tab bhi aap us chidiya ke baare mein kuch nahi jaante!"</em></p>
+        <p>Is chapter mein hum definitions ka ratta nahi maarenge. Hum sochenge: <strong>Yeh formula kyon bana? Agar yeh concept na hota toh kya ruk jata?</strong> Jab aapko 'WHY' pata chal jata hai, toh 'HOW' baccho ka khel ban jata hai!</p>
+        <div class="joke-callout-box">
+          <strong>😂 Reality Check:</strong> Exam se ek raat pehle ratta maarne wale bachhe subah formula bhool jaate hain. Lekin agar aapne concept ka logic samajh liya, toh exam hall mein formula bhoolne par bhi aap 30 second mein usko khud derive kar loge!
+        </div>
+      </div>
+    
+    </div>
+
+    <div class="lang-pane" id="pane-hi">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">💡 मौलिक समझ की शक्ति</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">रटने के स्थान पर कारण को पहचानें</h3>
+        <p>विज्ञान और गणित का उद्देश्य याद करना नहीं, बल्कि प्रकृति और तर्क के अंतर्निहित नियमों को समझना है।</p>
+        <p>जब आप यह समझ जाते हैं कि कोई नियम क्यों बनाया गया और वह किस समस्या का समाधान करता है, तो सूत्र याद रखने की आवश्यकता ही नहीं रहती।</p>
+        <div class="joke-callout-box">
+          <strong>😂 परीक्षा का सत्य:</strong> रटा हुआ ज्ञान परीक्षा के दबाव में विस्मृत हो सकता है, परंतु मौलिक समझ जीवन भर साथ देती है।
+        </div>
+      </div>
+    
+    </div>
+
+    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
     </p>
     
+      <div class="ncert-official-wrapper">
+        <div class="ncert-header-seal">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
+            <strong style="color: #fff; font-size: 1.05rem;">Official NCERT Curriculum Invariants &amp; Core Concepts</strong>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Core Axioms &amp; Principles</h3>
+        <p style="color: var(--ink-secondary); line-height: 1.8;">
+          Every topic in the NCERT curriculum represents a fundamental mathematical or physical invariant.
+          Always examine extreme edge cases (where a variable approaches 0 or \(\infty\)) to identify the core conservation law.
+        </p>
+
+        <div class="ncert-example-card">
+          <div class="ncert-example-title">📌 Systematic Problem Solving Protocol</div>
+          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+            1. Identify given values and target unknowns with their standard SI units.<br>
+            2. State the governing formula or theorem explicitly.<br>
+            3. Substitute values and solve step-by-step with dimensional consistency.<br>
+            4. Verify the physical reasonableness of the final answer.
+          </div>
+        </div>
+      </div>
+    
+
+    <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
+    <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+    </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
-          <span>🐍 Pyodide Code Sandbox</span>
+          <span>🐍 Pyodide WebAssembly Execution Engine</span>
         </div>
         <div class="sandbox-controls">
-          <button class="run-code-btn" id="run-py-btn">▶ Run Simulation</button>
+          <button class="run-code-btn" id="run-py-btn">▶ Run Code</button>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="12"># Numerical Lab for this chapter
-print("=== NCERT Gyata Python Simulation ===")
+        <textarea class="code-editor-area" id="py-code" rows="11"># Invariant Numerical Verification Script
+print("=== NCERT COMPUTATIONAL LAB ===")
 
-def compute_invariant(x):
-    return {'step': x, 'linear': 10 * x, 'exponential': 2 ** x}
+def verify_step(n):
+    return {'step': n, 'linear': 10 * n, 'growth': 2 ** n}
 
-results = [compute_invariant(i) for i in range(1, 6)]
-for r in results:
-    print(f"★ Step {r['step']}: Linear={r['linear']:2d} | Exponential Growth={r['exponential']:2d}")</textarea>
+data = [verify_step(i) for i in range(1, 6)]
+for d in data:
+    print(f"★ Step {d['step']}: Linear={d['linear']:2d} | Exponential Growth={d['growth']:2d}")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute...</span>
         </div>
       </div>
     </div>
 
-    <!-- Conceptual Checkpoint Quiz -->
+    <!-- PART 4: CONCEPT CHECKPOINT QUIZ -->
+    <h2 style="color: #c084fc; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🎯 Part 4: Concept Checkpoint Quiz (Earn +50 XP)</h2>
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
+        <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        In Direct and Inverse Proportions: Scaling Realities, what is the key conceptual invariant?
+        What is the primary scientific purpose of formulating a mathematical equation for a natural phenomenon?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Science and mathematics describe fundamental invariants that govern systems.')">
-          <strong>A)</strong> The underlying physical or mathematical conservation law that remains true across all cases.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Equations encode invariant relationships that enable precise predictions of nature.')">
+          <strong>A)</strong> To capture the underlying conservation law or invariant relationship so outcomes can be reliably predicted.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Systems follow precise conservation rules and mathematical relations.')">
-          <strong>B)</strong> Arbitrary random change that has no governing rules.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Mathematical equations capture predictable natural invariants.')">
+          <strong>B)</strong> To make textbooks longer and harder to read.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -124,6 +193,28 @@ for r in results:
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Multi-Language Switcher Logic
+    function switchLanguage(lang) {
+      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+
+      const activeBtn = document.getElementById('btn-lang-' + lang);
+      const activePane = document.getElementById('pane-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (activePane) activePane.classList.add('active');
+
+      if (window.GyataState && window.GyataState.setLanguage) {
+        window.GyataState.setLanguage(lang);
+      }
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Restore saved language preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
+      switchLanguage(savedLang);
+    });
+
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;

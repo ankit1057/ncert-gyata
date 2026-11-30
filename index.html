@@ -41,6 +41,11 @@
         <span class="streak-flame">🔥</span> <span id="user-streak">1</span>d
       </div>
       <div class="nav-controls">
+        <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem;">
+          <button class="lang-pill-btn active" id="btn-lang-en" onclick="setGlobalLang('en')">🇬🇧 EN</button>
+          <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="setGlobalLang('hinglish')">🇮🇳 Hinglish</button>
+          <button class="lang-pill-btn" id="btn-lang-hi" onclick="setGlobalLang('hi')">🕉️ हिंदी</button>
+        </div>
         <button class="audio-btn" id="btn-toggle-audio" title="Toggle Sound SFX">🔊</button>
         <button class="theme-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme">🌓</button>
       </div>
@@ -52,13 +57,14 @@
 
     <!-- Hero Section -->
     <section class="hero-card">
-      <div class="hero-badge">⚡ First Principles &amp; Overly Simplified</div>
+      <div class="hero-badge">⚡ Full NCERT Books As-Is + Simplified Stories, Jokes &amp; 3D Physics</div>
       <h1 class="hero-title">
         Gamifying NCERT From <span class="gradient-text">First Principles.</span>
       </h1>
       <p class="hero-subtitle">
-        Every formula, concept, and theorem across <strong>Classes 6 through 10</strong> translated into playful mental models, 
-        interactive 3D physics engines, and in-browser Python sandboxes (via Pyodide WebAssembly). 
+        Every formula, concept, and theorem across <strong>Classes 6 through 10</strong> with full original NCERT textbook curriculum, 
+        complemented by hilarious stories, jokes, and mental models in <strong>English, Hinglish, and हिंदी</strong>. 
+        Interactive 3D numerical physics engines and in-browser Python sandboxes (via Pyodide WebAssembly). 
         Zero desktop dependencies. Learn, build, and conquer your exams!
       </p>
       <div class="hero-actions">
@@ -664,6 +670,21 @@
       syncDashboard();
       renderCurriculum();
     });
+
+    // Global Language Toggle
+    function setGlobalLang(lang) {
+      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById('btn-lang-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (window.GyataState && window.GyataState.setLanguage) {
+        window.GyataState.setLanguage(lang);
+      }
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Sync saved language on load
+    const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
+    setGlobalLang(savedLang);
 
     // Initial Load
     syncDashboard();

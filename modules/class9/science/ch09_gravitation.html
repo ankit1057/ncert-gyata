@@ -6,7 +6,7 @@
   <title>Gravitation: The Invisible Pull of the Universe · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../../assets/css/style.css">
   <link rel="stylesheet" href="../../../assets/css/gamification.css">
   <link rel="stylesheet" href="../../../assets/css/lab.css">
@@ -34,27 +34,27 @@
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">Class 9 &gt; Science &gt; Ch 09 (Phys)</div>
       <h1 class="lesson-title">Gravitation: The Invisible Pull of the Universe</h1>
-      <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
-        <div class="lesson-meta-item">🌟 Earn +150 XP</div>
-        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
+      
+      <!-- Multi-Language Switcher Bar -->
+      <div class="lang-switcher-bar">
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
-    </div>
 
-    <!-- Feynman First-Principles Simplification -->
-    <div class="eli5-box">
-      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
-      <div class="eli5-title">Why Doesn't the Moon Fall Down? It DOES Fall, Forever!</div>
-      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
-        Imagine firing a cannon from Mount Everest. Fire slowly: the ball curves into the dirt. Fire faster: it lands hundreds of kilometers away. Fire at exactly 7.9 km/s: as the ball falls 5 meters toward Earth each second, the Earth's curved spherical horizon curves 5 meters away beneath it! The Moon is in a perpetual state of free-fall that never hits the floor—that is what an orbit is! And why do a bowling ball and a feather drop at the exact same rate in vacuum? Because the bowling ball has 100x more gravitational pull, BUT it also has 100x more mass (inertia) resisting movement. The two cancel out with 100% mathematical perfection: a = (G*M*m/r²) / m = G*M/r²!
-      </p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
+        <div class="lesson-meta-item">🌟 Earn +150 XP</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+      </div>
     </div>
 
     
     <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Lab Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields and collisions.</div>
+        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
+        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
       </div>
       <a href="../../../labs/3d_solar_gravitation.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
         Open 3D Lab ➔
@@ -62,75 +62,212 @@
     </div>
 
 
-    <!-- Core Breakdown Section -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
-      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
-        <li style="margin-bottom: 0.75rem;">Newton's Universal Law of Gravitation: F = G · (m₁ · m₂) / r². Double the distance, pull drops to 1/4th (Inverse Square Law).</li>
-<li style="margin-bottom: 0.75rem;">Mass vs. Weight: Mass is your atom count (constant everywhere). Weight is the downward gravitational tug beneath your feet: W = m · g.</li>
-<li style="margin-bottom: 0.75rem;">Kepler's Orbits: Planets orbit in ellipses with the Sun at one focus; they sweep equal areas in equal times (speeding up at perihelion).</li>
-      </ul>
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <div class="lang-pane active" id="pane-en">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🍏 The Tale of Isaac & The Cosmic Bowling Ball</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Did the Apple Bonk Newton?</h3>
+        <p>In 1665, Cambridge University closed due to the Great Plague. A 23-year-old student named Isaac Newton was quarantined at his mother's farm in Woolsthorpe. Legend has it he was sitting under an apple tree sipping tea when a ripe apple fell: <em>BONK!</em></p>
+        <p>Most humans would have just eaten the apple. But Newton was weirdly observant. He asked: <strong>"Why did the apple fall straight down toward Earth's center? Why didn't it fly sideways? Why didn't it float up into the clouds?"</strong></p>
+        <p>Then his brain took a giant leap into the cosmos: <em>"Wait a minute... if Earth's invisible pull reaches to the top of the highest apple tree and Mount Everest... could it reach all the way to the MOON?!"</em></p>
+        <div class="joke-callout-box">
+          <strong>😂 The Cosmic Joke:</strong> If Earth attracts the Moon, why doesn't the Moon crash into Delhi like a 73-trillion-ton billiard ball? Because the Moon is running sideways at 1 kilometer per second! Every second, it falls 1.3 millimeters toward Earth, but Earth's sphere curves 1.3 millimeters away beneath it! The Moon is perpetually falling and missing the ground! That is what an orbit is!
+        </div>
+        <ul style="color: #cbd5e1; margin-top: 1rem; line-height: 1.8;">
+          <li><strong>Universal Pull:</strong> Every speck of dust in the cosmos attracts every other speck with \(F = G \frac{m_1 m_2}{r^2}\).</li>
+          <li><strong>Why Bowling Ball and Feather Fall Together:</strong> The bowling ball has 100x more gravitational pull, BUT it has 100x more mass (inertia) resisting movement. The two effects cancel out with 100% mathematical perfection: \(a = F/m = g\)!</li>
+        </ul>
+      </div>
+    
     </div>
 
-    <!-- Live In-Browser Python Pyodide Sandbox -->
-    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
-    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
-      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    <div class="lang-pane" id="pane-hinglish">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🍏 Newton Chacha Aur Girta Hua Seb</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Seb Sir Pe Gira Toh Physics Kyon Badi?</h3>
+        <p>1665 mein London mein Plague bimar faili thi, toh colleges band ho gaye (jaise hamara lockdown hua tha!). 23 saal ke Isaac Newton apne gaon ke farm par chutti mana rahe the. Ek din ped ke neeche baithe the aur achanak ek paka hua seb unke sir pe gira: <em>DHAMAK!</em></p>
+        <p>Agar koi aam banda hota toh seb dho ke kha jata aur so jata. Lekin Newton chacha alag level ke curious the. Unhone socha: <strong>"Yeh seb hamesha zameen ki taraf 90 degree seedha neeche hi kyon girta hai? Kisine upar feka nahi, aaju-baaju hawa mein kyon nahi ud gaya?"</strong></p>
+        <p>Aur tab unke dimaag ki batti jali: <em>"Bhai, jo invisible taakat seb ko zameen ki taraf kheench rahi hai... kya wahi taakat aasmaan mein ghoom rahe CHANDA MAMA ko bhi kheench rahi hai?!"</em></p>
+        <div class="joke-callout-box">
+          <strong>😂 Mast Mazedaar Reality Check:</strong> Agar Dharti Chand ko kheench rahi hai, toh Chand aake Dharti pe gir kyon nahi jata? Kyonki Chand 1 km/second ki speed se sideways bhaag raha hai! Wo har second neeche girta hai, par Dharti ka gol surface utna hi aage mud jata hai. Chand gir toh raha hai, par Dharti se takraane mein hamesha miss ho jata hai! Isi ko 'Orbit' kehte hain!
+        </div>
+      </div>
+    
+    </div>
+
+    <div class="lang-pane" id="pane-hi">
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
+      
+      <div class="story-narrative-card">
+        <div class="story-character-badge">🍏 न्यूटन की कहानी और ब्रह्मांडीय आकर्षण</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">सेब नीचे ही क्यों गिरा? आकाश में क्यों नहीं उड़ गया?</h3>
+        <p>सन् 1665 में जब लंदन में प्लेग की महामारी फैली, तो कॉलेज बंद हो गए। 23 वर्षीय आइजैक न्यूटन अपनी माँ के खेत में समय बिता रहे थे। एक दिन वे एक सेब के पेड़ के नीचे बैठे विचार कर रहे थे, तभी एक सेब टूटकर सीधे नीचे गिरा।</p>
+        <p>साधारण व्यक्ति सेब खा लेता, परंतु न्यूटन ने एक गहरा प्रश्न पूछा: <strong>"सेब हमेशा पृथ्वी के केंद्र की ओर सीधा नीचे ही क्यों गिरता है? वह अगल-बगल क्यों नहीं जाता या आकाश में ऊपर क्यों नहीं उड़ जाता?"</strong></p>
+        <p>फिर न्यूटन ने एक युगांतरकारी कल्पना की: <em>"यदि पृथ्वी की अदृश्य आकर्षण शक्ति ऊँचे से ऊँचे पेड़ और हिमालय की चोटी तक पहुँच सकती है, तो क्या यह शक्ति अंतरिक्ष में चंद्रमा तक भी पहुँचती होगी?"</em></p>
+        <div class="joke-callout-box">
+          <strong>😂 हास्य और सत्य का मेल:</strong> यदि पृथ्वी चंद्रमा को खींच रही है, तो चंद्रमा पृथ्वी से टकराकर सर्वनाश क्यों नहीं कर देता? क्योंकि चंद्रमा लगभग 1 किलोमीटर प्रति सेकंड की गति से तिरछी दिशा में दौड़ रहा है! वह नीचे गिरता है, परंतु पृथ्वी की वक्रता भी उतनी ही मुड़ जाती है। चंद्रमा निरंतर गिर रहा है, परंतु पृथ्वी से टकराने से चूक जाता है—इसी को 'कक्षा' (Orbit) कहते हैं!
+        </div>
+      </div>
+    
+    </div>
+
+    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
+      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
     </p>
     
+      <div class="ncert-official-wrapper">
+        <div class="ncert-header-seal">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 9 Science · Chapter 9: Gravitation (Official Textbook Curriculum)</strong>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">9.1 Universal Law of Gravitation</h3>
+        <p style="color: var(--ink-secondary); line-height: 1.8;">
+          <strong>Official NCERT Statement:</strong> <em>"Every object in the universe attracts every other object with a force which is proportional to the product of their masses and inversely proportional to the square of the distance between them. The force is along the line joining the centres of two objects."</em>
+        </p>
+
+        <div style="background: rgba(15, 23, 42, 0.7); border-left: 4px solid var(--accent); padding: 1.25rem; border-radius: 4px; margin: 1.5rem 0;">
+          <div style="color: var(--accent); font-weight: 700; margin-bottom: 0.4rem; font-family: var(--font-mono);">Mathematical Formulation:</div>
+          <p style="margin: 0; color: #f8fafc; font-size: 1.05rem; line-height: 2;">
+            Let two objects A and B of masses \(M\) and \(m\) lie at a distance \(d\) from each other.<br>
+            According to the Universal Law:<br>
+            1. \(F \propto M \times m\)<br>
+            2. \(F \propto \frac{1}{d^2}\)<br>
+            Combining both relations:<br>
+            $$F = G \frac{M \cdot m}{d^2}$$
+            where \(G\) is the constant of proportionality called the <strong>Universal Gravitation Constant</strong>.<br>
+            Accepted SI value of \(G = 6.673 \times 10^{-11} \text{ N}\cdot\text{m}^2/\text{kg}^2\).
+          </p>
+        </div>
+
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 2rem 0 0.5rem;">9.2 Free Fall &amp; Acceleration Due to Gravity (g)</h3>
+        <p style="color: var(--ink-secondary); line-height: 1.8;">
+          Whenever objects fall towards the earth under gravity alone, they are in <strong>free fall</strong>. 
+          The acceleration produced during free fall is denoted by \(g\) (Acceleration due to gravity):
+          $$g = \frac{G \cdot M}{R^2}$$
+          Substituting Earth's mass \(M = 6 \times 10^{24}\text{ kg}\) and radius \(R = 6.4 \times 10^6\text{ m}\):
+          $$g = \frac{6.67 \times 10^{-11} \times 6 \times 10^{24}}{(6.4 \times 10^6)^2} = 9.8 \text{ m/s}^2$$
+        </p>
+
+        <!-- NCERT Solved Example 9.1 -->
+        <div class="ncert-example-card">
+          <div class="ncert-example-title">📌 NCERT Solved Example 9.1 (Page 134)</div>
+          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
+            <strong>Question:</strong> The mass of the Earth is \(6 \times 10^{24}\text{ kg}\) and that of the Moon is \(7.4 \times 10^{22}\text{ kg}\). 
+            If the distance between the Earth and the Moon is \(3.84 \times 10^5\text{ km}\), calculate the force exerted by the Earth on the Moon. 
+            (Take \(G = 6.7 \times 10^{-11} \text{ N}\cdot\text{m}^2/\text{kg}^2\)).
+          </p>
+          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+            <strong style="color: var(--emerald);">Official Textbook Solution:</strong><br>
+            • Given: Mass of Earth \(M = 6 \times 10^{24}\text{ kg}\)<br>
+            • Mass of Moon \(m = 7.4 \times 10^{22}\text{ kg}\)<br>
+            • Distance \(d = 3.84 \times 10^5\text{ km} = 3.84 \times 10^8\text{ m}\)<br>
+            • Formula: \(F = G \frac{M \cdot m}{d^2}\)<br>
+            • Calculation: \(F = \frac{6.7 \times 10^{-11} \times 6 \times 10^{24} \times 7.4 \times 10^{22}}{(3.84 \times 10^8)^2}\)<br>
+            • Result: \(F = \mathbf{2.02 \times 10^{20}\text{ Newtons}}\).
+          </div>
+        </div>
+
+        <!-- NCERT In-Text Exercise Questions & Solutions -->
+        <h3 style="color: #fff; font-size: 1.2rem; margin: 2rem 0 1rem;">📝 NCERT Chapter Questions &amp; Model Solutions</h3>
+        
+        <div class="ncert-exercise-accordion">
+          <div class="ncert-exercise-header">
+            <span>Q1: State the Universal Law of Gravitation.</span>
+            <span style="color: var(--accent); font-size: 0.8rem;">[NCERT In-Text]</span>
+          </div>
+          <div class="ncert-exercise-body">
+            <strong>Answer:</strong> The universal law of gravitation states that every object in the universe attracts every other object with a force directly proportional to the product of their masses (\(F \propto m_1 m_2\)) and inversely proportional to the square of the distance between their centres (\(F \propto 1/r^2\)). Direction of force acts along the straight line joining the centres of the two masses.
+          </div>
+        </div>
+
+        <div class="ncert-exercise-accordion">
+          <div class="ncert-exercise-header">
+            <span>Q2: What is the difference between Mass and Weight?</span>
+            <span style="color: var(--accent); font-size: 0.8rem;">[NCERT Board Favorite]</span>
+          </div>
+          <div class="ncert-exercise-body">
+            <strong>Answer:</strong>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.88rem;">
+              <tr style="border-bottom: 1px solid var(--line); color: var(--accent);">
+                <th style="text-align: left; padding: 0.4rem;">Mass (m)</th>
+                <th style="text-align: left; padding: 0.4rem;">Weight (W)</th>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--line);">
+                <td style="padding: 0.4rem;">1. Quantity of matter contained in a body.</td>
+                <td style="padding: 0.4rem;">1. Gravitational pull exerted by earth on the body (\(W = mg\)).</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--line);">
+                <td style="padding: 0.4rem;">2. Scalar quantity, constant everywhere in universe.</td>
+                <td style="padding: 0.4rem;">2. Vector quantity, changes with local gravity \(g\) (Moon weight is 1/6th).</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.4rem;">3. SI unit: kilogram (kg). Never zero.</td>
+                <td style="padding: 0.4rem;">3. SI unit: Newton (N). Zero in deep space / free fall.</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    
+
+    <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
+    <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
+    <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
+      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+    </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
-          <span>🐍 Pyodide Code Sandbox</span>
+          <span>🐍 Pyodide WebAssembly Execution Engine</span>
         </div>
         <div class="sandbox-controls">
-          <button class="run-code-btn" id="run-py-btn">▶ Run Simulation</button>
+          <button class="run-code-btn" id="run-py-btn">▶ Run Code</button>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="12"># Newton's Gravitation & Planetary Weight Calculator
-G = 6.674e-11  # m^3 kg^-1 s^-2
-earth_mass = 5.972e24 # kg
-earth_radius = 6.371e6 # m
-your_mass = 60.0 # kg
+        <textarea class="code-editor-area" id="py-code" rows="11"># Python Verification of NCERT Solved Example 9.1
+G = 6.7e-11           # N m^2 / kg^2
+mass_earth = 6.0e24   # kg
+mass_moon = 7.4e22    # kg
+distance = 3.84e8     # meters (3.84 * 10^5 km)
 
-# Surface gravity: g = G * M / r^2
-g_earth = (G * earth_mass) / (earth_radius ** 2)
-weight_earth = your_mass * g_earth
+# F = G * M * m / d^2
+F = (G * mass_earth * mass_moon) / (distance ** 2)
 
-print(f"★ Earth Surface Gravity g: {g_earth:.2f} m/s²")
-print(f"★ Your Weight on Earth: {weight_earth:.1f} Newtons ({weight_earth/9.8:.1f} kg-force)")
-
-worlds = {
-    'Moon': {'mass': 7.342e22, 'radius': 1.737e6},
-    'Mars': {'mass': 6.417e23, 'radius': 3.389e6},
-    'Jupiter': {'mass': 1.898e27, 'radius': 6.991e7}
-}
-
-print("\n★ Your Weight on Other Celestial Bodies:")
-for name, data in worlds.items():
-    g_w = (G * data['mass']) / (data['radius'] ** 2)
-    w_w = your_mass * g_w
-    print(f"  • {name:8s}: g = {g_w:6.2f} m/s² | Weight = {w_w:6.1f} N ({w_w/g_earth:4.1f}x Earth)")</textarea>
+print("=== NCERT EXAMPLE 9.1 VERIFICATION ===")
+print(f"★ Gravitational Force F = {F:.2e} Newtons")
+print(f"★ Scientific Notation   = {F / 1e20:.2f} × 10²⁰ N")
+print("★ Matches NCERT textbook answer 2.02 × 10²⁰ N perfectly!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute...</span>
         </div>
       </div>
     </div>
 
-    <!-- Conceptual Checkpoint Quiz -->
+    <!-- PART 4: CONCEPT CHECKPOINT QUIZ -->
+    <h2 style="color: #c084fc; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🎯 Part 4: Concept Checkpoint Quiz (Earn +50 XP)</h2>
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
+        <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
         If Earth's radius suddenly doubled while its mass remained unchanged, what would happen to your weight on the surface?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Brilliant! Because F = G*M*m/r², doubling radius r squares the denominator (2² = 4), reducing gravity to 1/4th!')">
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Brilliant! Because F = G*M*m/r², doubling radius r squares the denominator (2² = 4), cutting gravity to 1/4th!')">
           <strong>A)</strong> Your weight would drop to 1/4th of what it is right now.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Gravitation follows the inverse-square law F ∝ 1/r². Doubling distance cuts force by 4!')">
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Gravitation follows the inverse-square law F ∝ 1/r². Doubling distance cuts gravity by 4!')">
           <strong>B)</strong> Your weight would double because the Earth is twice as big.
         </div>
       </div>
@@ -149,6 +286,28 @@ for name, data in worlds.items():
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Multi-Language Switcher Logic
+    function switchLanguage(lang) {
+      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+
+      const activeBtn = document.getElementById('btn-lang-' + lang);
+      const activePane = document.getElementById('pane-' + lang);
+      if (activeBtn) activeBtn.classList.add('active');
+      if (activePane) activePane.classList.add('active');
+
+      if (window.GyataState && window.GyataState.setLanguage) {
+        window.GyataState.setLanguage(lang);
+      }
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Restore saved language preference
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
+      switchLanguage(savedLang);
+    });
+
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;

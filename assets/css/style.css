@@ -635,11 +635,180 @@ footer.site-footer {
 }
 
 /* ==========================================================================
-   Responsive Adaptations
+   Multi-Language Switcher & NCERT Textbook Component Styles
+   ========================================================================== */
+.lang-switcher-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(15, 23, 42, 0.85);
+  padding: 0.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--card-border);
+  margin: 1.5rem 0;
+  width: fit-content;
+  backdrop-filter: blur(8px);
+}
+
+.lang-pill-btn {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lang-pill-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.lang-pill-btn.active {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 2px 8px rgba(56, 189, 248, 0.3);
+}
+
+.lang-pane {
+  display: none;
+}
+
+.lang-pane.active {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stories & Novice Comic Humor Styles */
+.story-narrative-card {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.95));
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin: 1.5rem 0;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.story-character-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.joke-callout-box {
+  background: rgba(244, 63, 94, 0.1);
+  border-left: 4px solid var(--rose);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.15rem;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+  color: #fecdd3;
+  line-height: 1.6;
+}
+
+/* Official NCERT Textbook Curriculum Presentation */
+.ncert-official-wrapper {
+  background: var(--panel);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin: 2.5rem 0;
+}
+
+.ncert-header-seal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ncert-seal-badge {
+  background: #0284c7;
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ncert-example-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.ncert-example-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.ncert-exercise-accordion {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.ncert-exercise-header {
+  padding: 0.9rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ncert-exercise-body {
+  padding: 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+  border-top: 1px solid var(--line);
+}
+
+/* Responsive Adaptations
    ========================================================================== */
 @media (max-width: 820px) {
   .hero-title { font-size: 2rem; }
   .curriculum-grid { grid-template-columns: 1fr; }
   .controls-bar { flex-direction: column; align-items: stretch; }
   .nav-links { display: none; }
+  .ncert-official-wrapper { padding: 1.25rem; }
 }

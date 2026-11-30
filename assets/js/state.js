@@ -17,7 +17,8 @@
     quizResults: {},
     settings: {
       sound: true,
-      theme: 'dark'
+      theme: 'dark',
+      language: 'en'
     }
   };
 
@@ -195,6 +196,18 @@
       this.state.settings.sound = !this.state.settings.sound;
       this.saveState();
       return this.state.settings.sound;
+    }
+
+    setLanguage(lang) {
+      if (['en', 'hinglish', 'hi'].includes(lang)) {
+        this.state.settings.language = lang;
+        this.saveState();
+        window.dispatchEvent(new CustomEvent('gyata:language-changed', { detail: { language: lang } }));
+      }
+    }
+
+    getLanguage() {
+      return this.state.settings.language || 'en';
     }
 
     showXPToast(amount, reason) {
