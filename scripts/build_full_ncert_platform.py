@@ -40,16 +40,29 @@ pattern = re.compile(
 chapters = [m.groupdict() for m in pattern.finditer(curriculum_text)]
 print(f"Loaded {len(chapters)} chapters.")
 
-# Categorizer
+# Categorizer with 20 Comprehensive NCERT Curriculum Domains
 def categorize_chapter(ch):
     t = ch['title'].lower()
+    s = ch['subject'].lower()
     if 'gravitation' in t or 'gravity' in t: return 'GRAVITATION'
-    if 'motion' in t or 'force' in t or 'friction' in t: return 'MOTION_FORCES'
-    if 'chemical reaction' in t or 'balancing' in t or 'chemical changes' in t: return 'CHEM_REACTIONS'
-    if 'electric' in t or 'circuit' in t or 'current' in t: return 'ELECTRICITY'
+    if 'motion' in t or 'force' in t or 'friction' in t or 'work and energy' in t: return 'MOTION_FORCES'
+    if 'chemical reaction' in t or 'balancing' in t or 'chemical change' in t: return 'CHEM_REACTIONS'
+    if 'acid' in t or 'base' in t or 'salt' in t or 'metal' in t or 'carbon' in t: return 'ACIDS_BASES_METALS'
+    if 'electric' in t or 'circuit' in t or 'current' in t or 'magnetic effect' in t or 'magnet' in t: return 'ELECTRICITY'
+    if 'light' in t or 'optics' in t or 'eye' in t or 'mirror' in t or 'lens' in t or 'shadow' in t: return 'LIGHT_OPTICS'
+    if 'trigonometr' in t: return 'TRIGONOMETRY'
     if 'quadratic' in t or 'polynomial' in t or 'parabola' in t: return 'QUADRATICS'
+    if 'arithmetic progression' in t: return 'ARITHMETIC_PROGRESSIONS'
+    if 'coordinate' in t or 'triangle' in t or 'circle' in t or 'quadrilateral' in t or 'geometr' in t or 'line' in t or 'surface area' in t or 'perimeter' in t or 'heron' in t or 'euclid' in t: return 'GEOMETRY_SHAPES'
+    if 'number' in t or 'integer' in t or 'fraction' in t or 'decimal' in t or 'real number' in t or 'rational' in t or 'exponent' in t or 'square' in t or 'proportion' in t: return 'NUMBER_SYSTEMS'
+    if 'statistic' in t or 'probabilit' in t or 'comparing quantities' in t: return 'STATISTICS_PROBABILITY'
+    if 'algebra' in t or 'linear equation' in t or 'simple equation' in t: return 'ALGEBRA_EQUATIONS'
+    if 'life process' in t or 'cell' in t or 'tissue' in t or 'nutrition' in t or 'microorganism' in t or 'food' in t or 'reproduc' in t or 'environment' in t or 'control and coord' in t: return 'LIFE_SCIENCES'
     if 'heredity' in t or 'evolution' in t or 'genetic' in t: return 'HEREDITY'
-    if 'federalism' in t or 'constitution' in t or 'democracy' in t or 'power' in t or 'government' in t: return 'CIVICS'
+    if 'heat' in t or 'matter' in t or 'combustion' in t or 'separation' in t or 'atom' in t: return 'HEAT_MATTER_ATOMS'
+    if 'sound' in t: return 'SOUND_WAVES'
+    if 'federalism' in t or 'constitution' in t or 'democracy' in t or 'power' in t or 'rebel' in t or 'nationalism' in t or 'revolution' in t or 'cities' in t or 'sultan' in t: return 'HISTORY_CIVICS'
+    if 'economics' in s or 'geography' in s or 'earth' in t or 'resource' in t or 'palampur' in t or 'development' in t or 'credit' in t or 'money' in t or 'india: size' in t: return 'GEOGRAPHY_ECONOMICS'
     return 'DEFAULT'
 
 # The Master HTML Page Template with 3-language switcher and NCERT integration

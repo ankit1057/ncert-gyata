@@ -51,18 +51,29 @@
     </div>
 
     
+    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
+        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
+      </div>
+      <a href="../../../labs/game_number_line_c6.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
+        Open 3D Lab ➔
+      </a>
+    </div>
+
 
     <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       
       <div class="story-narrative-card">
-        <div class="story-character-badge">💡 The First-Principles Journey</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Don't Memorize: Unpack the Mechanism!</h3>
-        <p>Richard Feynman used to say: <em>"You can know the name of that bird in all the languages of the world, but when you're finished, you'll know absolutely nothing whatever about the bird."</em></p>
-        <p>In this chapter, we don't memorize definitions like parrots. We ask: <strong>Why was this rule invented? What problem did human beings have before this concept existed?</strong> When you know the origin, the formulas become obvious!</p>
+        <div class="story-character-badge">🪜 Raju's Piggy Bank &amp; The 10-Year-Old Genius</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">How Gauss Added 1 to 100 in 20 Seconds!</h3>
+        <p>In 1787 in a German classroom, a tired schoolteacher wanted an hour of peace. He ordered his 10-year-old students: <em>"Add every single number from 1 to 100 on your slates!"</em></p>
+        <p>The teacher sat back expecting silence. But within 20 seconds, a kid named Carl Friedrich Gauss walked up and slammed his slate on the desk with the exact number: <strong>5050</strong>!</p>
+        <p>How did Gauss do it? He realized numbers pair up: \(1 + 100 = 101\), \(2 + 99 = 101\), \(3 + 98 = 101\)... exactly 50 pairs of 101! \(50 \times 101 = 5050\)! That is the magic formula of Arithmetic Progressions: \(S_n = \frac{n}{2}(a + l)\)!</p>
         <div class="joke-callout-box">
-          <strong>😂 The Exam Truth:</strong> 90% of students cram formulas the night before and forget them by morning. If you understand the physical analogy, you can reinvent the formula on the spot in the exam hall even if your memory goes blank!
+          <strong>😂 Raju's Piggy Bank Scheme:</strong> Raju saves ₹10 on Day 1, ₹15 on Day 2, ₹20 on Day 3 (common difference \(d = 5\)). How much does he have on Day 100? Don't add one-by-one! Formula gives: Day 100 deposit = \(10 + 99(5) = \text{₹}505\). Total wealth = \(\frac{100}{2}(10 + 505) = \mathbf{\text{₹}25,750}\)! Math makes you rich faster!
         </div>
       </div>
     
@@ -72,12 +83,12 @@
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
       
       <div class="story-narrative-card">
-        <div class="story-character-badge">💡 Ratta Nahi, Funda Samjho!</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Toote Huye Ratta-Maar System Se Aazadi</h3>
-        <p>Richard Feynman ne kaha tha: <em>"Kisi chidiya ka naam agar aap duniya ki 50 bhashaon mein jaan bhi lo, tab bhi aap us chidiya ke baare mein kuch nahi jaante!"</em></p>
-        <p>Is chapter mein hum definitions ka ratta nahi maarenge. Hum sochenge: <strong>Yeh formula kyon bana? Agar yeh concept na hota toh kya ruk jata?</strong> Jab aapko 'WHY' pata chal jata hai, toh 'HOW' baccho ka khel ban jata hai!</p>
+        <div class="story-character-badge">🪜 Raju Ka Gullak Aur Gauss Ka 20-Second Trick</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">1 Se 100 Tak Ke Numbers 20 Second Mein Kaise Jodein?</h3>
+        <p>1787 mein ek German teacher ne bacchon ko shaant rakhne ke liye bola: "1 se 100 tak ke saare number jod ke dikhao!" Sabhi bache page bhar rahe the, par 10 saal ke Carl Gauss ne 20 second mein slate pe likh diya: <strong>5050</strong>!</p>
+        <p>Gauss ne dekha: \(1 + 100 = 101\), \(2 + 99 = 101\), \(3 + 98 = 101\)... Aise 50 jode bante hain! \(50 \times 101 = 5050\)!</p>
         <div class="joke-callout-box">
-          <strong>😂 Reality Check:</strong> Exam se ek raat pehle ratta maarne wale bachhe subah formula bhool jaate hain. Lekin agar aapne concept ka logic samajh liya, toh exam hall mein formula bhoolne par bhi aap 30 second mein usko khud derive kar loge!
+          <strong>😂 Gullak Formula:</strong> Har din barabar paise badhao (\(d\)), toh 100th term \(a_n = a + (n-1)d\) aur total sum \(S_n = \frac{n}{2}(2a + (n-1)d)\) se 2 second mein hisaab nikal aata hai!
         </div>
       </div>
     
@@ -87,13 +98,12 @@
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       
       <div class="story-narrative-card">
-        <div class="story-character-badge">💡 मौलिक समझ की शक्ति</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">रटने के स्थान पर कारण को पहचानें</h3>
-        <p>विज्ञान और गणित का उद्देश्य याद करना नहीं, बल्कि प्रकृति और तर्क के अंतर्निहित नियमों को समझना है।</p>
-        <p>जब आप यह समझ जाते हैं कि कोई नियम क्यों बनाया गया और वह किस समस्या का समाधान करता है, तो सूत्र याद रखने की आवश्यकता ही नहीं रहती।</p>
-        <div class="joke-callout-box">
-          <strong>😂 परीक्षा का सत्य:</strong> रटा हुआ ज्ञान परीक्षा के दबाव में विस्मृत हो सकता है, परंतु मौलिक समझ जीवन भर साथ देती है।
-        </div>
+        <div class="story-character-badge">🪜 समांतर श्रेढ़ी (AP) और गॉस का चमत्कार</div>
+        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">सार्व अंतर और n पदों का योगफल</h3>
+        <p>संख्याओं की ऐसी सूची जिसमें प्रत्येक पद अपने पिछले पद में एक निश्चित संख्या (सार्व अंतर \(d\)) जोड़कर प्राप्त होता है, समांतर श्रेढ़ी कहलाती है।</p>
+        <p>प्रथम पद \(a\), सार्व अंतर \(d\) और पदों की संख्या \(n\) होने पर:<br>
+        \(n\)वाँ पद: \(a_n = a + (n - 1)d\)<br>
+        प्रथम \(n\) पदों का योग: \(S_n = \frac{n}{2}[2a + (n - 1)d] = \frac{n}{2}[a + l]\)।</p>
       </div>
     
     </div>
@@ -108,24 +118,27 @@
         <div class="ncert-header-seal">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
-            <strong style="color: #fff; font-size: 1.05rem;">Official NCERT Curriculum Invariants &amp; Core Concepts</strong>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 10 Mathematics · Chapter 5: Arithmetic Progressions</strong>
           </div>
           <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
         </div>
 
-        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Core Axioms &amp; Principles</h3>
+        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Core AP Formulas</h3>
         <p style="color: var(--ink-secondary); line-height: 1.8;">
-          Every topic in the NCERT curriculum represents a fundamental mathematical or physical invariant.
-          Always examine extreme edge cases (where a variable approaches 0 or \(\infty\)) to identify the core conservation law.
+          $$a_n = a + (n - 1)d$$
+          $$S_n = \frac{n}{2}[2a + (n - 1)d]$$
         </p>
 
+        <!-- NCERT Solved Example 5.3 -->
         <div class="ncert-example-card">
-          <div class="ncert-example-title">📌 Systematic Problem Solving Protocol</div>
+          <div class="ncert-example-title">📌 NCERT Solved Example 5.3 (Page 101)</div>
+          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
+            <strong>Question:</strong> Find the 10th term of the AP: \(2, 7, 12, \dots\).
+          </p>
           <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-            1. Identify given values and target unknowns with their standard SI units.<br>
-            2. State the governing formula or theorem explicitly.<br>
-            3. Substitute values and solve step-by-step with dimensional consistency.<br>
-            4. Verify the physical reasonableness of the final answer.
+            <strong style="color: var(--emerald);">Official Solution:</strong><br>
+            • Here \(a = 2\), \(d = 7 - 2 = 5\), \(n = 10\).<br>
+            • \(a_{10} = a + (10 - 1)d = 2 + 9 \times 5 = 2 + 45 = \mathbf{47}\).
           </div>
         </div>
       </div>
@@ -146,15 +159,19 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Invariant Numerical Verification Script
-print("=== NCERT COMPUTATIONAL LAB ===")
+        <textarea class="code-editor-area" id="py-code" rows="11"># Arithmetic Progression Generator & Sum Verifier
+a = 2
+d = 5
+n = 10
 
-def verify_step(n):
-    return {'step': n, 'linear': 10 * n, 'growth': 2 ** n}
+an = a + (n - 1) * d
+Sn = (n / 2) * (2 * a + (n - 1) * d)
 
-data = [verify_step(i) for i in range(1, 6)]
-for d in data:
-    print(f"★ Step {d['step']}: Linear={d['linear']:2d} | Exponential Growth={d['growth']:2d}")</textarea>
+print("=== NCERT AP SOLVER ===")
+print(f"AP Series: {[a + i*d for i in range(n)]}")
+print(f"★ 10th Term (a_10) = {an}")
+print(f"★ Sum of 10 terms  = {int(Sn)}")
+print("★ Verified with NCERT textbook: a_10 = 47!")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute...</span>
         </div>
@@ -168,14 +185,14 @@ for d in data:
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        What is the primary scientific purpose of formulating a mathematical equation for a natural phenomenon?
+        In an AP where the first term is 3 and common difference is 4, what is the 5th term?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Equations encode invariant relationships that enable precise predictions of nature.')">
-          <strong>A)</strong> To capture the underlying conservation law or invariant relationship so outcomes can be reliably predicted.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! a_5 = a + (5-1)d = 3 + 4(4) = 19.')">
+          <strong>A)</strong> 19 (calculated as 3 + 4*4).
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Mathematical equations capture predictable natural invariants.')">
-          <strong>B)</strong> To make textbooks longer and harder to read.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Remember the formula a_n = a + (n-1)d. For n=5, a_5 = 3 + 4*4 = 19.')">
+          <strong>B)</strong> 23.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>

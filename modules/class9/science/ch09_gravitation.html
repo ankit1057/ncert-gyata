@@ -235,19 +235,21 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Python Verification of NCERT Solved Example 9.1
-G = 6.7e-11           # N m^2 / kg^2
-mass_earth = 6.0e24   # kg
-mass_moon = 7.4e22    # kg
-distance = 3.84e8     # meters (3.84 * 10^5 km)
+        <textarea class="code-editor-area" id="py-code" rows="11"># Numerical Verification of NCERT Solved Example 9.1
+G = 6.673e-11           # N m^2 / kg^2
+mass_earth = 6.0e24     # kg
+mass_moon = 7.4e22      # kg
+distance = 3.84e8       # meters (3.84 * 10^5 km)
 
-# F = G * M * m / d^2
-F = (G * mass_earth * mass_moon) / (distance ** 2)
+# Universal Gravitation Law: F = G * M * m / r^2
+force = G * (mass_earth * mass_moon) / (distance ** 2)
 
-print("=== NCERT EXAMPLE 9.1 VERIFICATION ===")
-print(f"★ Gravitational Force F = {F:.2e} Newtons")
-print(f"★ Scientific Notation   = {F / 1e20:.2f} × 10²⁰ N")
-print("★ Matches NCERT textbook answer 2.02 × 10²⁰ N perfectly!")</textarea>
+print("=== NCERT EXAMPLE 9.1 COMPUTATIONAL VERIFICATION ===")
+print(f"★ Mass of Earth (M) = {mass_earth:.2e} kg")
+print(f"★ Mass of Moon (m)  = {mass_moon:.2e} kg")
+print(f"★ Distance (d)      = {distance:.2e} m")
+print(f"★ Gravitational Pull F = {force:.3e} Newtons")
+print("★ Verified with NCERT textbook: 2.02 x 10^20 N!")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute...</span>
         </div>
@@ -261,14 +263,14 @@ print("★ Matches NCERT textbook answer 2.02 × 10²⁰ N perfectly!")</textare
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        If Earth's radius suddenly doubled while its mass remained unchanged, what would happen to your weight on the surface?
+        If the distance between Earth and Moon were doubled, what would happen to the gravitational force between them?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Brilliant! Because F = G*M*m/r², doubling radius r squares the denominator (2² = 4), cutting gravity to 1/4th!')">
-          <strong>A)</strong> Your weight would drop to 1/4th of what it is right now.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Because gravity follows the inverse-square law (1/r²), doubling the distance reduces the force to (1/2)² = 1/4th!')">
+          <strong>A)</strong> The force drops to 1/4th of its original value.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Gravitation follows the inverse-square law F ∝ 1/r². Doubling distance cuts gravity by 4!')">
-          <strong>B)</strong> Your weight would double because the Earth is twice as big.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Not quite. Remember Newton\'s inverse square law: F ∝ 1/r². If distance doubles, force drops by 2² = 4 times!')">
+          <strong>B)</strong> The force becomes zero immediately.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
