@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Solar Gravity & Orbit Simulator · NCERT Gyata Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .hud-overlay {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">3D Laboratory · Class 9 Physics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 9 Physics</span> &gt; <span>Chapter 9: Gravitation</span> &gt; <span>3D Orbital Engine</span>
+      </div>
+      <h1 class="lesson-title">3D Solar Gravity & Planetary Orbit Simulator</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Newton discovered that every particle in the universe attracts every other particle with force 
+        <strong style="color: var(--accent);">F = G · (m₁ · m₂) / r²</strong>. 
+        Tweak the central star's mass, launch planets with initial tangential velocity, and observe orbital mechanics in 3D!
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- 3D Canvas Box -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🪐 Interactive 3D Gravitational Field</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Rotate: Left Click + Drag | Zoom: Scroll | Pan: Right Click
+          </div>
+        </div>
+        <div class="canvas-container" id="solar-canvas" style="height: 520px;">
+          <div class="hud-overlay" id="orbit-hud">
+            <div>Distance r: <span id="hud-dist" style="color: var(--accent);">10.0</span> AU</div>
+            <div>Orbital Velocity v: <span id="hud-vel" style="color: var(--emerald);">2.8</span> km/s</div>
+            <div>Gravitational Pull F: <span id="hud-force" style="color: var(--amber);">4.2</span> × 10²² N</div>
+          </div>
+        </div>
+        <div class="sim-legend">
+          <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Central Star (M₁)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Orbiting Planet (m₂)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> Gravitational Force Vector</div>
+          <div class="legend-item"><div class="legend-color" style="background: rgba(56, 189, 248, 0.4);"></div> Orbit Trail</div>
+        </div>
+      </div>
+
+      <!-- Controls & Mission Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Physical Parameters</h3>
+          
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Star Mass (M)</span>
+              <span id="star-mass-val" style="color: var(--amber);">1.0 Solar Mass</span>
+            </div>
+            <input type="range" id="star-mass" min="0.2" max="3.0" step="0.1" value="1.0">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Orbital Radius (r)</span>
+              <span id="orbit-rad-val" style="color: var(--accent);">10 AU</span>
+            </div>
+            <input type="range" id="orbit-rad" min="4" max="18" step="0.5" value="10">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Simulation Speed</span>
+              <span id="sim-speed-val" style="color: var(--emerald);">1.0x</span>
+            </div>
+            <input type="range" id="sim-speed" min="0.2" max="3.0" step="0.2" value="1.0">
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary" id="btn-reset-orbit" style="flex: 1; font-size: 0.85rem;">Reset Orbit</button>
+            <button class="btn btn-emerald" id="btn-claim-xp" style="flex: 1; font-size: 0.85rem;">Claim +150 XP</button>
+          </div>
+        </div>
+
+        <div class="eli5-box" style="margin: 0; padding: 1.2rem;">
+          <div class="eli5-tag">First Principles Insight</div>
+          <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0;">
+            Why doesn't the planet crash into the star? Because its sideways velocity makes it fall <em>around</em> the star 
+            at the exact same rate the star's surface curves away!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    // Initialize 3D Solar Orbit Scene
+    const container = document.getElementById('solar-canvas');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060913);
+
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 22, 28);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+    // Starfield Background
+    const starGeo = new THREE.BufferGeometry();
+    const starCount = 800;
+    const starPos = new Float32Array(starCount * 3);
+    for (let i = 0; i < starCount * 3; i++) {
+      starPos[i] = (Math.random() - 0.5) * 200;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0x94a3b8, size: 0.5 });
+    const starField = new THREE.Points(starGeo, starMat);
+    scene.add(starField);
+
+    // Central Sun
+    const sunGeo = new THREE.SphereGeometry(2.2, 32, 32);
+    const sunMat = new THREE.MeshBasicMaterial({ color: 0xffaa00 });
+    const sun = new THREE.Mesh(sunGeo, sunMat);
+    scene.add(sun);
+
+    // Sun Glow
+    const glowGeo = new THREE.SphereGeometry(2.6, 32, 32);
+    const glowMat = new THREE.MeshBasicMaterial({ color: 0xff8800, transparent: true, opacity: 0.35 });
+    const sunGlow = new THREE.Mesh(glowGeo, glowMat);
+    scene.add(sunGlow);
+
+    // Orbiting Planet
+    const planetGeo = new THREE.SphereGeometry(0.85, 32, 32);
+    const planetMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.2 });
+    const planet = new THREE.Mesh(planetGeo, planetMat);
+    scene.add(planet);
+
+    // Lights
+    const pointLight = new THREE.PointLight(0xffffff, 2, 100);
+    scene.add(pointLight);
+    const ambientLight = new THREE.AmbientLight(0x223344, 0.5);
+    scene.add(ambientLight);
+
+    // Orbit Path Line
+    let orbitLine;
+    function updateOrbitLine(r) {
+      if (orbitLine) scene.remove(orbitLine);
+      const points = [];
+      for (let i = 0; i <= 64; i++) {
+        const theta = (i / 64) * Math.PI * 2;
+        points.push(new THREE.Vector3(Math.cos(theta) * r, 0, Math.sin(theta) * r));
+      }
+      const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.3 });
+      orbitLine = new THREE.Line(lineGeo, lineMat);
+      scene.add(orbitLine);
+    }
+
+    // Force Vector Arrow
+    const dir = new THREE.Vector3(-1, 0, 0);
+    const origin = new THREE.Vector3(10, 0, 0);
+    const arrowHelper = new THREE.ArrowHelper(dir, origin, 3, 0x10b981, 0.8, 0.5);
+    scene.add(arrowHelper);
+
+    // Simulation Variables
+    let angle = 0;
+    let radius = 10;
+    let starMass = 1.0;
+    let speedMult = 1.0;
+    updateOrbitLine(radius);
+
+    // Controls
+    const starMassInput = document.getElementById('star-mass');
+    const orbitRadInput = document.getElementById('orbit-rad');
+    const simSpeedInput = document.getElementById('sim-speed');
+
+    starMassInput.addEventListener('input', (e) => {
+      starMass = parseFloat(e.target.value);
+      document.getElementById('star-mass-val').textContent = starMass.toFixed(1) + ' Solar Mass';
+      sun.scale.setScalar(0.8 + starMass * 0.4);
+      sunGlow.scale.setScalar(0.8 + starMass * 0.4);
+    });
+
+    orbitRadInput.addEventListener('input', (e) => {
+      radius = parseFloat(e.target.value);
+      document.getElementById('orbit-rad-val').textContent = radius.toFixed(1) + ' AU';
+      updateOrbitLine(radius);
+    });
+
+    simSpeedInput.addEventListener('input', (e) => {
+      speedMult = parseFloat(e.target.value);
+      document.getElementById('sim-speed-val').textContent = speedMult.toFixed(1) + 'x';
+    });
+
+    document.getElementById('btn-reset-orbit').addEventListener('click', () => {
+      angle = 0;
+      radius = 10;
+      starMass = 1.0;
+      speedMult = 1.0;
+      starMassInput.value = 1.0;
+      orbitRadInput.value = 10;
+      simSpeedInput.value = 1.0;
+      document.getElementById('star-mass-val').textContent = '1.0 Solar Mass';
+      document.getElementById('orbit-rad-val').textContent = '10 AU';
+      document.getElementById('sim-speed-val').textContent = '1.0x';
+      sun.scale.setScalar(1.0);
+      sunGlow.scale.setScalar(1.0);
+      updateOrbitLine(radius);
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_3d_gravitation', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    // Animation Loop
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Kepler's Third Law: v ~ sqrt(M / r)
+      const orbitalSpeed = Math.sqrt(starMass / radius) * 0.04 * speedMult;
+      angle += orbitalSpeed;
+
+      const px = Math.cos(angle) * radius;
+      const pz = Math.sin(angle) * radius;
+      planet.position.set(px, 0, pz);
+      planet.rotation.y += 0.02;
+
+      // Update Force Vector Arrow (points from planet to sun)
+      arrowHelper.position.set(px, 0, pz);
+      const forceDir = new THREE.Vector3(-px, 0, -pz).normalize();
+      arrowHelper.setDirection(forceDir);
+      const forceLength = Math.min((starMass / (radius * radius)) * 25, 6);
+      arrowHelper.setLength(Math.max(forceLength, 1.2), 0.7, 0.4);
+
+      // HUD updates
+      document.getElementById('hud-dist').textContent = radius.toFixed(1);
+      document.getElementById('hud-vel').textContent = (orbitalSpeed * 100).toFixed(1);
+      document.getElementById('hud-force').textContent = ((starMass / (radius * radius)) * 100).toFixed(2);
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Window Resize
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    // Sync stats
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

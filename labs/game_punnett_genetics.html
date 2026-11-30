@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mendel's Punnett Genetics Lab · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .genetics-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .genetics-layout { grid-template-columns: 1fr; }
+    }
+    .punnett-table {
+      margin: 1.5rem auto;
+      border-collapse: separate;
+      border-spacing: 10px;
+    }
+    .punnett-cell {
+      width: 110px;
+      height: 110px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 800;
+      border: 2px solid var(--line);
+      background: var(--bg-secondary);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .punnett-cell.header-cell {
+      background: var(--panel);
+      color: var(--accent);
+      border-color: var(--accent);
+      cursor: default;
+    }
+    .punnett-cell.tall-plant {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--emerald);
+      color: #a7f3d0;
+    }
+    .punnett-cell.dwarf-plant {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: var(--amber);
+      color: #fde68a;
+    }
+    .stats-card {
+      background: var(--panel);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Interactive Lab · Class 10 Biology</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Biology</span> &gt; <span>Chapter 8: Heredity & Evolution</span> &gt; <span>Mendel's Monohybrid Cross</span>
+      </div>
+      <h1 class="lesson-title">Mendel's Genetics & Punnett Square Simulator</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Gregor Mendel bred garden peas (<em>Pisum sativum</em>) in an Austrian monastery and cracked the code of inheritance. 
+        Because the Tall allele (<strong>T</strong>) is dominant over Dwarf (<strong>t</strong>), a single 'T' masks dwarfism completely!
+      </p>
+    </div>
+
+    <!-- Cross Selection -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; align-items: center;">
+      <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);">Select Cross:</span>
+      <button class="btn btn-secondary" id="btn-cross-p">Parental: TT × tt (Pure Tall × Pure Dwarf)</button>
+      <button class="btn btn-secondary active" id="btn-cross-f1">F₁ Selfing: Tt × Tt (Heterozygous Tall)</button>
+      <button class="btn btn-secondary" id="btn-cross-test">Test Cross: Tt × tt</button>
+    </div>
+
+    <div class="genetics-layout">
+      <!-- Punnett Square Box -->
+      <div class="sim-viewport-card" style="margin: 0; padding: 2rem; text-align: center;">
+        <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.5rem;">🧬 2×2 Punnett Allele Combinator</h3>
+        <p style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 1.5rem;">
+          Gametes from Parent 1 (Top) × Gametes from Parent 2 (Left)
+        </p>
+
+        <table class="punnett-table">
+          <tr>
+            <td class="punnett-cell" style="border: none; background: transparent;">♂ \ ♀</td>
+            <td class="punnett-cell header-cell" id="p1-g1">T</td>
+            <td class="punnett-cell header-cell" id="p1-g2">t</td>
+          </tr>
+          <tr>
+            <td class="punnett-cell header-cell" id="p2-g1">T</td>
+            <td class="punnett-cell tall-plant" id="cell-0-0">
+              <span>TT</span>
+              <span style="font-size: 0.72rem; color: var(--emerald);">🌲 Tall</span>
+            </td>
+            <td class="punnett-cell tall-plant" id="cell-0-1">
+              <span>Tt</span>
+              <span style="font-size: 0.72rem; color: var(--emerald);">🌲 Tall</span>
+            </td>
+          </tr>
+          <tr>
+            <td class="punnett-cell header-cell" id="p2-g2">t</td>
+            <td class="punnett-cell tall-plant" id="cell-1-0">
+              <span>Tt</span>
+              <span style="font-size: 0.72rem; color: var(--emerald);">🌲 Tall</span>
+            </td>
+            <td class="punnett-cell dwarf-plant" id="cell-1-1">
+              <span>tt</span>
+              <span style="font-size: 0.72rem; color: var(--amber);">🌱 Dwarf</span>
+            </td>
+          </tr>
+        </table>
+
+        <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); margin-top: 1rem;">
+          Click any cell to inspect genotype breakdown
+        </div>
+      </div>
+
+      <!-- Analysis & Stats Card -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="stats-card">
+          <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 1.25rem;">📊 Offspring Ratios</h3>
+
+          <div style="margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0.4rem;">
+              <span>Phenotypic Ratio:</span>
+              <strong id="ratio-pheno" style="color: var(--emerald);">3 Tall : 1 Dwarf (75% vs 25%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="bar-pheno" style="width: 75%; background: var(--emerald);"></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.85rem; margin-bottom: 0.4rem;">
+              <span>Genotypic Ratio:</span>
+              <strong id="ratio-geno" style="color: var(--accent);">1 TT : 2 Tt : 1 tt</strong>
+            </div>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
+            LAW OF SEGREGATION
+          </div>
+          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+            Alleles do not blend like paint colors! When gametes form during meiosis, the two alleles separate completely. 
+            That is why pure dwarfism (tt) reappears untouched in the F₂ generation!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const CROSSES = {
+      p: {
+        p1: ['T', 'T'],
+        p2: ['t', 't'],
+        pheno: '4 Tall : 0 Dwarf (100% Tall)',
+        phenoPercent: 100,
+        geno: '4 Tt (100% Heterozygous)'
+      },
+      f1: {
+        p1: ['T', 't'],
+        p2: ['T', 't'],
+        pheno: '3 Tall : 1 Dwarf (75% vs 25%)',
+        phenoPercent: 75,
+        geno: '1 TT : 2 Tt : 1 tt'
+      },
+      test: {
+        p1: ['T', 't'],
+        p2: ['t', 't'],
+        pheno: '2 Tall : 2 Dwarf (50% vs 50%)',
+        phenoPercent: 50,
+        geno: '2 Tt : 2 tt (1 : 1)'
+      }
+    };
+
+    function setCross(key) {
+      const data = CROSSES[key];
+      document.getElementById('p1-g1').textContent = data.p1[0];
+      document.getElementById('p1-g2').textContent = data.p1[1];
+      document.getElementById('p2-g1').textContent = data.p2[0];
+      document.getElementById('p2-g2').textContent = data.p2[1];
+
+      // Update 4 offspring cells
+      const combos = [
+        [data.p2[0] + data.p1[0], 'cell-0-0'],
+        [data.p2[0] + data.p1[1], 'cell-0-1'],
+        [data.p2[1] + data.p1[0], 'cell-1-0'],
+        [data.p2[1] + data.p1[1], 'cell-1-1']
+      ];
+
+      combos.forEach(([geno, cellId]) => {
+        const sorted = geno.split('').sort().join(''); // 'tT' -> 'Tt'
+        const isTall = sorted.includes('T');
+        const cell = document.getElementById(cellId);
+        cell.className = `punnett-cell ${isTall ? 'tall-plant' : 'dwarf-plant'}`;
+        cell.innerHTML = `
+          <span>${sorted}</span>
+          <span style="font-size: 0.72rem; color: ${isTall ? 'var(--emerald)' : 'var(--amber)'};">
+            ${isTall ? '🌲 Tall' : '🌱 Dwarf'}
+          </span>
+        `;
+      });
+
+      document.getElementById('ratio-pheno').textContent = data.pheno;
+      document.getElementById('bar-pheno').style.width = data.phenoPercent + '%';
+      document.getElementById('ratio-geno').textContent = data.geno;
+
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    document.getElementById('btn-cross-p').addEventListener('click', () => {
+      document.querySelectorAll('#btn-cross-p, #btn-cross-f1, #btn-cross-test').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-cross-p').classList.add('active');
+      setCross('p');
+    });
+
+    document.getElementById('btn-cross-f1').addEventListener('click', () => {
+      document.querySelectorAll('#btn-cross-p, #btn-cross-f1, #btn-cross-test').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-cross-f1').classList.add('active');
+      setCross('f1');
+    });
+
+    document.getElementById('btn-cross-test').addEventListener('click', () => {
+      document.querySelectorAll('#btn-cross-p, #btn-cross-f1, #btn-cross-test').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-cross-test').classList.add('active');
+      setCross('test');
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_punnett_genetics', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

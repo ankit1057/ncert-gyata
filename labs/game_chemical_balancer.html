@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chemical Reaction Balancer Game · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .equation-display {
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      margin: 2rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      color: #fff;
+    }
+    .molecule-block {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--panel);
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+    }
+    .coef-stepper {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stepper-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--line);
+      color: var(--accent);
+      width: 24px;
+      height: 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      transition: all 0.15s;
+    }
+    .stepper-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .coef-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--amber);
+      min-width: 26px;
+      text-align: center;
+    }
+    .element-scales-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .scale-card {
+      background: var(--panel);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .scale-card.balanced {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .scale-card.unbalanced {
+      border-color: var(--rose);
+      background: rgba(244, 63, 94, 0.05);
+    }
+    .scale-sym {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .scale-counts {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Interactive Game · Class 10 Chemistry</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper" style="max-width: 980px;">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Science</span> &gt; <span>Chapter 1: Chemical Reactions</span> &gt; <span>Law of Conservation of Mass</span>
+      </div>
+      <h1 class="lesson-title">Chemical Equation Balancer Mini-Game</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Antoine Lavoisier demonstrated that atoms are neither created nor destroyed in a chemical reaction. 
+        Adjust stoichiometric coefficients until every element scale turns <strong style="color: var(--emerald);">Balanced (Green)</strong>!
+      </p>
+    </div>
+
+    <!-- Level Picker -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; align-items: center;">
+      <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--ink-muted);">Select Mission:</span>
+      <button class="btn btn-secondary active" id="btn-lvl-1">Level 1: Iron Rusting (Fe + H₂O)</button>
+      <button class="btn btn-secondary" id="btn-lvl-2">Level 2: Methane Fire (CH₄ + O₂)</button>
+      <button class="btn btn-secondary" id="btn-lvl-3">Level 3: Cellular Respiration</button>
+    </div>
+
+    <!-- Active Equation Box -->
+    <div class="equation-display" id="equation-container">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Atomic Scales Grid -->
+    <h3 style="font-size: 1.2rem; color: #fff; margin-bottom: 0.75rem;">⚖️ Atom Count Balance Scales</h3>
+    <div class="element-scales-grid" id="scales-container">
+      <!-- Injected via JavaScript -->
+    </div>
+
+    <!-- Victory Banner -->
+    <div id="victory-card" style="display: none; background: rgba(16, 185, 129, 0.15); border: 2px solid var(--emerald); border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin: 2rem 0;">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎉</div>
+      <h2 style="font-size: 1.8rem; color: #fff; margin-bottom: 0.5rem;">Mass Conserved! Equation Perfectly Balanced!</h2>
+      <p style="color: #a7f3d0; font-size: 1.05rem; margin-bottom: 1.25rem;">
+        Every reactant atom equals every product atom. You earned +100 XP!
+      </p>
+      <button class="btn btn-primary" id="btn-next-lvl">Proceed to Next Equation →</button>
+    </div>
+
+    <!-- Pedagogy Note -->
+    <div class="eli5-box">
+      <div class="eli5-tag">First Principles Rule</div>
+      <p style="font-size: 0.95rem; color: var(--ink-secondary); margin: 0;">
+        <strong>Never change chemical subscripts!</strong> Changing H₂O to H₂O₂ changes refreshing drinking water into 
+        toxic hydrogen peroxide that burns your stomach lining. You can only adjust <em>coefficients</em> in front of the molecules!
+      </p>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const LEVELS = [
+      {
+        id: 1,
+        title: "Iron Rusting",
+        reactants: [
+          { formula: "Fe", atoms: { Fe: 1 }, coef: 1 },
+          { formula: "H₂O", atoms: { H: 2, O: 1 }, coef: 1 }
+        ],
+        products: [
+          { formula: "Fe₃O₄", atoms: { Fe: 3, O: 4 }, coef: 1 },
+          { formula: "H₂", atoms: { H: 2 }, coef: 1 }
+        ],
+        solution: [3, 4, 1, 4]
+      },
+      {
+        id: 2,
+        title: "Methane Combustion",
+        reactants: [
+          { formula: "CH₄", atoms: { C: 1, H: 4 }, coef: 1 },
+          { formula: "O₂", atoms: { O: 2 }, coef: 1 }
+        ],
+        products: [
+          { formula: "CO₂", atoms: { C: 1, O: 2 }, coef: 1 },
+          { formula: "H₂O", atoms: { H: 2, O: 1 }, coef: 1 }
+        ],
+        solution: [1, 2, 1, 2]
+      },
+      {
+        id: 3,
+        title: "Cellular Respiration",
+        reactants: [
+          { formula: "C₆H₁₂O₆", atoms: { C: 6, H: 12, O: 6 }, coef: 1 },
+          { formula: "O₂", atoms: { O: 2 }, coef: 1 }
+        ],
+        products: [
+          { formula: "CO₂", atoms: { C: 1, O: 2 }, coef: 1 },
+          { formula: "H₂O", atoms: { H: 2, O: 1 }, coef: 1 }
+        ],
+        solution: [1, 6, 6, 6]
+      }
+    ];
+
+    let currentLevelIdx = 0;
+    let currentLevel = JSON.parse(JSON.stringify(LEVELS[0]));
+
+    function renderEquation() {
+      const eqContainer = document.getElementById('equation-container');
+      eqContainer.innerHTML = '';
+
+      // Reactants
+      currentLevel.reactants.forEach((mol, idx) => {
+        eqContainer.appendChild(createMoleculeBlock(mol, 'r', idx));
+        if (idx < currentLevel.reactants.length - 1) {
+          const plus = document.createElement('span');
+          plus.textContent = '+';
+          plus.style.color = 'var(--ink-muted)';
+          eqContainer.appendChild(plus);
+        }
+      });
+
+      // Arrow
+      const arrow = document.createElement('span');
+      arrow.textContent = '➔';
+      arrow.style.color = 'var(--accent)';
+      arrow.style.fontSize = '1.8rem';
+      eqContainer.appendChild(arrow);
+
+      // Products
+      currentLevel.products.forEach((mol, idx) => {
+        eqContainer.appendChild(createMoleculeBlock(mol, 'p', idx));
+        if (idx < currentLevel.products.length - 1) {
+          const plus = document.createElement('span');
+          plus.textContent = '+';
+          plus.style.color = 'var(--ink-muted)';
+          eqContainer.appendChild(plus);
+        }
+      });
+
+      updateScales();
+    }
+
+    function createMoleculeBlock(mol, type, idx) {
+      const div = document.createElement('div');
+      div.className = 'molecule-block';
+
+      div.innerHTML = `
+        <div class="coef-stepper">
+          <button class="stepper-btn" onclick="stepCoef('${type}', ${idx}, 1)">▲</button>
+          <button class="stepper-btn" onclick="stepCoef('${type}', ${idx}, -1)">▼</button>
+        </div>
+        <span class="coef-val">${mol.coef}</span>
+        <span style="font-weight: 700;">${mol.formula}</span>
+      `;
+      return div;
+    }
+
+    window.stepCoef = function(type, idx, delta) {
+      const list = type === 'r' ? currentLevel.reactants : currentLevel.products;
+      list[idx].coef = Math.max(1, Math.min(12, list[idx].coef + delta));
+      if (window.GyataAudio) window.GyataAudio.playClick();
+      renderEquation();
+    };
+
+    function updateScales() {
+      // Aggregate element counts on left and right
+      const leftCounts = {};
+      const rightCounts = {};
+      const allElements = new Set();
+
+      currentLevel.reactants.forEach(m => {
+        for (let elem in m.atoms) {
+          allElements.add(elem);
+          leftCounts[elem] = (leftCounts[elem] || 0) + m.atoms[elem] * m.coef;
+        }
+      });
+
+      currentLevel.products.forEach(m => {
+        for (let elem in m.atoms) {
+          allElements.add(elem);
+          rightCounts[elem] = (rightCounts[elem] || 0) + m.atoms[elem] * m.coef;
+        }
+      });
+
+      const scalesContainer = document.getElementById('scales-container');
+      scalesContainer.innerHTML = '';
+      let isAllBalanced = true;
+
+      allElements.forEach(elem => {
+        const left = leftCounts[elem] || 0;
+        const right = rightCounts[elem] || 0;
+        const balanced = left === right;
+        if (!balanced) isAllBalanced = false;
+
+        const card = document.createElement('div');
+        card.className = `scale-card ${balanced ? 'balanced' : 'unbalanced'}`;
+        card.innerHTML = `
+          <div class="scale-sym">${elem}</div>
+          <div class="scale-counts">
+            <span style="color: var(--accent);">Reactants: ${left}</span>
+            <span>${balanced ? '✅' : '⚖️'}</span>
+            <span style="color: var(--emerald);">Products: ${right}</span>
+          </div>
+        `;
+        scalesContainer.appendChild(card);
+      });
+
+      const victoryCard = document.getElementById('victory-card');
+      if (isAllBalanced) {
+        victoryCard.style.display = 'block';
+        window.GyataState.completeLab(`chem_balancer_lvl_${currentLevel.id}`, 100);
+      } else {
+        victoryCard.style.display = 'none';
+      }
+    }
+
+    // Level Switches
+    document.getElementById('btn-lvl-1').addEventListener('click', () => loadLevel(0));
+    document.getElementById('btn-lvl-2').addEventListener('click', () => loadLevel(1));
+    document.getElementById('btn-lvl-3').addEventListener('click', () => loadLevel(2));
+
+    document.getElementById('btn-next-lvl').addEventListener('click', () => {
+      loadLevel((currentLevelIdx + 1) % LEVELS.length);
+    });
+
+    function loadLevel(idx) {
+      currentLevelIdx = idx;
+      currentLevel = JSON.parse(JSON.stringify(LEVELS[idx]));
+      document.querySelectorAll('#btn-lvl-1, #btn-lvl-2, #btn-lvl-3').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+      renderEquation();
+    }
+
+    loadLevel(0);
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matter in Our Surroundings: The Kinetic Particle Dance · Class 9 · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/style.css">
+  <link rel="stylesheet" href="../../../assets/css/gamification.css">
+  <link rel="stylesheet" href="../../../assets/css/lab.css">
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../../../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../../../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Class 9 Science (Chemistry) · Chapter 01</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+    </div>
+  </header>
+
+  <main class="lesson-container">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">Class 9 &gt; Science (Chemistry) &gt; Chapter 01</div>
+      <h1 class="lesson-title">Matter in Our Surroundings: The Kinetic Particle Dance</h1>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">⏱️ 15 min read &amp; sim</div>
+        <div class="lesson-meta-item">🌟 Earn +130 XP</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+      </div>
+    </div>
+
+    <!-- ELI5 Hook -->
+    <div class="eli5-box">
+      <div class="eli5-tag">Explain Like I'm 5</div>
+      <div class="eli5-title">The Intuition Hook</div>
+      <p style="color: var(--ink-secondary); line-height: 1.6; margin: 0;">
+        Everything around you—the air you breathe, the chair you sit on, the water you drink—is made of unimaginably tiny particles constantly vibrating and colliding! Heat is just how fast they are dancing. Heat ice enough, and the particles break their grid to flow as liquid water. Heat more, and they fly into gas!
+      </p>
+    </div>
+
+    <!-- What Broke Without This -->
+    <div class="incident-box">
+      <div class="incident-tag">What Broke Without This? (The Real-World Crisis)</div>
+      <p style="color: #fecdd3; line-height: 1.6; margin: 0;">
+        Steam engines powered the industrial revolution, but engineers constantly suffered catastrophic boiler explosions because they didn't understand latent heat: adding heat to boiling water doesn't increase temperature; it converts liquid bonds into high-pressure vapor expansion!
+      </p>
+    </div>
+
+    <!-- Core Theory -->
+    <h2 style="color: #fff; font-size: 1.6rem; margin: 2rem 0 1rem;">1. Characteristics of Particles & States of Matter</h2>
+    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.5rem 0; line-height: 1.8;">
+      
+        • <strong>Spaces between particles:</strong> Solid &lt; Liquid &lt; Gas<br>
+        • <strong>Force of attraction:</strong> Solid &gt; Liquid &gt; Gas<br>
+        • <strong>Diffusion:</strong> Spontaneous intermixing of particles on their own. Rate increases with temperature!<br>
+        • <strong>Sublimation:</strong> Direct solid to gas without liquid phase (e.g. Camphor, Ammonium Chloride, Dry Ice CO₂).<br>
+        • <strong>Latent Heat:</strong> Hidden heat absorbed during phase transition without temperature change! (Latent heat of fusion &amp; vaporization).
+        
+    </div>
+
+    <!-- Live Pyodide Python Experiment Lab -->
+    <h2 style="color: #fff; font-size: 1.6rem; margin: 2.5rem 0 1rem;">2. Live Python Lab: Interactive First-Principles Simulation</h2>
+
+    <div class="code-sandbox-card">
+      <div class="sandbox-header">
+        <div class="sandbox-title-group">
+          <span>🐍 Pyodide In-Browser Execution Sandbox</span>
+        </div>
+        <div class="sandbox-controls">
+          <button class="run-code-btn" id="run-py-btn">▶ Run Code</button>
+        </div>
+      </div>
+      <div class="sandbox-body">
+        <textarea class="code-editor-area" id="py-code" rows="14"># Simulating temperature during ice heating with Latent Heat
+# Ice absorbs 334 J/g to melt at 0°C without warming up!
+mass_ice_g = 50.0 # grams
+latent_heat_fusion = 334.0 # J/g
+specific_heat_water = 4.184 # J/g°C
+
+heat_to_melt = mass_ice_g * latent_heat_fusion
+heat_to_warm_to_50C = mass_ice_g * specific_heat_water * 50.0
+
+print(f"★ Energy needed to melt {mass_ice_g}g ice at 0°C: {heat_to_melt:,.0f} Joules")
+print(f"★ (During this phase, temperature stays locked at 0°C!)")
+print(f"★ Energy to warm melted water to 50°C: {heat_to_warm_to_50C:,.0f} Joules")
+print(f"★ Total Heat Supplied: {heat_to_melt + heat_to_warm_to_50C:,.0f} Joules")</textarea>
+        <div class="terminal-output-pane" id="py-output">
+          <span class="pyodide-status">Click "Run Code" to execute Python in WebAssembly...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trap Alert Box -->
+    <div class="trap-box">
+      <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--purple); margin-bottom: 0.4rem;">
+        ⚠️ BOARD EXAM TRAP
+      </div>
+      <p style="font-size: 0.95rem; color: #e9d5ff; line-height: 1.6; margin: 0;">
+        Steam at 100°C causes much more severe burns than boiling water at 100°C! Why? Because steam carries extra latent heat of vaporization (2260 J/g) released when it condenses on skin!
+      </p>
+    </div>
+
+    <!-- Checkpoint Quiz -->
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <span class="quiz-tag">🎯 Checkpoint Quiz (Earn +50 XP)</span>
+      </div>
+      <div class="quiz-question">
+        Why does a desert room cooler cool better on a hot, dry day?
+      </div>
+      <div class="quiz-options">
+                <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Evaporation causes cooling, and dry air accelerates evaporation dramatically.')">
+          Because low humidity increases the rate of evaporation, which absorbs heat
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Scientifically impossible.')">
+          Because hot air contains more cold molecules
+        </div>
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Opposite of reality.')">
+          Because water refuses to evaporate on dry days
+        </div>
+      </div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+    </div>
+
+    <!-- Complete Chapter Button -->
+    <div style="text-align: center; margin: 3rem 0;">
+      <button class="btn btn-primary" id="btn-complete-chap" style="padding: 0.85rem 2rem; font-size: 1.1rem;">
+        ✅ Mark Chapter Completed (+130 XP)
+      </button>
+    </div>
+  </main>
+
+  <script src="../../../assets/js/state.js"></script>
+  <script src="../../../assets/js/audio.js"></script>
+  <script src="../../../assets/js/pyodide_runner.js"></script>
+  <script>
+    document.getElementById('run-py-btn').addEventListener('click', async () => {
+      const code = document.getElementById('py-code').value;
+      const out = document.getElementById('py-output');
+      const btn = document.getElementById('run-py-btn');
+      btn.disabled = true;
+
+      await window.GyataPyodide.runCode(code, out, (msg) => {
+        out.innerHTML = `<span class="pyodide-status">${msg}</span>`;
+      });
+      btn.disabled = false;
+    });
+
+    function checkAnswer(el, isCorrect, reason) {
+      const parent = el.parentElement;
+      parent.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'wrong');
+        opt.style.pointerEvents = 'none';
+      });
+
+      const fb = document.getElementById('quiz-fb');
+      fb.className = `quiz-feedback show ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
+      fb.textContent = reason;
+
+      if (isCorrect) {
+        el.classList.add('correct');
+        window.GyataState.addXP(50, 'Answered Quiz correctly');
+      } else {
+        el.classList.add('wrong');
+        if (window.GyataAudio) window.GyataAudio.playError();
+      }
+    }
+
+    document.getElementById('btn-complete-chap').addEventListener('click', () => {
+      window.GyataState.completeModule('c9_sci_01', 130);
+      document.getElementById('btn-complete-chap').textContent = '🎉 Chapter Completed!';
+      document.getElementById('btn-complete-chap').disabled = true;
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

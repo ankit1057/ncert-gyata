@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Light Prism & Rainbow Dispersion Lab · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .prism-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">3D Laboratory · Class 10 Physics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Physics</span> &gt; <span>Chapter 10: Human Eye & The Colorful World</span> &gt; <span>3D Optics Engine</span>
+      </div>
+      <h1 class="lesson-title">3D Glass Prism & Spectral Dispersion (VIBGYOR)</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Isaac Newton used a glass prism to prove that white light isn't pure white: it is a symphony of 7 colors. 
+        Because higher frequency light (violet) travels slower in glass than low frequency light (red), violet bends with 
+        a larger refractive index!
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- 3D Canvas Viewport -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🌈 3D Snell's Law & Refraction Lab</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Rotate: Click + Drag | Zoom: Scroll
+          </div>
+        </div>
+        <div class="canvas-container" id="prism-canvas" style="height: 520px;">
+          <div class="prism-hud">
+            <div>Incident Angle i: <span id="hud-angle" style="color: var(--accent);">45°</span></div>
+            <div>Refractive Index n: <span id="hud-index" style="color: var(--emerald);">1.52 (Crown Glass)</span></div>
+            <div>Angle of Deviation δ: <span id="hud-deviation" style="color: var(--amber);">38.2°</span></div>
+          </div>
+        </div>
+        <div class="sim-legend">
+          <div class="legend-item"><div class="legend-color" style="background: #ffffff;"></div> Incident White Beam</div>
+          <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Red (700nm, Least Bending)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #eab308;"></div> Yellow / Green</div>
+          <div class="legend-item"><div class="legend-color" style="background: #8b5cf6;"></div> Violet (400nm, Maximum Bending)</div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Optical Parameters</h3>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Incident Angle (i)</span>
+              <span id="angle-val" style="color: var(--accent);">45°</span>
+            </div>
+            <input type="range" id="prism-angle" min="25" max="65" step="1" value="45">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Prism Material (Glass Refractive Index)</span>
+              <span id="index-val" style="color: var(--emerald);">1.52</span>
+            </div>
+            <input type="range" id="prism-index" min="1.30" max="1.85" step="0.01" value="1.52">
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            <button class="btn btn-secondary" id="btn-water" style="flex: 1; font-size: 0.78rem;">Water (1.33)</button>
+            <button class="btn btn-secondary active" id="btn-glass" style="flex: 1; font-size: 0.78rem;">Crown (1.52)</button>
+            <button class="btn btn-secondary" id="btn-diamond" style="flex: 1; font-size: 0.78rem;">Flint (1.66)</button>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
+            THE MNEMONIC: VIBGYOR
+          </div>
+          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+            <strong>V</strong>iolet, <strong>I</strong>ndigo, <strong>B</strong>lue, <strong>G</strong>reen, 
+            <strong>Y</strong>ellow, <strong>O</strong>range, <strong>R</strong>ed.<br><br>
+            <em style="color: var(--accent);">Red has the longest wavelength → fastest in glass → bends least!</em><br>
+            <em style="color: #c084fc;">Violet has shortest wavelength → slowest in glass → bends most!</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const container = document.getElementById('prism-canvas');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060913);
+
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 10, 20);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(10, 20, 10);
+    scene.add(dirLight);
+
+    // 3D Glass Triangular Prism
+    const prismShape = new THREE.Shape();
+    const size = 4;
+    prismShape.moveTo(0, size);
+    prismShape.lineTo(-size * 0.866, -size * 0.5);
+    prismShape.lineTo(size * 0.866, -size * 0.5);
+    prismShape.closePath();
+
+    const extrudeSettings = { depth: 5, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.1, bevelThickness: 0.1 };
+    const prismGeo = new THREE.ExtrudeGeometry(prismShape, extrudeSettings);
+    prismGeo.center();
+
+    const prismMat = new THREE.MeshPhysicalMaterial({
+      color: 0x93c5fd,
+      transmission: 0.9,
+      opacity: 1,
+      transparent: true,
+      roughness: 0.05,
+      ior: 1.52,
+      thickness: 4
+    });
+    const prism = new THREE.Mesh(prismGeo, prismMat);
+    prism.rotation.y = Math.PI / 6;
+    scene.add(prism);
+
+    // Light Rays Group
+    const rayGroup = new THREE.Group();
+    scene.add(rayGroup);
+
+    // Spectrum Color Hexes (Red to Violet)
+    const SPECTRUM = [
+      { name: 'Red', color: 0xef4444, bendOffset: 0.00 },
+      { name: 'Orange', color: 0xf97316, bendOffset: 0.05 },
+      { name: 'Yellow', color: 0xeab308, bendOffset: 0.10 },
+      { name: 'Green', color: 0x22c55e, bendOffset: 0.16 },
+      { name: 'Blue', color: 0x3b82f6, bendOffset: 0.22 },
+      { name: 'Indigo', color: 0x6366f1, bendOffset: 0.28 },
+      { name: 'Violet', color: 0xa855f7, bendOffset: 0.36 }
+    ];
+
+    let currentAngle = 45;
+    let currentIOR = 1.52;
+
+    function renderRays() {
+      while (rayGroup.children.length > 0) {
+        rayGroup.remove(rayGroup.children[0]);
+      }
+
+      const angleRad = (currentAngle * Math.PI) / 180;
+      const startX = -14;
+      const startY = 1.5;
+      const hitX = -1.8;
+      const hitY = 0.5;
+
+      // 1. Incident White Ray
+      const whitePoints = [new THREE.Vector3(startX, startY, 0), new THREE.Vector3(hitX, hitY, 0)];
+      const whiteGeo = new THREE.BufferGeometry().setFromPoints(whitePoints);
+      const whiteMat = new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 3 });
+      rayGroup.add(new THREE.Line(whiteGeo, whiteMat));
+
+      // 2. Dispersed Rays passing through and exiting
+      SPECTRUM.forEach(colorItem => {
+        const ior = currentIOR + colorItem.bendOffset;
+        // Snell refraction angle
+        const theta1 = (currentAngle * Math.PI) / 180;
+        const theta2 = Math.asin(Math.sin(theta1) / ior);
+
+        const midX = 1.6;
+        const midY = hitY - Math.tan(theta2) * 1.8;
+
+        const exitTheta = theta2 * 1.4;
+        const exitX = 14;
+        const exitY = midY - (exitX - midX) * Math.tan(exitTheta * 1.5);
+
+        // Inside prism line
+        const inPoints = [new THREE.Vector3(hitX, hitY, 0), new THREE.Vector3(midX, midY, 0)];
+        const inGeo = new THREE.BufferGeometry().setFromPoints(inPoints);
+        const inMat = new THREE.LineBasicMaterial({ color: colorItem.color, transparent: true, opacity: 0.8 });
+        rayGroup.add(new THREE.Line(inGeo, inMat));
+
+        // Exiting rainbow beam
+        const outPoints = [new THREE.Vector3(midX, midY, 0), new THREE.Vector3(exitX, exitY, 0)];
+        const outGeo = new THREE.BufferGeometry().setFromPoints(outPoints);
+        const outMat = new THREE.LineBasicMaterial({ color: colorItem.color, linewidth: 2 });
+        rayGroup.add(new THREE.Line(outGeo, outMat));
+      });
+
+      // Update HUD
+      const devAngle = ((currentIOR - 1) * 60 + (currentAngle - 45) * 0.4).toFixed(1);
+      document.getElementById('hud-deviation').textContent = devAngle + '°';
+    }
+
+    renderRays();
+
+    // Event Listeners
+    const angleSlider = document.getElementById('prism-angle');
+    const indexSlider = document.getElementById('prism-index');
+
+    angleSlider.addEventListener('input', (e) => {
+      currentAngle = parseFloat(e.target.value);
+      document.getElementById('angle-val').textContent = currentAngle + '°';
+      document.getElementById('hud-angle').textContent = currentAngle + '°';
+      renderRays();
+    });
+
+    indexSlider.addEventListener('input', (e) => {
+      currentIOR = parseFloat(e.target.value);
+      document.getElementById('index-val').textContent = currentIOR.toFixed(2);
+      document.getElementById('hud-index').textContent = currentIOR.toFixed(2);
+      prismMat.ior = currentIOR;
+      renderRays();
+    });
+
+    document.getElementById('btn-water').addEventListener('click', () => {
+      currentIOR = 1.33;
+      indexSlider.value = 1.33;
+      document.getElementById('index-val').textContent = '1.33';
+      document.getElementById('hud-index').textContent = '1.33 (Water)';
+      renderRays();
+    });
+
+    document.getElementById('btn-glass').addEventListener('click', () => {
+      currentIOR = 1.52;
+      indexSlider.value = 1.52;
+      document.getElementById('index-val').textContent = '1.52';
+      document.getElementById('hud-index').textContent = '1.52 (Crown Glass)';
+      renderRays();
+    });
+
+    document.getElementById('btn-diamond').addEventListener('click', () => {
+      currentIOR = 1.66;
+      indexSlider.value = 1.66;
+      document.getElementById('index-val').textContent = '1.66';
+      document.getElementById('hud-index').textContent = '1.66 (Flint Glass)';
+      renderRays();
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_3d_prism', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    // Animate Loop
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

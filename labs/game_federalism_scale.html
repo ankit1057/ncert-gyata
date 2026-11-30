@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federalism Power Scale · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .lists-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    @media (max-width: 860px) {
+      .lists-grid { grid-template-columns: 1fr; }
+    }
+    .list-column {
+      background: var(--panel);
+      border: 2px dashed var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: all 0.2s;
+    }
+    .list-column.union-col { border-color: rgba(56, 189, 248, 0.4); }
+    .list-column.state-col { border-color: rgba(16, 185, 129, 0.4); }
+    .list-column.concurrent-col { border-color: rgba(168, 85, 247, 0.4); }
+
+    .items-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      min-height: 100px;
+    }
+    .policy-pill {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .policy-pill:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .policy-pill.correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.15);
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Interactive Game · Class 10 Civics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Political Science</span> &gt; <span>Chapter 2: Federalism</span> &gt; <span>7th Schedule Game</span>
+      </div>
+      <h1 class="lesson-title">Indian Federalism Power-Sharing Scale</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        The Constitution of India avoids power struggles by dividing legislative subjects into 3 distinct lists under Article 246. 
+        Tap each policy subject below to assign it to its rightful constitutional authority!
+      </p>
+    </div>
+
+    <!-- Policy Cards to Assign -->
+    <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 0.5rem;">📜 Available Policy Subjects (Tap to Assign):</h3>
+    <div class="items-pool" id="subjects-pool">
+      <!-- Injected via JS -->
+    </div>
+
+    <!-- 3 Lists Columns -->
+    <div class="lists-grid">
+      <!-- Union List -->
+      <div class="list-column union-col" id="col-union">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem;">
+          <h4 style="color: var(--accent); font-size: 1.1rem; margin: 0;">🏛️ Union List</h4>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">Central Govt</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0;">Subjects of national importance requiring uniform laws across the nation.</p>
+        <div class="col-items" id="items-union" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;"></div>
+      </div>
+
+      <!-- State List -->
+      <div class="list-column state-col" id="col-state">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem;">
+          <h4 style="color: var(--emerald); font-size: 1.1rem; margin: 0;">🌾 State List</h4>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--emerald);">State Govts</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0;">Subjects of state and local importance adapted to local regional conditions.</p>
+        <div class="col-items" id="items-state" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;"></div>
+      </div>
+
+      <!-- Concurrent List -->
+      <div class="list-column concurrent-col" id="col-concurrent">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem;">
+          <h4 style="color: var(--purple); font-size: 1.1rem; margin: 0;">🤝 Concurrent List</h4>
+          <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--purple);">Both Center & State</span>
+        </div>
+        <p style="font-size: 0.78rem; color: var(--ink-muted); margin: 0;">Shared interest subjects. If laws conflict, Union law prevails!</p>
+        <div class="col-items" id="items-concurrent" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.5rem;"></div>
+      </div>
+    </div>
+
+    <!-- Victory Banner -->
+    <div id="victory-banner" style="display: none; background: rgba(16, 185, 129, 0.15); border: 2px solid var(--emerald); border-radius: var(--radius-lg); padding: 2rem; text-align: center; margin: 2rem 0;">
+      <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">⚖️</div>
+      <h2 style="font-size: 1.7rem; color: #fff; margin-bottom: 0.5rem;">Constitutional Harmony Achieved!</h2>
+      <p style="color: #a7f3d0; font-size: 1.05rem; margin-bottom: 1.25rem;">
+        You accurately categorized all 8 subjects. Constitution Guard Badge Unlocked! +150 XP!
+      </p>
+      <button class="btn btn-primary" onclick="window.location.href='../index.html'">Back to Curriculum Hub →</button>
+    </div>
+
+    <div class="incident-box">
+      <div class="incident-tag">What are Residuary Powers?</div>
+      <p style="font-size: 0.95rem; color: #fecdd3; line-height: 1.6; margin: 0;">
+        Subjects that didn't exist in 1950 (such as <strong>Cyber Law, Artificial Intelligence, Computer Software, and Space Exploration</strong>) 
+        are not in any of the 3 lists! Under Article 248, all <em>residuary subjects</em> automatically fall under the Union Government.
+      </p>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const POLICIES = [
+      { id: 'p1', title: '🛡️ National Defense', target: 'union' },
+      { id: 'p2', title: '🚔 Police & Law Order', target: 'state' },
+      { id: 'p3', title: '🎓 Education & Universities', target: 'concurrent' },
+      { id: 'p4', title: '🌐 Foreign Affairs & Treaties', target: 'union' },
+      { id: 'p5', title: '🏥 Public Health & Sanitation', target: 'state' },
+      { id: 'p6', title: '🌲 Forests & Wildlife Protection', target: 'concurrent' },
+      { id: 'p7', title: '🏦 Currency & Banking', target: 'union' },
+      { id: 'p8', title: '🚜 Agriculture & Irrigation', target: 'state' }
+    ];
+
+    let remaining = [...POLICIES];
+    let selectedPolicy = null;
+
+    function renderPool() {
+      const pool = document.getElementById('subjects-pool');
+      pool.innerHTML = '';
+      if (remaining.length === 0) {
+        pool.innerHTML = '<span style="color: var(--emerald); font-weight: 700;">✅ All subjects distributed!</span>';
+        checkVictory();
+        return;
+      }
+
+      remaining.forEach(item => {
+        const pill = document.createElement('div');
+        pill.className = `policy-pill ${selectedPolicy?.id === item.id ? 'active' : ''}`;
+        pill.textContent = item.title;
+        pill.onclick = () => {
+          selectedPolicy = item;
+          if (window.GyataAudio) window.GyataAudio.playClick();
+          renderPool();
+        };
+        pool.appendChild(pill);
+      });
+    }
+
+    function setupListTargets() {
+      ['union', 'state', 'concurrent'].forEach(type => {
+        const col = document.getElementById(`col-${type}`);
+        col.style.cursor = 'pointer';
+        col.onclick = () => {
+          if (!selectedPolicy) {
+            alert('First tap a policy subject from the list above!');
+            return;
+          }
+
+          if (selectedPolicy.target === type) {
+            // Correct placement!
+            if (window.GyataAudio) window.GyataAudio.playSuccess();
+            const targetContainer = document.getElementById(`items-${type}`);
+            const itemPill = document.createElement('div');
+            itemPill.className = 'policy-pill correct';
+            itemPill.textContent = selectedPolicy.title;
+            targetContainer.appendChild(itemPill);
+
+            // Remove from remaining
+            remaining = remaining.filter(r => r.id !== selectedPolicy.id);
+            selectedPolicy = null;
+            renderPool();
+          } else {
+            // Wrong list!
+            if (window.GyataAudio) window.GyataAudio.playError();
+            alert(`Incorrect! That subject belongs to the ${selectedPolicy.target.toUpperCase()} List.`);
+          }
+        };
+      });
+    }
+
+    function checkVictory() {
+      if (remaining.length === 0) {
+        document.getElementById('victory-banner').style.display = 'block';
+        window.GyataState.completeLab('game_federalism_scale', 150);
+      }
+    }
+
+    renderPool();
+    setupListTargets();
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

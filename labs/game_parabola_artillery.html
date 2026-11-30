@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadratic Parabola Artillery Game · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+    .artillery-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Interactive Game · Class 10 Mathematics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Mathematics</span> &gt; <span>Chapter 4: Quadratic Equations</span> &gt; <span>Parabolic Trajectories</span>
+      </div>
+      <h1 class="lesson-title">Quadratic Parabola Artillery Game</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Every thrown ball and cannonball follows a parabolic path governed by 
+        <strong style="color: var(--accent);">y = -a·x² + b·x + c</strong>. 
+        Calculate roots using the quadratic formula to strike the enemy target banner!
+      </p>
+    </div>
+
+    <div class="game-layout">
+      <!-- Canvas Canvas Box -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🎯 Live Parabolic Flight Simulator</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--emerald);">
+            Target Distance: <strong id="target-dist-text">24.0 m</strong>
+          </div>
+        </div>
+        <div class="canvas-container" id="artillery-container" style="height: 480px; position: relative;">
+          <canvas id="artillery-canvas"></canvas>
+          <div class="artillery-hud">
+            <div>Discriminant D: <strong id="hud-d" style="color: var(--amber);">+64.0</strong></div>
+            <div>Peak Apex (Vertex): <span id="hud-apex" style="color: var(--accent);">(12.0, 14.4)</span></div>
+            <div>Landing Root (x): <span id="hud-root" style="color: var(--emerald);">24.0 m</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Parabola Coefficients</h3>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Gravity Pull (a)</span>
+              <span id="val-a" style="color: var(--rose);">0.05</span>
+            </div>
+            <input type="range" id="slider-a" min="0.01" max="0.15" step="0.005" value="0.05">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Launch Angle Factor (b)</span>
+              <span id="val-b" style="color: var(--accent);">1.20</span>
+            </div>
+            <input type="range" id="slider-b" min="0.2" max="2.5" step="0.05" value="1.2">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Tower Height (c)</span>
+              <span id="val-c" style="color: var(--amber);">0.0 m</span>
+            </div>
+            <input type="range" id="slider-c" min="0" max="10" step="1" value="0">
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            <button class="btn btn-primary" id="btn-fire" style="flex: 1;">🚀 FIRE CANNON!</button>
+            <button class="btn btn-secondary" id="btn-new-target" style="flex: 1;">New Target</button>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
+            QUADRATIC FORMULA
+          </div>
+          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+            $$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+            • If <strong>D &gt; 0</strong>: Two distinct real roots (leaves ground, lands on ground).<br>
+            • If <strong>D = 0</strong>: Touches ground at exactly 1 vertex.<br>
+            • If <strong>D &lt; 0</strong>: Imaginary roots (never hits ground).
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const canvas = document.getElementById('artillery-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('artillery-container');
+
+    let a = 0.05;
+    let b = 1.2;
+    let c = 0.0;
+    let targetX = 24.0;
+    let projectile = null;
+
+    function resize() {
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+      draw();
+    }
+    window.addEventListener('resize', resize);
+
+    function calculateMath() {
+      // Equation: y = -a x^2 + b x + c
+      // Roots: -a x^2 + b x + c = 0 => a x^2 - b x - c = 0
+      // D = b^2 - 4(a)(-c) = b^2 + 4ac
+      const D = b * b + 4 * a * c;
+      const vertexX = b / (2 * a);
+      const vertexY = -a * vertexX * vertexX + b * vertexX + c;
+      const rootX = (b + Math.sqrt(Math.max(0, D))) / (2 * a);
+
+      document.getElementById('hud-d').textContent = (D >= 0 ? '+' : '') + D.toFixed(1);
+      document.getElementById('hud-apex').textContent = `(${vertexX.toFixed(1)}, ${vertexY.toFixed(1)})`;
+      document.getElementById('hud-root').textContent = rootX.toFixed(1) + ' m';
+
+      return { D, vertexX, vertexY, rootX };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const groundY = canvas.height - 40;
+      const scaleX = canvas.width / 40;
+      const scaleY = canvas.height / 25;
+
+      // Draw Ground
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, groundY, canvas.width, 40);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 40; x += 5) {
+        ctx.beginPath();
+        ctx.moveTo(x * scaleX, groundY);
+        ctx.lineTo(x * scaleX, groundY + 10);
+        ctx.stroke();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px monospace';
+        ctx.fillText(x + 'm', x * scaleX - 6, groundY + 24);
+      }
+
+      // Draw Target
+      const tx = targetX * scaleX;
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(tx - 12, groundY - 24, 24, 24);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('🎯', tx - 8, groundY - 8);
+
+      // Draw Parabola Curve
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let px = 0; px <= 40; px += 0.2) {
+        const py = -a * px * px + b * px + c;
+        const screenX = px * scaleX;
+        const screenY = groundY - py * scaleY;
+        if (px === 0) ctx.moveTo(screenX, screenY);
+        else ctx.lineTo(screenX, screenY);
+        if (py < 0 && px > 0) break;
+      }
+      ctx.stroke();
+
+      // Draw Cannon at origin
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath();
+      ctx.arc(0, groundY - c * scaleY, 15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw Projectile
+      if (projectile) {
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        const pScreenX = projectile.x * scaleX;
+        const pScreenY = groundY - projectile.y * scaleY;
+        ctx.arc(pScreenX, pScreenY, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Sliders
+    document.getElementById('slider-a').addEventListener('input', (e) => {
+      a = parseFloat(e.target.value);
+      document.getElementById('val-a').textContent = a.toFixed(3);
+      calculateMath();
+      draw();
+    });
+
+    document.getElementById('slider-b').addEventListener('input', (e) => {
+      b = parseFloat(e.target.value);
+      document.getElementById('val-b').textContent = b.toFixed(2);
+      calculateMath();
+      draw();
+    });
+
+    document.getElementById('slider-c').addEventListener('input', (e) => {
+      c = parseFloat(e.target.value);
+      document.getElementById('val-c').textContent = c.toFixed(1) + ' m';
+      calculateMath();
+      draw();
+    });
+
+    document.getElementById('btn-new-target').addEventListener('click', () => {
+      targetX = Math.round(15 + Math.random() * 20);
+      document.getElementById('target-dist-text').textContent = targetX.toFixed(1) + ' m';
+      draw();
+    });
+
+    // Fire Cannon Animation
+    document.getElementById('btn-fire').addEventListener('click', () => {
+      if (window.GyataAudio) window.GyataAudio.playClick();
+      let x = 0;
+      projectile = { x: 0, y: c };
+
+      const interval = setInterval(() => {
+        x += 0.4;
+        const y = -a * x * x + b * x + c;
+        projectile = { x, y };
+        draw();
+
+        if (y <= 0 && x > 0.5) {
+          clearInterval(interval);
+          projectile = null;
+          draw();
+
+          // Check hit
+          if (Math.abs(x - targetX) <= 1.5) {
+            if (window.GyataAudio) window.GyataAudio.playSuccess();
+            alert(`DIRECT HIT AT ${x.toFixed(1)}m! You solved the quadratic equation!`);
+            window.GyataState.completeLab('game_parabola_artillery', 150);
+          } else {
+            if (window.GyataAudio) window.GyataAudio.playError();
+            alert(`Landed at ${x.toFixed(1)}m. Target was at ${targetX.toFixed(1)}m. Adjust coefficients!`);
+          }
+        }
+      }, 16);
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('game_parabola_artillery', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    calculateMath();
+    setTimeout(resize, 100);
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

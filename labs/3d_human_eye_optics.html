@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Eye Optics & Vision Defect Lab · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .eye-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">3D Laboratory · Class 10 Physics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Physics</span> &gt; <span>Chapter 10: Human Eye & Defects</span> &gt; <span>3D Ray Optics</span>
+      </div>
+      <h1 class="lesson-title">3D Human Eye Optics & Vision Defect Lab</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        The human eye functions like a camera with an organic crystalline convex lens. 
+        When the eye elongates (<strong>Myopia</strong>), rays cross too early; when it flattens (<strong>Hypermetropia</strong>), 
+        rays focus behind the retina. Select defects and insert corrective spectacles to restore 20/20 sight!
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- 3D Canvas Box -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>👁️ 3D Ray Tracing Cross-Section</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Rotate: Click + Drag | Zoom: Scroll
+          </div>
+        </div>
+        <div class="canvas-container" id="eye-canvas" style="height: 520px;">
+          <div class="eye-hud">
+            <div>Vision State: <strong id="hud-state" style="color: var(--emerald);">Normal Vision (20/20)</strong></div>
+            <div>Focus Position: <span id="hud-focus" style="color: var(--accent);">On Retina (x = 7.0)</span></div>
+            <div>Spectacle Lens: <span id="hud-lens" style="color: var(--amber);">None</span></div>
+          </div>
+        </div>
+        <div class="sim-legend">
+          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Incident Light Rays</div>
+          <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> Crystalline Eye Lens</div>
+          <div class="legend-item"><div class="legend-color" style="background: #f43f5e;"></div> Retina Wall (Sensory Screen)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #a855f7;"></div> Corrective Eyeglass Lens</div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">👓 Eye Condition & Glasses</h3>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--ink-secondary); display: block; margin-bottom: 0.4rem;">Select Vision State:</label>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <button class="btn btn-secondary active" id="btn-normal">🟢 Normal Eye (Emmetropia)</button>
+              <button class="btn btn-secondary" id="btn-myopia">🔴 Myopia (Nearsightedness)</button>
+              <button class="btn btn-secondary" id="btn-hyper">🟡 Hypermetropia (Farsightedness)</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--ink-secondary); display: block; margin-bottom: 0.4rem;">Corrective Spectacles:</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <button class="btn btn-secondary" id="btn-concave">Concave (-) Lens</button>
+              <button class="btn btn-secondary" id="btn-convex">Convex (+) Lens</button>
+            </div>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
+            THE BOARD EXAM MNEMONIC
+          </div>
+          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+            • <strong>Myopia</strong> → Needs <strong>Concave</strong> lens (Diverging, negative power in diopters)<br>
+            • <strong>Hypermetropia</strong> → Needs <strong>Convex</strong> lens (Converging, positive power in diopters)<br>
+            • <em>Power Formula: P = 1 / f (in metres)</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const container = document.getElementById('eye-canvas');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060913);
+
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 0, 22);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(10, 15, 10);
+    scene.add(dirLight);
+
+    // Eyeball Shell (Transparent Hemisphere)
+    const eyeGroup = new THREE.Group();
+    scene.add(eyeGroup);
+
+    // Eyeball Outline (Back Retina Wall)
+    const retinaGeo = new THREE.TorusGeometry(5, 0.2, 16, 50, Math.PI);
+    const retinaMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
+    const retina = new THREE.Mesh(retinaGeo, retinaMat);
+    retina.rotation.z = -Math.PI / 2;
+    retina.position.set(7, 0, 0);
+    eyeGroup.add(retina);
+
+    // Eye Lens (Convex)
+    const lensGeo = new THREE.CylinderGeometry(2.5, 2.5, 0.6, 32);
+    const lensMat = new THREE.MeshPhysicalMaterial({
+      color: 0x10b981,
+      transmission: 0.85,
+      transparent: true,
+      opacity: 0.9,
+      roughness: 0.1
+    });
+    const eyeLens = new THREE.Mesh(lensGeo, lensMat);
+    eyeLens.rotation.z = Math.PI / 2;
+    eyeLens.position.set(0, 0, 0);
+    eyeGroup.add(eyeLens);
+
+    // Spectacle Lens (Optional)
+    let specLens = null;
+    function setSpectacle(type) {
+      if (specLens) eyeGroup.remove(specLens);
+      if (!type) return;
+
+      const specGeo = new THREE.CylinderGeometry(3.0, 3.0, 0.4, 32);
+      const specMat = new THREE.MeshPhysicalMaterial({
+        color: type === 'concave' ? 0x38bdf8 : 0xa855f7,
+        transmission: 0.9,
+        transparent: true,
+        opacity: 0.85
+      });
+      specLens = new THREE.Mesh(specGeo, specMat);
+      specLens.rotation.z = Math.PI / 2;
+      specLens.position.set(-6, 0, 0);
+      eyeGroup.add(specLens);
+    }
+
+    // Light Rays
+    const raysGroup = new THREE.Group();
+    eyeGroup.add(raysGroup);
+
+    let state = 'normal'; // 'normal' | 'myopia' | 'hyper'
+    let spectacle = null; // null | 'concave' | 'convex'
+
+    function renderRays() {
+      while (raysGroup.children.length > 0) {
+        raysGroup.remove(raysGroup.children[0]);
+      }
+
+      // Calculate focal point X based on condition + spectacle
+      let focalX = 7.0; // on retina
+      if (state === 'myopia') {
+        focalX = 4.2; // in front of retina
+        if (spectacle === 'concave') focalX = 7.0; // corrected!
+        if (spectacle === 'convex') focalX = 2.8; // worse!
+      } else if (state === 'hyper') {
+        focalX = 9.8; // behind retina
+        if (spectacle === 'convex') focalX = 7.0; // corrected!
+        if (spectacle === 'concave') focalX = 11.5; // worse!
+      }
+
+      const rayOffsets = [-2.0, -1.0, 0, 1.0, 2.0];
+      rayOffsets.forEach(y => {
+        const startX = -15;
+        const lensX = 0;
+
+        const points = [];
+        points.push(new THREE.Vector3(startX, y, 0));
+
+        if (spectacle) {
+          const specX = -6;
+          let specY = y;
+          if (spectacle === 'concave') specY = y * 1.15; // diverges
+          if (spectacle === 'convex') specY = y * 0.85;  // converges
+          points.push(new THREE.Vector3(specX, specY, 0));
+          points.push(new THREE.Vector3(lensX, specY, 0));
+        } else {
+          points.push(new THREE.Vector3(lensX, y, 0));
+        }
+
+        // Converge to focal point
+        points.push(new THREE.Vector3(focalX, 0, 0));
+
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+        const mat = new THREE.LineBasicMaterial({
+          color: focalX === 7.0 ? 0x10b981 : 0xf43f5e,
+          linewidth: 2
+        });
+        raysGroup.add(new THREE.Line(geo, mat));
+      });
+
+      // Update HUD
+      const hudState = document.getElementById('hud-state');
+      const hudFocus = document.getElementById('hud-focus');
+      const hudLens = document.getElementById('hud-lens');
+
+      hudFocus.textContent = `Focus at x = ${focalX.toFixed(1)} (Retina at 7.0)`;
+      hudLens.textContent = spectacle ? (spectacle === 'concave' ? 'Concave (-D) Lens' : 'Convex (+D) Lens') : 'None';
+
+      if (focalX === 7.0) {
+        hudState.textContent = '✅ Perfect 20/20 Vision (Focused on Retina)';
+        hudState.style.color = '#10b981';
+      } else if (focalX < 7.0) {
+        hudState.textContent = '❌ Myopia: Focused in Front of Retina (Blurry Distance)';
+        hudState.style.color = '#f43f5e';
+      } else {
+        hudState.textContent = '❌ Hypermetropia: Focused Behind Retina (Blurry Near)';
+        hudState.style.color = '#f59e0b';
+      }
+    }
+
+    renderRays();
+
+    // Controls
+    document.getElementById('btn-normal').addEventListener('click', () => {
+      state = 'normal';
+      spectacle = null;
+      setSpectacle(null);
+      document.querySelectorAll('#btn-normal, #btn-myopia, #btn-hyper').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-normal').classList.add('active');
+      renderRays();
+    });
+
+    document.getElementById('btn-myopia').addEventListener('click', () => {
+      state = 'myopia';
+      spectacle = null;
+      setSpectacle(null);
+      document.querySelectorAll('#btn-normal, #btn-myopia, #btn-hyper').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-myopia').classList.add('active');
+      renderRays();
+    });
+
+    document.getElementById('btn-hyper').addEventListener('click', () => {
+      state = 'hyper';
+      spectacle = null;
+      setSpectacle(null);
+      document.querySelectorAll('#btn-normal, #btn-myopia, #btn-hyper').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-hyper').classList.add('active');
+      renderRays();
+    });
+
+    document.getElementById('btn-concave').addEventListener('click', () => {
+      spectacle = (spectacle === 'concave') ? null : 'concave';
+      setSpectacle(spectacle);
+      renderRays();
+      if (spectacle && state === 'myopia' && window.GyataAudio) window.GyataAudio.playSuccess();
+    });
+
+    document.getElementById('btn-convex').addEventListener('click', () => {
+      spectacle = (spectacle === 'convex') ? null : 'convex';
+      setSpectacle(spectacle);
+      renderRays();
+      if (spectacle && state === 'hyper' && window.GyataAudio) window.GyataAudio.playSuccess();
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_3d_eye_optics', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

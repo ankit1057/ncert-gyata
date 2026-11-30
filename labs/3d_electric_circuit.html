@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Electric Circuit & Ohm's Law Lab · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .circuit-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">3D Laboratory · Class 10 Physics</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Back to Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">
+        <span>Class 10 Physics</span> &gt; <span>Chapter 11: Electricity</span> &gt; <span>3D Circuit Engine</span>
+      </div>
+      <h1 class="lesson-title">3D Electric Circuit & Ohm's Law (V = IR)</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Voltage (V) drives electrons through resistive obstacles. Toggle between <strong>Series</strong> (single highway, shared current) 
+        and <strong>Parallel</strong> (split pathways, equal voltage), and watch bulbs glow in real-time according to Joule's power law 
+        <strong style="color: var(--amber);">P = I²R = V²/R</strong>!
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- 3D Circuit Canvas -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>💡 3D Dynamic Circuit Sandbox</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Rotate: Drag | Zoom: Scroll
+          </div>
+        </div>
+        <div class="canvas-container" id="circuit-canvas" style="height: 520px;">
+          <div class="circuit-hud">
+            <div>Supply Voltage: <strong id="hud-v" style="color: var(--accent);">12.0 V</strong></div>
+            <div>Equivalent Resistance: <strong id="hud-req" style="color: var(--rose);">10.0 Ω</strong></div>
+            <div>Total Current (Ammeter): <strong id="hud-i" style="color: var(--emerald);">1.20 A</strong></div>
+            <div>Total Power Dissipated: <strong id="hud-p" style="color: var(--amber);">14.4 W</strong></div>
+          </div>
+        </div>
+        <div class="sim-legend">
+          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Copper Wire / Moving Electrons</div>
+          <div class="legend-item"><div class="legend-color" style="background: #f43f5e;"></div> DC Voltage Source (Battery)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #fbbf24;"></div> Glowing Filament Bulb</div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Circuit Controls</h3>
+
+          <div style="margin-bottom: 1.25rem;">
+            <label style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--ink-secondary); display: block; margin-bottom: 0.4rem;">Wiring Configuration:</label>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+              <button class="btn btn-secondary active" id="btn-series" style="padding: 0.4rem; font-size: 0.82rem;">Series Circuit</button>
+              <button class="btn btn-secondary" id="btn-parallel" style="padding: 0.4rem; font-size: 0.82rem;">Parallel Circuit</button>
+            </div>
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Battery Voltage (V)</span>
+              <span id="volt-val" style="color: var(--accent);">12 V</span>
+            </div>
+            <input type="range" id="slider-v" min="2" max="24" step="1" value="12">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1rem;">
+            <div class="control-label">
+              <span>Resistor 1 (Bulb A)</span>
+              <span id="r1-val" style="color: var(--rose);">4 Ω</span>
+            </div>
+            <input type="range" id="slider-r1" min="1" max="20" step="1" value="4">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Resistor 2 (Bulb B)</span>
+              <span id="r2-val" style="color: var(--rose);">6 Ω</span>
+            </div>
+            <input type="range" id="slider-r2" min="1" max="20" step="1" value="6">
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="incident-box" style="margin: 0; padding: 1.2rem;">
+          <div class="incident-tag">Why Household Circuits Use Parallel</div>
+          <p style="font-size: 0.85rem; color: #fecdd3; line-height: 1.5; margin: 0;">
+            In a series string of Diwali lights, if 1 bulb fuses, the entire circuit breaks! In parallel, each appliance 
+            gets the full 220V voltage and operates on its own independent switch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const container = document.getElementById('circuit-canvas');
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060913);
+
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+    camera.position.set(0, 16, 20);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(5, 15, 10);
+    scene.add(dirLight);
+
+    // Circuit 3D Elements
+    const circuitGroup = new THREE.Group();
+    scene.add(circuitGroup);
+
+    // Battery (Cylinder in corner)
+    const batGeo = new THREE.CylinderGeometry(0.8, 0.8, 3, 32);
+    const batMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.5 });
+    const battery = new THREE.Mesh(batGeo, batMat);
+    battery.rotation.z = Math.PI / 2;
+    battery.position.set(0, 0, 6);
+    circuitGroup.add(battery);
+
+    // Light Bulbs
+    function createBulb(pos) {
+      const g = new THREE.Group();
+      // Socket
+      const sockGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.8, 16);
+      const sockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.8 });
+      const sock = new THREE.Mesh(sockGeo, sockMat);
+      g.add(sock);
+
+      // Glass Globe
+      const globeGeo = new THREE.SphereGeometry(1.0, 32, 32);
+      const globeMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.65,
+        roughness: 0.1
+      });
+      const globe = new THREE.Mesh(globeGeo, globeMat);
+      globe.position.y = 1.0;
+      g.add(globe);
+
+      // Filament PointLight
+      const light = new THREE.PointLight(0xfbbf24, 1.0, 15);
+      light.position.y = 1.0;
+      g.add(light);
+
+      g.position.copy(pos);
+      circuitGroup.add(g);
+      return { group: g, globe, light, globeMat };
+    }
+
+    const bulbA = createBulb(new THREE.Vector3(-4, 0, -4));
+    const bulbB = createBulb(new THREE.Vector3(4, 0, -4));
+
+    // Electrons array
+    const electrons = [];
+    const electronCount = 40;
+    for (let i = 0; i < electronCount; i++) {
+      const eGeo = new THREE.SphereGeometry(0.18, 8, 8);
+      const eMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const eMesh = new THREE.Mesh(eGeo, eMat);
+      circuitGroup.add(eMesh);
+      electrons.push({ mesh: eMesh, progress: i / electronCount });
+    }
+
+    // Wires (Square loop)
+    const wirePoints = [
+      new THREE.Vector3(-6, 0, 6),
+      new THREE.Vector3(6, 0, 6),
+      new THREE.Vector3(6, 0, -4),
+      new THREE.Vector3(-6, 0, -4),
+      new THREE.Vector3(-6, 0, 6)
+    ];
+    const wireGeo = new THREE.BufferGeometry().setFromPoints(wirePoints);
+    const wireMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, linewidth: 3 });
+    const wireLine = new THREE.Line(wireGeo, wireMat);
+    circuitGroup.add(wireLine);
+
+    // State Variables
+    let isSeries = true;
+    let voltage = 12;
+    let r1 = 4;
+    let r2 = 6;
+
+    function recalculate() {
+      let req, current, p1, p2, totalPower;
+
+      if (isSeries) {
+        req = r1 + r2;
+        current = voltage / req;
+        p1 = current * current * r1;
+        p2 = current * current * r2;
+        totalPower = p1 + p2;
+        bulbA.group.position.set(-3, 0, -4);
+        bulbB.group.position.set(3, 0, -4);
+      } else {
+        req = (r1 * r2) / (r1 + r2);
+        current = voltage / req;
+        p1 = (voltage * voltage) / r1;
+        p2 = (voltage * voltage) / r2;
+        totalPower = p1 + p2;
+        bulbA.group.position.set(0, 0, -2);
+        bulbB.group.position.set(0, 0, -6);
+      }
+
+      // Update Bulbs glow
+      const bIntensityA = Math.min(p1 / 15, 3.5);
+      const bIntensityB = Math.min(p2 / 15, 3.5);
+
+      bulbA.light.intensity = bIntensityA;
+      bulbB.light.intensity = bIntensityB;
+      bulbA.globeMat.emissive = new THREE.Color(0xfbbf24).multiplyScalar(bIntensityA * 0.4);
+      bulbB.globeMat.emissive = new THREE.Color(0xfbbf24).multiplyScalar(bIntensityB * 0.4);
+
+      // HUD
+      document.getElementById('hud-v').textContent = voltage.toFixed(1) + ' V';
+      document.getElementById('hud-req').textContent = req.toFixed(1) + ' Ω';
+      document.getElementById('hud-i').textContent = current.toFixed(2) + ' A';
+      document.getElementById('hud-p').textContent = totalPower.toFixed(1) + ' W';
+
+      return current;
+    }
+
+    recalculate();
+
+    // Controls
+    document.getElementById('slider-v').addEventListener('input', (e) => {
+      voltage = parseFloat(e.target.value);
+      document.getElementById('volt-val').textContent = voltage + ' V';
+      recalculate();
+    });
+
+    document.getElementById('slider-r1').addEventListener('input', (e) => {
+      r1 = parseFloat(e.target.value);
+      document.getElementById('r1-val').textContent = r1 + ' Ω';
+      recalculate();
+    });
+
+    document.getElementById('slider-r2').addEventListener('input', (e) => {
+      r2 = parseFloat(e.target.value);
+      document.getElementById('r2-val').textContent = r2 + ' Ω';
+      recalculate();
+    });
+
+    document.getElementById('btn-series').addEventListener('click', () => {
+      isSeries = true;
+      document.getElementById('btn-series').classList.add('active');
+      document.getElementById('btn-parallel').classList.remove('active');
+      recalculate();
+    });
+
+    document.getElementById('btn-parallel').addEventListener('click', () => {
+      isSeries = false;
+      document.getElementById('btn-parallel').classList.add('active');
+      document.getElementById('btn-series').classList.remove('active');
+      recalculate();
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_3d_circuit', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    // Helper: evaluate point on square wire loop
+    function getWirePoint(t) {
+      // perimeter = 12 + 10 + 12 + 10 = 44
+      const p = t % 1.0;
+      if (p < 0.272) {
+        // -6, 6 to 6, 6
+        const sub = p / 0.272;
+        return new THREE.Vector3(-6 + sub * 12, 0, 6);
+      } else if (p < 0.5) {
+        // 6, 6 to 6, -4
+        const sub = (p - 0.272) / (0.5 - 0.272);
+        return new THREE.Vector3(6, 0, 6 - sub * 10);
+      } else if (p < 0.772) {
+        // 6, -4 to -6, -4
+        const sub = (p - 0.5) / (0.772 - 0.5);
+        return new THREE.Vector3(6 - sub * 12, 0, -4);
+      } else {
+        // -6, -4 to -6, 6
+        const sub = (p - 0.772) / (1.0 - 0.772);
+        return new THREE.Vector3(-6, 0, -4 + sub * 10);
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const cur = recalculate();
+      const speed = cur * 0.003;
+
+      electrons.forEach(e => {
+        e.progress = (e.progress + speed) % 1.0;
+        e.mesh.position.copy(getWirePoint(e.progress));
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>
