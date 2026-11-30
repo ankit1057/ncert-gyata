@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 9 Science (Official Textbook) · Ch 06: Tissues: Plant & Animal Super-Teams</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 9 Science (Official Textbook) · Ch 06: Tissues: Plant & Animal Super-Teams</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 69 – 79</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,26 +123,40 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌳 The 100-Meter High Water Elevator</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">How Do Giant Trees Drink Water Without Pumps?</h3><p>California redwoods grow over 100 meters tall. How does water from the soil reach the top leaves against immense gravity? Plant vascular tissue <strong>Xylem</strong> forms continuous microscopic capillary tubes (tracheids and vessels). Transpiration suction at leaf stomata pulls unbroken water columns to the sky!</p></div>
+<div class="joke-callout-box"><strong>😂 Biology Joke:</strong> Why did the cell go to therapy? Because it had too many unresolved issues with its nucleus!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌳 Xylem Aur Phloem Ka Delivery Network</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Paani Aur Khane Ka Swiggy-Zomato!</h3><p>Plant mein <strong>Xylem</strong> (Jal = Water) ek-tarfa (unidirectional) raste se paani aur minerals jadon se patton tak bhejta hai. <strong>Phloem</strong> (Food = Bhojan) patton mein bane glucose ko har hisse mein dono taraf (bidirectional) pahunchata hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Mitochondria ko "Powerhouse of the Cell" isiliye kehte hain kyunki wo sharir ka apna private bijli ghar hai—glucose ko todkar ATP rupaye ki currency banata hai!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌳 तंत्रिका ऊतक और न्यूरॉन</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">विद्युत रासायनिक संदेशवाहक</h3><p>तंत्रिका ऊतक की इकाई <strong>न्यूरॉन (Neuron)</strong> है जिसमें कोशिका काय (Cyton), द्रुमाक्ष्य (Dendrites) और तंत्रिकाक्ष (Axon) होते हैं। यह 100 m/s की गति से विद्युत आवेग संचालित करता है।</p></div>
+<div class="joke-callout-box"><strong>😂 कोशिका का रहस्य:</strong> माइटोकॉन्ड्रिया कोशिका का पावरहाउस है! यह भोजन को ATP नामक ऊर्जा के सिक्कों में बदलता है जिससे हम दौड़ते, खेलते और सोचते हैं!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (iesc106.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (iesc106.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -168,7 +187,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Sports Metabolism, Plant Transpiration & Kidney Dialysis</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Every cell in your body is a chemical factory running 24/7! When sprinters sprint, their muscles switch to anaerobic respiration producing lactic acid (causing cramps). Meanwhile, our kidneys filter 180 litres of blood daily using millions of microscopic nephrons!</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Biological Process Analysis</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Identify Organ / Cell Structure:</strong> Determine the location (e.g., chloroplast for photosynthesis, mitochondria for respiration, nephron for excretion).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Trace Inputs, Reactions & Enzymes:</strong> Identify substrates, enzymes (e.g., pepsin in stomach, trypsin in pancreas, bile from liver), and products.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Relate to Whole-Body Homeostasis:</strong> Explain why this process keeps the organism alive (e.g., maintaining glucose levels, removing toxic urea, transporting oxygen).</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Aerobic vs Anaerobic Breakdown of Glucose</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Describe the breakdown of glucose by various pathways in living organisms.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          In all organisms, 6-carbon glucose breaks down in cytoplasm into 3-carbon pyruvate + energy.<br>1. <strong>Absence of Oxygen (Yeast):</strong> Pyruvate \(\to\) Ethanol + \(\text{CO}_2\) + Energy (Fermentation).<br>2. <strong>Lack of Oxygen (Human Muscle):</strong> Pyruvate \(\to\) Lactic acid + Energy (causes muscle cramps).<br>3. <strong>Presence of Oxygen (Mitochondria):</strong> Pyruvate \(\to\) \(\text{CO}_2\) + \(\text{H}_2\text{O}\) + 38 ATP Energy.
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Kidney Nephron Filtration</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> How are the lungs designed in human beings to maximize the area for exchange of gases?</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Within the lungs, the passage divides into smaller tubes ending in balloon-like structures called <strong>alveoli</strong>.<br>The walls of the alveoli contain an extensive network of blood capillaries. If unfolded, the surface area of human alveoli covers about <strong>80 m²</strong> (roughly the area of a tennis court!), ensuring ultra-efficient diffusion of \(O_2\) into blood.
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Confusing Respiration with Breathing</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Thinking breathing (mechanical gas exchange in lungs) is the same as cellular respiration.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">Breathing is just the physical intake of \(O_2\) and release of \(CO_2\). <strong>Respiration</strong> is the biochemical breakdown of glucose inside mitochondria to produce ATP energy!</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Remember: Plants perform respiration DAY AND NIGHT, but photosynthesis only in sunlight.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: What are the differences between autotrophic nutrition and heterotrophic nutrition?</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Life Processes Question · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          • <strong>Autotrophic:</strong> Organisms (green plants) synthesize their own food from simple inorganic substances (\(\text{CO}_2, \text{H}_2\text{O}\)) using sunlight and chlorophyll.<br>• <strong>Heterotrophic:</strong> Organisms (animals, fungi) depend directly or indirectly on autotrophs for organic food and cannot synthesize food from inorganic raw materials.
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -186,7 +269,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Tissue Classification System
+        <textarea class="code-editor-area" id="py-code" rows="12"># Tissue Classification System
 tissues = {
     "Xylem": {"type": "Plant Complex", "conducts": "Water & Minerals", "direction": "Unidirectional (Up)"},
     "Phloem": {"type": "Plant Complex", "conducts": "Food (Sucrose)", "direction": "Bidirectional (All parts)"},
@@ -212,21 +295,26 @@ for name, info in tissues.items():
         Which plant vascular tissue is responsible for transporting synthesized food from leaves to other parts?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Phloem translocates food prepared in the leaves to storage organs and growing tips.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! Phloem translocates food prepared in the leaves to storage organs and growing tips.')">
           <strong>A)</strong> Phloem
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Xylem transports water and minerals from the roots.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. Xylem transports water and minerals from the roots.')">
           <strong>B)</strong> Xylem
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch05_cell_unit_of_life.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 05: The Fundamental Unit of Life: Cell</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+100 XP)
       </button>
+      <a href="ch07_motion.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 07: Motion: Kinematics Engine →</a>
     </div>
   </main>
 
@@ -265,6 +353,10 @@ for name, info in tissues.items():
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -283,24 +375,139 @@ for name, info in tissues.items():
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

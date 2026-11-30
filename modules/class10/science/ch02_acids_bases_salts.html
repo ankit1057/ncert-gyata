@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +120 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 10 Science Textbook · Ch 02: Acids, Bases and Salts: pH Scale</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 10 Science Textbook · Ch 02: Acids, Bases and Salts: pH Scale</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 17 – 38</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,26 +123,40 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧪 Søren Sørensen & The Power of Hydrogen</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">How Carlsberg Brewery Invented the pH Scale</h3><p>In 1909, Danish biochemist Søren Sørensen was working at the Carlsberg Beer Laboratory in Copenhagen. Brewing tasty beer required controlling acidity. He invented the <strong>pH scale</strong> ('potenz' = power of Hydrogen). Because \(pH = -\log[H^+]\), every 1 unit change in pH means a 10-fold change in acidity! pH 3 lemon juice is 10,000 times more acidic than pH 7 pure water!</p></div>
+<div class="joke-callout-box"><strong>😂 Chemistry Humor:</strong> If you're not part of the solution, you're part of the precipitate!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧪 Sørensen Chacha Ka pH Scale</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Hydrogen Ions Ki Taakat</h3><p>1909 mein Sørensen ne pH scale banaya: 7 neutral hota hai. 7 se jitna kam jaoge, utna tez acid (pH 1 battery acid!). 7 se upar jaoge toh tez base (pH 14 caustic soda!). Har ek number par acidity 10 guna badhti hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Chemical reaction ek Bollywood shaadi jaisi hai: purane rishte toot te hain, naye rishte bante hain, par kul milakar parivar ke sadasya (atoms) utne hi rehte hain!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧪 सोरेनसेन और pH पैमाना</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">अम्ल और क्षार की तीव्रता</h3><p>pH पैमाने पर 0 से 14 तक मान होता है। मानव शरीर 7.0 से 7.8 pH सीमा के बीच कार्य करता है। अम्ल वर्षा का pH मान 5.6 से कम होता है।</p></div>
+<div class="joke-callout-box"><strong>😂 रासायनिक नियम:</strong> द्रव्यमान संरक्षण का नियम (Conservation of Mass) कहता है: अभिक्रिया से पहले और बाद में परमाणुओं की गिनती बराबर होनी चाहिए!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jesc102.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jesc102.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -179,7 +198,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Cooking Food, Rusting of Iron & Digestion in Stomach</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Every sizzle in the kitchen, every rusty gate outside, and the conversion of glucose into energy inside your body is a chemical reaction! The Law of Conservation of Mass demands that not a single atom is lost—they only swap chemical partners.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Chemical Equation Balancing</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Count Atoms of Each Element:</strong> Write LHS and RHS atom counts in a small table for reactants and products. Never change subscripts (\(\text{H}_2\text{O}\) cannot become \(\text{H}_2\text{O}_2\))!</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Balance Elements with Largest Discrepancy:</strong> Balance metals first, then non-metals, then hydrogen, and oxygen last by placing integer coefficients in front of formulas.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Re-verify Atom Conservation:</strong> Multiply through and ensure: Total Atoms (LHS) = Total Atoms (RHS) for every element.</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Balancing Complex Chemical Reaction</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Balance the skeletal equation: \(\text{Fe} + \text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + \text{H}_2\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Step 1: Metal count: Fe has 1 (LHS) and 3 (RHS). Put coefficient 3 before Fe: \(3\text{Fe} + \text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + \text{H}_2\).<br>Step 2: Oxygen count: O has 1 (LHS) and 4 (RHS). Put coefficient 4 before \(H_2O\): \(3\text{Fe} + 4\text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + \text{H}_2\).<br>Step 3: Hydrogen count: H has \(4 \times 2 = 8\) (LHS) and 2 (RHS). Put coefficient 4 before \(H_2\):<br>Balanced Equation: \(\mathbf{3\text{Fe} + 4\text{H}_2\text{O} \to \text{Fe}_3\text{O}_4 + 4\text{H}_2}\). Verified!
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Identifying Redox Reaction</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> In the reaction: \(\text{CuO} + \text{H}_2 \xrightarrow{\Delta} \text{Cu} + \text{H}_2\text{O}\), identify the substance oxidized, reduced, oxidizing agent, and reducing agent.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          • Substance oxidized: \(\text{H}_2\) (gains oxygen to become \(\text{H}_2\text{O}\)).<br>• Substance reduced: \(\text{CuO}\) (loses oxygen to become \(\text{Cu}\)).<br>• Oxidizing agent: \(\text{CuO}\) (provides oxygen).<br>• Reducing agent: \(\text{H}_2\) (takes away oxygen).
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Changing Chemical Subscripts Instead of Coefficients</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Writing \(H_2 + O_2 \to H_2O_2\) to balance water formation instead of \(2H_2 + O_2 \to 2H_2O\).</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">Subscripts define the chemical identity! Changing \(H_2O\) (harmless water) to \(H_2O_2\) (toxic hydrogen peroxide) changes the substance. You are ONLY allowed to alter the big numbers in front (coefficients).</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Always balance Oxygen and Hydrogen last—they appear in multiple compounds.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: Why does the colour of copper sulphate solution change when an iron nail is dipped in it?</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Activity 1.9 Question · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Iron is more reactive than copper (higher in reactivity series).<br>Iron displaces copper from copper sulphate solution forming light green iron(II) sulphate:<br>\(\text{Fe (s)} + \text{CuSO}_4\text{ (aq, blue)} \to \text{FeSO}_4\text{ (aq, green)} + \text{Cu (s, reddish brown)}\).<br>The blue colour fades and changes to light green as ferrous ions enter solution.
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -197,7 +280,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">import math
+        <textarea class="code-editor-area" id="py-code" rows="12">import math
 
 # pH = -log10[H+]
 def calc_ph(h_conc):
@@ -232,21 +315,26 @@ for name, conc in samples.items():
         When Plaster of Paris (CaSO4 · 1/2 H2O) is mixed with water, what hard solid does it reform?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! POP sets into a hard solid mass called gypsum upon absorbing 1.5 molecules of crystallization water.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! POP sets into a hard solid mass called gypsum upon absorbing 1.5 molecules of crystallization water.')">
           <strong>A)</strong> Gypsum (CaSO4 · 2H2O)
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. POP + 1.5 H2O forms Gypsum (CaSO4 · 2H2O).')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. POP + 1.5 H2O forms Gypsum (CaSO4 · 2H2O).')">
           <strong>B)</strong> Bleaching powder (CaOCl2)
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch01_chemical_reactions.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 01: Chemical Reactions and Equations</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+120 XP)
       </button>
+      <a href="ch03_metals_non_metals.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 03: Metals and Non-Metals: Reactivity Series →</a>
     </div>
   </main>
 
@@ -285,6 +373,10 @@ for name, conc in samples.items():
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -303,24 +395,139 @@ for name, conc in samples.items():
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

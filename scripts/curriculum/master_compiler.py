@@ -20,6 +20,7 @@ sys.path.append(os.path.join(BASE_DIR, 'scripts', 'curriculum'))
 import generate_complete_ncert_curriculum as gcc
 from curriculum_data_builder import build_ncert_official_html
 import common
+import chapter_enricher
 import data_c10_math as c10m
 import data_c10_science as c10s
 import data_c10_social as c10soc
@@ -325,8 +326,25 @@ def compile_all():
     py_errors = []
 
     for idx, ch in enumerate(chapters, 1):
-        html = common.render_chapter_html(ch)
-        full_path = os.path.join(BASE_DIR, ch['path'])
+        # Determine previous chapter in the same grade & subject
+        prev_ch = None
+        if idx > 1:
+            candidate = chapters[idx - 2]
+            if candidate['grade'] == ch['grade'] and candidate['subject'] == ch['subject']:
+                prev_ch = candidate
+
+        # Determine next chapter in the same grade & subject
+        next_ch = None
+        if idx < len(chapters):
+            candidate = chapters[idx]
+            if candidate['grade'] == ch['grade'] and candidate['subject'] == ch['subject']:
+                next_ch = candidate
+
+        # Enrich chapter with Solved Examples, Exercises, Recipes, Pitfalls, Real-world boxes, Jokes, Prev/Next URLs
+        enriched_ch, prev_url, prev_title, next_url, next_title = chapter_enricher.enrich_chapter_data(ch, prev_ch, next_ch)
+
+        html = common.render_chapter_html(enriched_ch, prev_url, prev_title, next_url, next_title)
+        full_path = os.path.join(BASE_DIR, enriched_ch['path'])
         os.makedirs(os.path.dirname(full_path), exist_ok=True)
         
         with open(full_path, 'w', encoding='utf-8') as f:
@@ -334,13 +352,13 @@ def compile_all():
         
         # Verify python code syntax
         try:
-            ast.parse(ch['code'])
+            ast.parse(enriched_ch['code'])
         except Exception as e:
-            py_errors.append((ch['id'], ch['title'], str(e)))
+            py_errors.append((enriched_ch['id'], enriched_ch['title'], str(e)))
 
         success_count += 1
         if idx % 25 == 0 or idx == len(chapters):
-            print(f"[{idx}/{len(chapters)}] Compiled: {ch['id']} -> {ch['path']}")
+            print(f"[{idx}/{len(chapters)}] Compiled: {enriched_ch['id']} -> {enriched_ch['path']}")
 
     print(f"\nSuccessfully compiled {success_count} standalone HTML chapter modules.")
 

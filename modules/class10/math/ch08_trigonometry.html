@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +120 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 10 Math Textbook · Ch 08: Introduction to Trigonometry</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 10 Math Textbook · Ch 08: Introduction to Trigonometry</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 173 – 194</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,26 +123,40 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">📐 Aryabhata & The Shadow Triangles</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">From Aryabhata's 'Jya' to Modern Sine</h3><p>In 499 CE in Pataliputra (Patna), the brilliant astronomer Aryabhata defined the half-chord of a circle as <em>ardha-jya</em> (later shortened to <em>jya</em>). Arab mathematicians translated it as <em>jiba</em>, and when Latin translators reached Spain, they mistook it for the Latin word <em>sinus</em> (meaning fold or bay)—which gave us <strong>sine</strong>! Trigonometry is India's timeless gift to navigation and celestial astronomy!</p></div>
+<div class="joke-callout-box"><strong>😂 Trig Pun:</strong> Never date a calculator, they're always plotting \(\sin\) and making tangents!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">📐 Aryabhata Ki 'Jya' Se Bana Sine</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Pandit Badri Prasad Har Har Bole!</h3><p>Patna ke mahan khagolshastri Aryabhata ne 499 CE mein 'Jya' banaya jo Latin mein 'sinus' aur aage chal kar 'sine' bana! Trick yaad rakho: PBP / HHB (Pandit Badri Prasad / Har Har Bole)!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Mnemonic:</strong> "Pandit Badri Prasad, Har Har Bole" (\(P/H = \sin\), \(B/H = \cos\), \(P/B = \tan\)). Ek baar ye rat liya toh trigonometry ke saare sawal hal!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">📐 आर्यभट और त्रिकोणमिति का उद्भव</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">'ज्या' से 'Sine' तक की यात्रा</h3><p>सन् 499 में महान भारतीय गणितज्ञ आर्यभट ने वृत्त की अर्ध-ज्या की अवधारणा दी, जिससे आधुनिक साइन (sin) की उत्पत्ति हुई। त्रिकोणमिति त्रिभुज की भुजाओं और कोणों के बीच संबंधों का अध्ययन है।</p></div>
+<div class="joke-callout-box"><strong>😂 याद रखने का मंत्र:</strong> "LAL / KAK" (लम्ब/कर्ण = sin, आधार/कर्ण = cos, लम्ब/आधार = tan)। यह देसी सूत्र त्रिकोणमिति को चुटकियों में आसान बना देता है!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh108.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh108.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -179,7 +198,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: GPS Satellites, Mountain Surveying & Skyscraper Architecture</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Trigonometry lets you measure the height of Mount Everest or the Burj Khalifa without ever climbing to the top! By measuring just your baseline distance and the angle of elevation \(\theta\) with a theodolite, \(\tan\theta = \text{height} / \text{distance}\) gives the exact height.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Heights & Distances Recipe</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Draw the Right-Angled Triangle:</strong> Sketch the observer, the tower/building, and mark the horizontal line of sight and angle of elevation/depression.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Choose the Correct Trig Ratio:</strong> If you know Opposite and need Adjacent (or vice versa), use \(\tan\theta\). If Hypotenuse is involved (ladder/kite string), use \(\sin\theta\) or \(\cos\theta\).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Plug Exact Standard Angles:</strong> Use standard values: \(\tan 30^\circ = 1/\sqrt{3}\), \(\tan 45^\circ = 1\), \(\tan 60^\circ = \sqrt{3}\). Solve for the height.</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Tower Height from Elevation</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> A tower stands vertically on the ground. From a point 15 m away from the foot of the tower, the angle of elevation of the top is \(60^\circ\). Find the height of the tower.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Let height of tower be \(h\) and distance from foot be \(d = 15\text{ m}\).<br>Angle of elevation \(\theta = 60^\circ\).<br>In the right triangle: \(\tan 60^\circ = \frac{\text{Opposite}}{\text{Adjacent}} = \frac{h}{15}\)<br>We know \(\tan 60^\circ = \sqrt{3}\).<br>\(\sqrt{3} = \frac{h}{15} \implies h = 15\sqrt{3}\text{ m} \approx 15 \times 1.732 = 25.98\text{ m}\).<br>The height of the tower is <strong>\(15\sqrt{3}\) metres</strong>.
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Fundamental Trigonometric Identity</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Prove that \(\frac{\sin\theta}{1 + \cos\theta} + \frac{1 + \cos\theta}{\sin\theta} = 2\csc\theta\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Take common denominator on LHS:<br>\(\text{LHS} = \frac{\sin^2\theta + (1 + \cos\theta)^2}{\sin\theta(1 + \cos\theta)}\)<br>Expand numerator: \(\sin^2\theta + 1 + 2\cos\theta + \cos^2\theta\)<br>Use identity \(\sin^2\theta + \cos^2\theta = 1\):<br>\(\text{Numerator} = (1) + 1 + 2\cos\theta = 2 + 2\cos\theta = 2(1 + \cos\theta)\)<br>Divide by denominator: \(\frac{2(1 + \cos\theta)}{\sin\theta(1 + \cos\theta)} = \frac{2}{\sin\theta} = 2\csc\theta =\) RHS. Q.E.D.
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Confusing Opposite and Adjacent when Reference Angle Moves</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Assuming the bottom horizontal side is ALWAYS the Adjacent side, regardless of where angle \(\theta\) is.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">The side <strong>opposite to angle \(\theta\)</strong> is ALWAYS the Opposite (Perpendicular). The side next to \(\theta\) (and not the hypotenuse) is the Adjacent (Base). If \(\theta\) is at the top vertex, horizontal is opposite!</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Remember mnemonic: <strong>SOH-CAH-TOA</strong> (\(\sin = O/H, \cos = A/H, \tan = O/A\)).</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: A kite is flying at a height of 60 m. String is inclined at 60° to ground. Find string length assuming no slack.</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Application · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Height \(h = 60\text{ m}\), Angle \(\theta = 60^\circ\), String length \(= L\) (Hypotenuse).<br>\(\sin 60^\circ = \frac{\text{Opposite}}{\text{Hypotenuse}} = \frac{60}{L}\)<br>\(\frac{\sqrt{3}}{2} = \frac{60}{L} \implies L = \frac{120}{\sqrt{3}} = \frac{120\sqrt{3}}{3} = 40\sqrt{3}\text{ m}\).<br>Length of string is <strong>\(40\sqrt{3}\) m</strong> (\(\approx 69.28\text{ m}\)).
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -197,7 +280,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">import math
+        <textarea class="code-editor-area" id="py-code" rows="12">import math
 
 for deg in [0, 30, 45, 60, 90]:
     rad = math.radians(deg)
@@ -221,21 +304,26 @@ for deg in [0, 30, 45, 60, 90]:
         What is the value of sin^2(37°) + cos^2(37°)?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! For any angle θ, sin^2 θ + cos^2 θ is always identically 1.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! For any angle θ, sin^2 θ + cos^2 θ is always identically 1.')">
           <strong>A)</strong> 1 (by universal identity sin^2 θ + cos^2 θ = 1)
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. sin^2 θ + cos^2 θ = 1 holds for all angles.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. sin^2 θ + cos^2 θ = 1 holds for all angles.')">
           <strong>B)</strong> 0.74
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch07_coordinate_geometry.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 07: Coordinate Geometry: Distance & Section Formulas</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+120 XP)
       </button>
+      <a href="ch09_applications_trigonometry.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 09: Some Applications of Trigonometry: Heights & Distances →</a>
     </div>
   </main>
 
@@ -274,6 +362,10 @@ for deg in [0, 30, 45, 60, 90]:
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -292,24 +384,139 @@ for deg in [0, 30, 45, 60, 90]:
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

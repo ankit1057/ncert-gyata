@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +110 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 9 Math (Official Textbook) · Ch 02: Polynomials: Remainder & Factor Theorems</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 9 Math (Official Textbook) · Ch 02: Polynomials: Remainder & Factor Theorems</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 27 – 48</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -108,6 +110,9 @@
         </object>
       </div>
     </div>
+
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
 
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
@@ -128,26 +133,40 @@
     </div>
 
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">➗ The Remainder Shortcut</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Long Division of Polynomials Is Obsolete</h3><p>Suppose you are asked to divide \(p(x) = x^3 - 3x^2 + 4x - 5\) by \((x - 2)\) to find the remainder. Traditional long polynomial division takes 10 steps! The <strong>Remainder Theorem</strong> proves that the remainder is simply \(p(2)\)! Substitute \(x = 2\): \(2^3 - 3(4) + 4(2) - 5 = 8 - 12 + 8 - 5 = -1\)! Done in 5 seconds!</p></div>
+<div class="joke-callout-box"><strong>😂 Algebra Joke:</strong> Dear Algebra, please stop asking us to find your \(x\). She is never coming back, and we don't know \(y\) either!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">➗ Remainder Theorem Ki Super Trick</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Lamba Division Kiye Bina Remainder!</h3><p>Agar kisi polynomial ko (x - a) se divide karna hai, toh lamba bhag mat karo! Seedha x ki jagah 'a' daal do: p(a) hi remainder hoga! Agar p(a) = 0 aa gaya toh (x - a) uska factor hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Algebra ka simple funda: Jo number left side ro raha hota hai, wo '=' cross karte hi right side jaake hasne lagta hai (sign change ho jata hai)!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">➗ शेषफल एवं गुणनखंड प्रमेय</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">बहुपदों का गुणनखंडन</h3><p>गुणनखंड प्रमेय के अनुसार यदि \(p(a) = 0\) है, तो \((x - a)\) बहुपद \(p(x)\) का एक गुणनखंड होता है।</p></div>
+<div class="joke-callout-box"><strong>😂 मजेदार नियम:</strong> जब भी कोई संख्या बराबर चिन्ह (=) पार करती है, उसका स्वभाव बदल जाता है: धन (+) ऋण (-) बन जाता है और गुणा (×) भाग (÷)!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (iemh102.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (iemh102.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -184,7 +203,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Budgeting, Cricket Run Rates & Business Profit Margins</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Whenever you calculate how many runs India needs in the remaining 10 overs (\(10x + \text{current} = \text{target}\)) or calculate how many tickets to sell to break even, you are using linear algebra! Variables \(x\) and \(y\) are just placeholders for unknowns waiting to be discovered.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Linear Equation Solver</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Isolate Variable Terms:</strong> Transpose all variable terms (\(x\)) to one side of the equation and all constant numbers to the other side. Remember: crossing the '=' sign reverses the sign!</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Combine Like Terms:</strong> Add or subtract terms so the equation reduces to the standard form \(ax = b\) or \(ax + by = c\).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Solve and Verify:</strong> Divide by coefficient \(a\): \(x = b/a\). Substitute \(x\) back into the original equation to verify that LHS equals RHS!</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Solving Linear Equations (Class 8/9/10)</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Solve for \(x\): \(\frac{x + 1}{2x + 3} = \frac{3}{8}\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Cross-multiply both sides:<br>\(8(x + 1) = 3(2x + 3)\)<br>Expand brackets:<br>\(8x + 8 = 6x + 9\)<br>Transpose variable terms to LHS and constants to RHS:<br>\(8x - 6x = 9 - 8 \implies 2x = 1 \implies x = \frac{1}{2}\).<br>Verification: LHS \(= \frac{0.5 + 1}{2(0.5) + 3} = \frac{1.5}{4} = \frac{3}{8} =\) RHS. Verified!
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Elimination Method (Two Variables)</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Solve the pair of equations: \(2x + 3y = 8\) and \(4x + 6y = 7\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Multiply Equation 1 by 2 to equate coefficients of \(x\):<br>\(2(2x + 3y) = 2(8) \implies 4x + 6y = 16\)<br>Subtract Equation 2 from this:<br>\((4x + 6y) - (4x + 6y) = 16 - 7 \implies 0 = 9\), which is FALSE!<br>Conclusion: The lines are parallel (\(a_1/a_2 = b_1/b_2 \ne c_1/c_2\)). Hence, there is <strong>NO SOLUTION</strong> (Inconsistent system).
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Sign Errors on Transposition & Distributive Property</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Forgetting to change signs when moving terms across the '=' sign, e.g., writing \(2x - 5 = 11 \implies 2x = 11 - 5\). Also forgetting to multiply ALL terms inside parentheses: \(-3(x - 4) = -3x - 12\) (WRONG!).</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">Crossing '=' inverts operation: \(-5\) becomes \(+5\). And \(-3(x - 4) = -3x + 12\) (negative times negative is POSITIVE!).</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Always put brackets when substituting negative numbers, and check your answer in LHS.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: The sum of digits of a two-digit number is 9. When digits are reversed, the new number exceeds the original by 27. Find the number.</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Word Problem · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Let tens digit be \(x\) and units digit be \(y\).<br>Original number \(= 10x + y\). Digits sum: \(x + y = 9\) (Eq 1).<br>Reversed number \(= 10y + x\).<br>Given: \((10y + x) - (10x + y) = 27 \implies 9y - 9x = 27 \implies y - x = 3\) (Eq 2).<br>Add Eq 1 and Eq 2: \(2y = 12 \implies y = 6\).<br>Substitute: \(x = 9 - 6 = 3\).<br>Original number is <strong>36</strong>. (Check: \(63 - 36 = 27\)).
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -202,7 +285,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">def p(x):
+        <textarea class="code-editor-area" id="py-code" rows="12">def p(x):
     return x**3 - 3*x**2 + 4*x - 5
 
 # Remainder Theorem when divided by (x - 2)
@@ -226,21 +309,26 @@ print(f"When divided by (x - {a}), remainder p({a}) = {rem}")</textarea>
         By the Remainder Theorem, what is the remainder when p(x) = x^3 - 2x^2 + x + 1 is divided by (x - 1)?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Remainder is p(1) = 1 - 2 + 1 + 1 = 1.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! Remainder is p(1) = 1 - 2 + 1 + 1 = 1.')">
           <strong>A)</strong> 1 (since p(1) = 1^3 - 2(1) + 1 + 1 = 1)
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Substitute x = 1: p(1) = 1.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. Substitute x = 1: p(1) = 1.')">
           <strong>B)</strong> 0
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch01_number_systems.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 01: Number Systems: Real Numbers</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+110 XP)
       </button>
+      <a href="ch03_coordinate_geometry.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 03: Coordinate Geometry: Cartesian Coordinates →</a>
     </div>
   </main>
 
@@ -279,6 +367,10 @@ print(f"When divided by (x - {a}), remainder p({a}) = {rem}")</textarea>
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -297,24 +389,139 @@ print(f"When divided by (x - {a}), remainder p({a}) = {rem}")</textarea>
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

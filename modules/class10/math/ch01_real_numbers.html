@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 10 Math Textbook · Ch 01: Real Numbers</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 10 Math Textbook · Ch 01: Real Numbers</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 1 – 18</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,7 +123,18 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧬 Carl Friedrich Gauss & The Atoms of Math</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Are Prime Numbers the Periodic Table of Mathematics?</h3><p>In 1801, Carl Friedrich Gauss proved that composite numbers are not random soup: every single number can be broken down into a <strong>unique combination of prime numbers</strong>, exactly like chemical compounds break down into atoms!</p><p>For example, 84 is always \(2^2 	imes 3 	imes 7\). You can rearrange the order, but you can NEVER build 84 out of any other primes in the universe! This is the <strong>Fundamental Theorem of Arithmetic</strong>.</p><div class="joke-callout-box"><strong>😂 The Irrational Crisis:</strong> When Hippasus proved that \(\sqrt{2}\) is irrational and cannot be written as a fraction \(p/q\), legend says the Pythagoreans were so terrified they threw him off a boat! Today, we prove it in 4 lines using prime divisibility!</div></div>
@@ -127,17 +143,19 @@
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧬 Gauss Chacha Aur Primes Ka DNA</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Composite Numbers Primes Ke Compound Hain!</h3><p>Socho jaise paani (\(H_2O\)) Hydrogen aur Oxygen se banta hai, theek waise hi math mein har number prime numbers se milkar banta hai! Number 84 ko todoge toh hamesha \(2 	imes 2 	imes 3 	imes 7\) hi milega.</p><p>Isi ko kehte hain <strong>Fundamental Theorem of Arithmetic</strong>. Har composite number ka apna unique prime fingerprint hota hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> \(\sqrt{2}\) aur \(\pi\) ko kabhi party mein mat bulana! Ye log kabhi rukte hi nahi (non-terminating) aur hamesha nayi nayi baatein karte hain bina repeat kiye (non-repeating)!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🧬 गॉस और अंकगणित की आधारभूत प्रमेय</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">अभाज्य संख्याएँ: गणित के अविभाज्य परमाणु</h3><p>सन् 1801 में महान गणितज्ञ कार्ल फ्रेडरिक गॉस ने सिद्ध किया कि प्रत्येक भाज्य संख्या को अभाज्य संख्याओं के एक अद्वितीय गुणनफल के रूप में तोड़ा जा सकता है। जैसे 84 केवल \(2^2 	imes 3 	imes 7\) से ही बन सकता है। इसे <strong>अंकगणित की आधारभूत प्रमेय</strong> कहा जाता है।</p></div>
+<div class="joke-callout-box"><strong>😂 गणितीय विनोद:</strong> \(\sqrt{2}\) हमेशा कहता है—"मैं किसी के अनुपात (p/q) में बंधने वाला नहीं हूँ, मैं स्वतंत्र और अपरिमेय (Irrational) हूँ!"</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh101.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh101.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -169,7 +187,7 @@
         <div class="ncert-example-title">📌 NCERT Solved Example 1 (Page 5)</div>
         <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Consider the numbers \(4^n\), where \(n\) is a natural number. Check whether there is any value of \(n\) for which \(4^n\) ends with the digit zero.</p>
         <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-          <strong style="color: var(--emerald);">Official NCERT Solution:</strong><br>
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
           If the number \(4^n\) were to end with zero, it would be divisible by 5. That is, the prime factorisation of \(4^n\) would contain the prime 5.<br>This is not possible because \(4^n = (2^2)^n = 2^{2n}\); so the only prime in the factorisation of \(4^n\) is 2.<br>The uniqueness of the Fundamental Theorem of Arithmetic guarantees that there are no other primes. Hence, no natural number \(n\) exists for which \(4^n\) ends with zero.
         </div>
       </div>
@@ -178,7 +196,7 @@
         <div class="ncert-example-title">📌 NCERT Solved Example 2 (Page 6)</div>
         <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Find the LCM and HCF of 6 and 20 by the prime factorisation method. Verify that \(	ext{HCF}(a, b) 	imes 	ext{LCM}(a, b) = a 	imes b\).</p>
         <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-          <strong style="color: var(--emerald);">Official NCERT Solution:</strong><br>
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
           Prime factors: \(6 = 2^1 	imes 3^1\), and \(20 = 2^2 	imes 5^1\).<br>\(	ext{HCF}(6, 20) = 2^1 = 2\).<br>\(	ext{LCM}(6, 20) = 2^2 	imes 3^1 	imes 5^1 = 60\).<br>Product: \(	ext{HCF} 	imes 	ext{LCM} = 2 	imes 60 = 120 = 6 	imes 20\). Verified!
         </div>
       </div>
@@ -203,16 +221,16 @@
         <span class="page-topic">1.4 Chapter Exercises &amp; Summary</span>
       </div>
 
-      <div class="ncert-exercise-accordion">
-        <div class="ncert-exercise-header">
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
           <span>Exercise 1.1 · Q1: Express 140 as a product of its prime factors.</span>
-          <span style="color: var(--accent); font-size: 0.8rem;">[NCERT Textbook Q1]</span>
-        </div>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Textbook Q1 · Click to reveal solution ▾]</span>
+        </summary>
         <div class="ncert-exercise-body">
-          <strong>Solution:</strong><br>
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
           Dividing 140 by primes: \(140 = 2 	imes 70 = 2 	imes 2 	imes 35 = 2^2 	imes 5 	imes 7\).
         </div>
-      </div>
+      </details>
 
       <div class="ncert-summary-box">
         <h3>📌 What You Have Learnt (Official NCERT Summary)</h3>
@@ -224,7 +242,39 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Digital Data, Bank Accounts & Precision Measurement</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">From the binary bits in your smartphone to the exact balance in a bank account, number systems are the foundation of all computation! Rational numbers handle everyday transactions, while irrational numbers like \(\pi\) and \(\sqrt{2}\) are essential for GPS navigation and circular engineering.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: Mastering Real & Rational Number Calculations</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Classify the Numbers:</strong> Identify whether each number is natural, whole, integer, rational (terminating or repeating), or irrational (non-terminating, non-repeating).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Choose the Canonical Representation:</strong> For rationals, express in simplest fraction form \(p/q\) (\(q \ne 0\)). For radicals in denominators, multiply numerator and denominator by the conjugate to rationalise.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Execute & Sanity Check:</strong> Check decimal expansion or factor cancellation. Verify that your final value maintains the original magnitude without rounding prematurely!</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Assuming All Decimals are Rational & π Misconception</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Thinking that any decimal is rational, or believing that \(\pi = 22/7\) is an exact fraction and therefore rational.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">\(22/7\) is merely a rough historical approximation! True \(\pi = 3.14159265...\) is non-terminating and non-repeating, making it 100% IRRATIONAL. Only decimals that end or repeat indefinitely are rational.</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> If you see square roots of non-perfect squares (\(\sqrt{2}, \sqrt{3}, \sqrt{5}\)) or \(\pi\), classify them as irrational immediately.</div>
+      </div>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -242,7 +292,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">import math
+        <textarea class="code-editor-area" id="py-code" rows="12">import math
 
 def prime_factors(n):
     factors = []
@@ -285,21 +335,26 @@ print(f"Verified: HCF x LCM == A x B ? -> {hcf * lcm == a * b}")</textarea>
         According to the Fundamental Theorem of Arithmetic, why can 4^n never end in the digit 0 for any natural number n?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! A number ending in 0 must have 10 = 2 x 5 as a factor. 4^n has only prime factor 2.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! A number ending in 0 must have 10 = 2 x 5 as a factor. 4^n has only prime factor 2.')">
           <strong>A)</strong> Because the only prime factor of 4^n is 2, and ending in 0 requires the prime factor 5.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. A number ending in 0 requires 10 = 2 x 5 as a factor. 4^n has only prime 2.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. A number ending in 0 requires 10 = 2 x 5 as a factor. 4^n has only prime 2.')">
           <strong>B)</strong> Because 4 is an even number and numbers ending in 0 must be odd.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Table of Contents</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+100 XP)
       </button>
+      <a href="ch02_polynomials.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 02: Polynomials: Zeroes & Coefficients →</a>
     </div>
   </main>
 
@@ -338,6 +393,10 @@ print(f"Verified: HCF x LCM == A x B ? -> {hcf * lcm == a * b}")</textarea>
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -356,24 +415,139 @@ print(f"Verified: HCF x LCM == A x B ? -> {hcf * lcm == a * b}")</textarea>
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

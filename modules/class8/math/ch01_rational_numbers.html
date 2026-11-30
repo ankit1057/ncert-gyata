@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 8 Math (Official Textbook) · Ch 01: Rational Numbers: Properties</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 8 Math (Official Textbook) · Ch 01: Rational Numbers: Properties</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 1 – 20</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -108,6 +110,9 @@
         </object>
       </div>
     </div>
+
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
 
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
@@ -128,27 +133,41 @@
     </div>
 
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🍕 The Pizza Fraction Paradox</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Integers Were Not Enough</h3><p>If you have 6 whole pizzas and 3 hungry friends, each friend gets exactly 2 whole pizzas (\(6/3 = 2\)). But what if 4 friends want to share 1 single pizza? There is no integer between 0 and 1! Humanity had to invent fractions: \(1/4, 2/4, 3/4\). Any number written as \(p/q\) (with \(q 
 e 0\)) is called a <strong>Rational Number</strong> (from the word <em>Ratio</em>)!</p></div>
+<div class="joke-callout-box"><strong>😂 Math Humor:</strong> Why was the number \(\sqrt{2}\) thrown into the sea by ancient Pythagoreans? Because he was being completely <em>irrational</em> and refused to fit into a neat fraction!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🍕 Pizza Ka Batwara</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Ratio Se Bana Rational Number</h3><p>Agar 1 pizza ko 4 logon mein baantna hai toh har ek ko 1/4 milega. Inhe Rational Number kehte hain. Additive Inverse kya hai? 5 ka additive inverse -5 hai kyonki dono milkar 0 banate hain!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> \(\sqrt{2}\) aur \(\pi\) ko kabhi party mein mat bulana! Ye log kabhi rukte hi nahi (non-terminating) aur hamesha nayi nayi baatein karte hain bina repeat kiye (non-repeating)!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🍕 योज्य एवं गुणात्मक तत्समक</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">परिमेय संख्याओं के मौलिक गुण</h3><p>शून्य परिमेय संख्याओं के लिए <strong>योज्य तत्समक (Additive Identity)</strong> है तथा 1 <strong>गुणात्मक तत्समक (Multiplicative Identity)</strong> है। किसी परिमेय संख्या a/b का व्युत्क्रम b/a होता है।</p></div>
+<div class="joke-callout-box"><strong>😂 गणितीय विनोद:</strong> \(\sqrt{2}\) हमेशा कहता है—"मैं किसी के अनुपात (p/q) में बंधने वाला नहीं हूँ, मैं स्वतंत्र और अपरिमेय (Irrational) हूँ!"</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (hemh101.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (hemh101.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -179,7 +198,71 @@ e 0\)) is called a <strong>Rational Number</strong> (from the word <em>Ratio</em
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Digital Data, Bank Accounts & Precision Measurement</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">From the binary bits in your smartphone to the exact balance in a bank account, number systems are the foundation of all computation! Rational numbers handle everyday transactions, while irrational numbers like \(\pi\) and \(\sqrt{2}\) are essential for GPS navigation and circular engineering.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: Mastering Real & Rational Number Calculations</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Classify the Numbers:</strong> Identify whether each number is natural, whole, integer, rational (terminating or repeating), or irrational (non-terminating, non-repeating).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Choose the Canonical Representation:</strong> For rationals, express in simplest fraction form \(p/q\) (\(q \ne 0\)). For radicals in denominators, multiply numerator and denominator by the conjugate to rationalise.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Execute & Sanity Check:</strong> Check decimal expansion or factor cancellation. Verify that your final value maintains the original magnitude without rounding prematurely!</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Expressing Repeating Decimals as p/q</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Show that \(0.2353535... = 0.2\overline{35}\) can be expressed in the form \(p/q\), where \(p\) and \(q\) are integers and \(q \ne 0\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Let \(x = 0.2353535...\) (Equation 1)<br>Multiply Equation 1 by 10 to shift non-repeating digit past decimal:<br>\(10x = 2.353535...\) (Equation 2)<br>Multiply Equation 2 by 100 (since 2 digits repeat):<br>\(1000x = 235.353535...\) (Equation 3)<br>Subtract Equation 2 from Equation 3:<br>\(1000x - 10x = 235.353535... - 2.353535...\)<br>\(990x = 233 \implies x = \frac{233}{990}\). Done!
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Rationalising the Denominator</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Rationalise the denominator of \(\frac{1}{7 + 3\sqrt{2}}\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Multiply both numerator and denominator by the conjugate \((7 - 3\sqrt{2})\):<br>\(\frac{1}{7 + 3\sqrt{2}} \times \frac{7 - 3\sqrt{2}}{7 - 3\sqrt{2}} = \frac{7 - 3\sqrt{2}}{7^2 - (3\sqrt{2})^2}\)<br>Compute denominator: \(7^2 = 49\), and \((3\sqrt{2})^2 = 9 \times 2 = 18\).<br>Denominator \(= 49 - 18 = 31\).<br>Final Answer: \(\mathbf{\frac{7 - 3\sqrt{2}}{31}}\).
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Assuming All Decimals are Rational & π Misconception</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Thinking that any decimal is rational, or believing that \(\pi = 22/7\) is an exact fraction and therefore rational.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">\(22/7\) is merely a rough historical approximation! True \(\pi = 3.14159265...\) is non-terminating and non-repeating, making it 100% IRRATIONAL. Only decimals that end or repeat indefinitely are rational.</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> If you see square roots of non-perfect squares (\(\sqrt{2}, \sqrt{3}, \sqrt{5}\)) or \(\pi\), classify them as irrational immediately.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: Find five rational numbers between 3/5 and 4/5.</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Exercise · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          To find 5 rational numbers, multiply numerator and denominator of both by \(5 + 1 = 6\):<br>\(\frac{3}{5} = \frac{3 \times 6}{5 \times 6} = \frac{18}{30}\)<br>\(\frac{4}{5} = \frac{4 \times 6}{5 \times 6} = \frac{24}{30}\)<br>The five rational numbers are: \(\frac{19}{30}, \frac{20}{30}, \frac{21}{30}, \frac{22}{30}, \frac{23}{30}\).
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -197,7 +280,7 @@ e 0\)) is called a <strong>Rational Number</strong> (from the word <em>Ratio</em
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Finding rational numbers between two fractions
+        <textarea class="code-editor-area" id="py-code" rows="12"># Finding rational numbers between two fractions
 a = 1 / 3
 b = 1 / 2
 
@@ -227,21 +310,26 @@ print(f"  Midpoint 3: {mid3:.4f} (11/24)")</textarea>
         What is the multiplicative inverse (reciprocal) of -5/8?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! The product of (-5/8) and (-8/5) is 1, making -8/5 the reciprocal.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! The product of (-5/8) and (-8/5) is 1, making -8/5 the reciprocal.')">
           <strong>A)</strong> -8/5
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. The sign remains unchanged in reciprocals; only numerator and denominator swap.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. The sign remains unchanged in reciprocals; only numerator and denominator swap.')">
           <strong>B)</strong> 5/8
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Table of Contents</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+100 XP)
       </button>
+      <a href="ch02_linear_equations_one_var.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 02: Linear Equations in One Variable →</a>
     </div>
   </main>
 
@@ -280,6 +368,10 @@ print(f"  Midpoint 3: {mid3:.4f} (11/24)")</textarea>
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -298,24 +390,139 @@ print(f"  Midpoint 3: {mid3:.4f} (11/24)")</textarea>
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

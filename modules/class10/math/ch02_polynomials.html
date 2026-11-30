@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +110 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 10 Math Textbook · Ch 02: Polynomials: Zeroes & Coefficients</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 10 Math Textbook · Ch 02: Polynomials: Zeroes & Coefficients</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 19 – 38</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -108,6 +110,9 @@
         </object>
       </div>
     </div>
+
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
 
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
@@ -128,26 +133,40 @@
     </div>
 
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🎯 Parabola Flight & Zeroes of Function</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Does a Parabola Touch the Ground at Its Zeroes?</h3><p>When an archer shoots an arrow into the sky, its trajectory is a quadratic parabola: \(y = ax^2 + bx + c\). The moments when the arrow is at ground height (\(y = 0\)) are the <strong>Zeroes of the polynomial</strong>!</p><p>François Viète discovered that without solving the messy quadratic formula, you can immediately know the roots' sum \(lpha + eta = -b/a\) and their product \(lphaeta = c/a\) directly from the coefficients!</p></div>
+<div class="joke-callout-box"><strong>😂 Algebra Joke:</strong> Dear Algebra, please stop asking us to find your \(x\). She is never coming back, and we don't know \(y\) either!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🎯 Cricket Ball Ka Curve Aur Roots</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Parabola Jahan Dharti Ko Chhuega, Wahi Roots Hain!</h3><p>Jab Dhoni ne six mara, ball hawa mein parabola curve banati hai. Jahan ball bat se lagi (\(y=0\)) aur jahan boundary ke bahar giri (\(y=0\)), wahi polynomial ke zeroes hain!</p><p>Viète ka mast formula yaad rakho: Sum of roots \(lpha + eta = -b/a\) aur Product \(lphaeta = c/a\)!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Algebra ka simple funda: Jo number left side ro raha hota hai, wo '=' cross karte hi right side jaake hasne lagta hai (sign change ho jata hai)!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🎯 बहुपद के शून्यक और परवलय</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">ज्यामितीय अर्थ: x-अक्ष के प्रतिच्छेदन बिंदु</h3><p>द्विघात बहुपद \(p(x) = ax^2 + bx + c\) का आलेख परवलय (Parabola) होता है। यह परवलय x-अक्ष को जितने बिंदुओं पर काटता है, उतने ही उसके वास्तविक शून्यक होते हैं (अधिकतम 2)।</p></div>
+<div class="joke-callout-box"><strong>😂 मजेदार नियम:</strong> जब भी कोई संख्या बराबर चिन्ह (=) पार करती है, उसका स्वभाव बदल जाता है: धन (+) ऋण (-) बन जाता है और गुणा (×) भाग (÷)!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh102.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh102.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -180,7 +199,7 @@ e 0\), the graph of the corresponding equation \(y = ax^2 + bx + c\) is a parabo
         <div class="ncert-example-title">📌 NCERT Solved Example 2 (Page 28)</div>
         <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Find the zeroes of the quadratic polynomial \(x^2 + 7x + 10\), and verify the relationship between zeroes and coefficients.</p>
         <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-          <strong style="color: var(--emerald);">Official NCERT Solution:</strong><br>
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
           Factorisation: \(x^2 + 7x + 10 = (x + 2)(x + 5)\).<br>Zeroes: \(lpha = -2, eta = -5\).<br>Sum of zeroes = \(-2 + (-5) = -7 = -rac{7}{1} = -rac{b}{a}\).<br>Product of zeroes = \((-2) 	imes (-5) = 10 = rac{10}{1} = rac{c}{a}\). Verified!
         </div>
       </div>
@@ -194,7 +213,51 @@ e 0\), the graph of the corresponding equation \(y = ax^2 + bx + c\) is a parabo
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Budgeting, Cricket Run Rates & Business Profit Margins</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Whenever you calculate how many runs India needs in the remaining 10 overs (\(10x + \text{current} = \text{target}\)) or calculate how many tickets to sell to break even, you are using linear algebra! Variables \(x\) and \(y\) are just placeholders for unknowns waiting to be discovered.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Linear Equation Solver</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Isolate Variable Terms:</strong> Transpose all variable terms (\(x\)) to one side of the equation and all constant numbers to the other side. Remember: crossing the '=' sign reverses the sign!</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Combine Like Terms:</strong> Add or subtract terms so the equation reduces to the standard form \(ax = b\) or \(ax + by = c\).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Solve and Verify:</strong> Divide by coefficient \(a\): \(x = b/a\). Substitute \(x\) back into the original equation to verify that LHS equals RHS!</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Sign Errors on Transposition & Distributive Property</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Forgetting to change signs when moving terms across the '=' sign, e.g., writing \(2x - 5 = 11 \implies 2x = 11 - 5\). Also forgetting to multiply ALL terms inside parentheses: \(-3(x - 4) = -3x - 12\) (WRONG!).</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">Crossing '=' inverts operation: \(-5\) becomes \(+5\). And \(-3(x - 4) = -3x + 12\) (negative times negative is POSITIVE!).</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Always put brackets when substituting negative numbers, and check your answer in LHS.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: The sum of digits of a two-digit number is 9. When digits are reversed, the new number exceeds the original by 27. Find the number.</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Word Problem · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Let tens digit be \(x\) and units digit be \(y\).<br>Original number \(= 10x + y\). Digits sum: \(x + y = 9\) (Eq 1).<br>Reversed number \(= 10y + x\).<br>Given: \((10y + x) - (10x + y) = 27 \implies 9y - 9x = 27 \implies y - x = 3\) (Eq 2).<br>Add Eq 1 and Eq 2: \(2y = 12 \implies y = 6\).<br>Substitute: \(x = 9 - 6 = 3\).<br>Original number is <strong>36</strong>. (Check: \(63 - 36 = 27\)).
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -212,7 +275,7 @@ e 0\), the graph of the corresponding equation \(y = ax^2 + bx + c\) is a parabo
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">import numpy as np
+        <textarea class="code-editor-area" id="py-code" rows="12">import numpy as np
 
 a, b, c = 1, 7, 10
 d = b**2 - 4*a*c
@@ -242,21 +305,26 @@ print(f"Match verified: {np.isclose(root1 + root2, -b/a) and np.isclose(root1 * 
         For the quadratic polynomial p(x) = 2x^2 - 8x + 6, what is the sum of its zeroes?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Sum of zeroes is -b/a = -(-8)/2 = 8/2 = 4.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! Sum of zeroes is -b/a = -(-8)/2 = 8/2 = 4.')">
           <strong>A)</strong> 4 (since -b/a = -(-8)/2 = 4)
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. The formula is -b/a = -(-8)/2 = 4.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. The formula is -b/a = -(-8)/2 = 4.')">
           <strong>B)</strong> -4 (since b = -8)
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch01_real_numbers.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 01: Real Numbers</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+110 XP)
       </button>
+      <a href="ch03_pair_linear_equations.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 03: Pair of Linear Equations in Two Variables →</a>
     </div>
   </main>
 
@@ -295,6 +363,10 @@ print(f"Match verified: {np.isclose(root1 + root2, -b/a) and np.isclose(root1 * 
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -313,24 +385,139 @@ print(f"Match verified: {np.isclose(root1 + root2, -b/a) and np.isclose(root1 * 
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

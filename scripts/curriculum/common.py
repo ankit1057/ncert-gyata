@@ -2,11 +2,17 @@
 """
 Common Template & Rendering Engine for NCERT Authentic Chapters
 Builds accessible HTML modules with:
-1. Direct Official NCERT PDF download/portal integration
+1. Direct Official NCERT PDF embedded reader with Fullscreen Mode
 2. Page-by-page extracted authentic NCERT textbook pages with accessible markers
 3. Multi-language intuition & stories (English, Hinglish, Hindi) with reactive auto-refresh
-4. In-browser Python sandbox (Pyodide)
-5. Concept Checkpoint Quiz
+4. Native Web Speech API Audio Narration (Voice Read-Aloud in English & Hindi)
+5. 3-Step Master Problem-Solving Recipes (.ncert-recipe-box)
+6. Exam Pitfalls & Misconceptions Warning (.ncert-pitfall-box)
+7. Solved NCERT Textbook Examples with Step-by-Step Solutions (.ncert-example-card)
+8. Expandable NCERT Exercise Accordions (<details>)
+9. In-browser Python sandbox (Pyodide)
+10. Concept Checkpoint Quiz with Retry & Detailed Explanations
+11. Sequential Previous & Next Chapter Navigation
 """
 
 import os
@@ -94,22 +100,24 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +__XP__ XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">__OFFICIAL_BOOK_TITLE__ · __CHAPTER_NUMBER__: __TITLE__</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">__OFFICIAL_BOOK_TITLE__ · __CHAPTER_NUMBER__: __TITLE__</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: __PDF_PAGES__</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -123,11 +131,25 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     __PAGE_JUMP_BAR__
 
     __LAB_BANNER__
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       __STORY_EN__
@@ -143,10 +165,10 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
       __STORY_HI__
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (__PDF_CODE__.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (__PDF_CODE__.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     __NCERT_OFFICIAL__
@@ -166,7 +188,7 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11">__PY_CODE__</textarea>
+        <textarea class="code-editor-area" id="py-code" rows="12">__PY_CODE__</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
@@ -183,21 +205,26 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
         __QUIZ_Q__
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, __IS_A_CORRECT__, '__QUIZ_FB_A__')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, __IS_A_CORRECT__, '__QUIZ_FB_A__')">
           <strong>A)</strong> __QUIZ_OPT_A__
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, __IS_B_CORRECT__, '__QUIZ_FB_B__')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, __IS_B_CORRECT__, '__QUIZ_FB_B__')">
           <strong>B)</strong> __QUIZ_OPT_B__
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      __PREV_CHAPTER_BUTTON__
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+__XP__ XP)
       </button>
+      __NEXT_CHAPTER_BUTTON__
     </div>
   </main>
 
@@ -236,6 +263,10 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -254,24 +285,139 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\\\\([a-zA-Z0-9^_{}\\\\+\\\\-\\\\*\\\\/ =]+?\\\\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\\\[[a-zA-Z0-9^_{}\\\\+\\\\-\\\\*\\\\/ =]+?\\\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\\$[^$]+\\$/g, ' equation ');
+      cleanText = cleanText.replace(/\\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
@@ -285,8 +431,8 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
 </html>
 """
 
-def render_chapter_html(ch_data):
-    """Fills the CHAPTER_TEMPLATE with authentic NCERT chapter metadata and contents."""
+def render_chapter_html(ch_data, prev_url=None, prev_title=None, next_url=None, next_title=None):
+    """Fills the CHAPTER_TEMPLATE with authentic NCERT chapter metadata, navigation and contents."""
     lab_banner = ""
     if ch_data.get('has_lab') and ch_data.get('lab_url'):
         lab_banner = f"""
@@ -316,6 +462,17 @@ def render_chapter_html(ch_data):
       {' '.join(page_chips)}
     </nav>
 """
+
+    # Generate Prev/Next navigation buttons
+    if prev_url and prev_title:
+        prev_btn = f'<a href="{prev_url}" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: {prev_title}</a>'
+    else:
+        prev_btn = '<a href="../../../index.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Table of Contents</a>'
+
+    if next_url and next_title:
+        next_btn = f'<a href="{next_url}" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: {next_title} →</a>'
+    else:
+        next_btn = '<a href="../../../index.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Workshop Hub 🏆</a>'
 
     is_a_correct = "true" if ch_data.get('correct') == 'A' else "false"
     is_b_correct = "true" if ch_data.get('correct') == 'B' else "false"
@@ -356,7 +513,9 @@ def render_chapter_html(ch_data):
         '__IS_A_CORRECT__': is_a_correct,
         '__IS_B_CORRECT__': is_b_correct,
         '__QUIZ_FB_A__': fb_a.replace("'", "\\'"),
-        '__QUIZ_FB_B__': fb_b.replace("'", "\\'")
+        '__QUIZ_FB_B__': fb_b.replace("'", "\\'"),
+        '__PREV_CHAPTER_BUTTON__': prev_btn,
+        '__NEXT_CHAPTER_BUTTON__': next_btn
     }
 
     for k, v in replacements.items():

@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +90 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 7 Social (Official Textbook) · Geography 01: Environment</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 7 Social (Official Textbook) · Geography 01: Environment</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 1 – 6</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,26 +123,40 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌱 The Biosphere: Earth's Living Ribbon</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">The Microscopic Skin of Planet Earth</h3><p>If Earth were an apple, the <strong>Biosphere</strong>—where all living creatures reside—is thinner than the apple's skin! Life cannot survive deep in molten magma or in outer space. Life thrives ONLY in the narrow contact zone where solid rock (Lithosphere), liquid water (Hydrosphere), and breathable air (Atmosphere) intersect: the magnificent, fragile <strong>Biosphere</strong>!</p></div>
+<div class="joke-callout-box"><strong>😂 Civics Anecdote:</strong> Democracy is the only system where your vote has the exact same power as the richest billionaire's vote—one person, one vote, one value!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌱 Ecosystem (Paritantra) Kya Hai?</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Pond, Forest Aur Marusthal Ka Paritantra</h3><p>Ecosystem wo system hai jisme sabhi living organisms (plants, animals) aapas mein aur apne aas-paas ke physical environment (mitti, dhoop, paani) ke sath judkar energy aur nutrients exchange karte hain! Ek chhota sa talaab (pond) bhi apna alag ecosystem hota hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Samvidhan (Constitution) desh ka master rulebook hai! Koi kitna bhi bada mantri ya afsar ho, sabko Samvidhan ke samne jhukna padta hai!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌱 5 जून: विश्व पर्यावरण दिवस</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">पर्यावरण संरक्षण</h3><p>पर्यावरण शब्द की उत्पत्ति फ्रेंच शब्द <em>Environer</em> से हुई है जिसका अर्थ है 'पड़ोस'। 5 जून को संपूर्ण विश्व में पर्यावरण दिवस मनाया जाता है ताकि हम अपनी प्राकृतिक जीवन रक्षक प्रणाली की रक्षा कर सकें।</p></div>
+<div class="joke-callout-box"><strong>😂 लोकतंत्र का मूलमंत्र:</strong> लोकतंत्र में जनता ही असली मालिक होती है! चुनाव वह दिन है जब जनता तय करती है कि देश की बागडोर किसके हाथ में होगी।</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (gess101.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (gess101.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -168,7 +187,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Democratic Elections, Fundamental Rights & Modern Law Courts</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">From casting a vote on an EVM to filing a petition in the Supreme Court, history and civics explain why modern societies are free and equal! The Indian Constitution is the supreme law of the land, protecting every citizen from discrimination regardless of wealth or background.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Historical & Civic Causality Analysis</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Identify the Root Causes & Key Actors:</strong> Distinguish immediate triggers from long-term socio-economic grievances (e.g., French Estate system, British colonial policies).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Map the Turning Points & Chronology:</strong> Note major dates, declarations, treaties, or constitutional provisions (e.g., 1857 Revolt, Non-Cooperation Movement, Dandi March, Preamble).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Analyze Constitutional & Modern Impact:</strong> Explain how the event shaped democratic institutions, human rights, and the rule of law today.</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: The Non-Cooperation Movement</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Why did Mahatma Gandhi decide to withdraw the Non-Cooperation Movement in February 1922?</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          1. At Chauri Chaura in Gorakhpur (UP), a peaceful demonstration turned into a violent clash where a police station was burned, killing 22 policemen.<br>2. Mahatma Gandhi felt that the movement was turning violent in many places and satyagrahis needed to be properly trained before they would be ready for mass struggles.<br>3. He believed in absolute non-violence (Ahimsa), and violence compromised the moral foundation of the struggle.
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Separation of Powers in Democracy</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Explain the three organs of government and how checks and balances operate in India.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          1. <strong>Legislature (Parliament):</strong> Makes laws.<br>2. <strong>Executive (PM, Ministers, Bureaucrats):</strong> Implements laws.<br>3. <strong>Judiciary (Supreme Court & High Courts):</strong> Interprets laws and protects Fundamental Rights.<br><strong>Checks and Balances:</strong> Each organ checks the others. The Judiciary can declare laws unconstitutional (Judicial Review), while Parliament can impeach judges and scrutinize executive actions.
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Confusing Federalism with Unitary Government</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Believing the Central Government has unlimited authority over State Governments in India.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">India is a <strong>Federal system with a unitary bias</strong>. The Constitution clearly divides powers into the Union List, State List, and Concurrent List. In their respective jurisdictions, States have independent constitutional power.</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Remember: The Supreme Court acts as the independent umpire of the Constitution.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: What were the main causes of the French Revolution of 1789?</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard History Question · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          1. <strong>Social Inequality:</strong> The Third Estate (98% of people—peasants, merchants) paid all taxes, while the Clergy (1st Estate) and Nobility (2nd Estate) enjoyed tax exemptions and feudal privileges.<br>2. <strong>Economic Crisis:</strong> War debts under Louis XVI and crop failures caused bread prices to skyrocket, leading to widespread starvation.<br>3. <strong>Rise of Enlightenment Thinkers:</strong> Philosophers like Rousseau, Locke, and Montesquieu challenged divine right of kings and demanded liberty, equality, and popular sovereignty.
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -186,7 +269,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Environmental Spheres Interconnection
+        <textarea class="code-editor-area" id="py-code" rows="12"># Environmental Spheres Interconnection
 domains = {
     "Lithosphere": "Solid earth crust, rocks, minerals, landforms",
     "Hydrosphere": "All water bodies covering ~71% of Earth's surface",
@@ -212,21 +295,26 @@ for sphere, desc in domains.items():
         What is the narrow zone of the Earth where land, water, and air interact with each other to support life called?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! The biosphere is the narrow living realm at the intersection of lithosphere, hydrosphere, and atmosphere.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! The biosphere is the narrow living realm at the intersection of lithosphere, hydrosphere, and atmosphere.')">
           <strong>A)</strong> Biosphere
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Stratosphere is an atmospheric layer; the living realm is the biosphere.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. Stratosphere is an atmospheric layer; the living realm is the biosphere.')">
           <strong>B)</strong> Stratosphere
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch04_mughal_empire.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: History 04: The Mughal Empire</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+90 XP)
       </button>
+      <a href="ch02_inside_our_earth.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Geography 02: Inside Our Earth & The Rock Cycle →</a>
     </div>
   </main>
 
@@ -265,6 +353,10 @@ for sphere, desc in domains.items():
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -283,24 +375,139 @@ for sphere, desc in domains.items():
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

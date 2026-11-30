@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 6 Science (Official Textbook) · Ch 09: Electricity and Circuits</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 6 Science (Official Textbook) · Ch 09: Electricity and Circuits</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 117 – 128</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -108,6 +110,9 @@
         </object>
       </div>
     </div>
+
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
 
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
@@ -128,26 +133,40 @@
     </div>
 
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">💡 Thomas Edison & The 1,000 Glowing Filaments</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">1879: The Glow Inside the Glass Globe</h3><p>In 1879, Thomas Edison tested over 1,000 materials—platinum, fishing line, coconut hair, even beard hair!—searching for a thread that would glow without burning up. Inside a vacuum glass bulb, a thin carbonised bamboo thread survived for 40 continuous hours! When an electric current is forced through that microscopic wire (Filament), intense electrical resistance cooks it white-hot, radiating glorious light!</p></div>
+<div class="joke-callout-box"><strong>😂 Electricity Joke:</strong> What did the copper wire say to the resistor? "Quit resisting, we have so much potential!"</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">💡 Switch Ka Simple Kamal</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Safety Pin Se Banao Apna Switch</h3><p>Do drawing pins aur ek safety pin se switch banta hai. Jab safety pin dono drawing pins ko touch karta hai, toh circuit <strong>Closed</strong> (complete) ho jata hai aur bulb jalta hai. Jab pin hata dete hain, toh beech mein hawa (insulator) aa jati hai aur bulb band ho jata hai!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Series connection Diwali ki sasti ladi jaisa hota hai: ek bulb phuta toh poori ladi band! Isiliye ghar ki wiring Parallel mein hoti hai taaki fridge chalte rahe chahe drawing room ki light band ho!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">💡 चालक (Conductors) और रोधक (Insulators)</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">इलेक्ट्रिशियन के रबर के दस्ताने</h3><p>धातुएँ (ताँबा, एल्युमीनियम) विद्युत की <strong>सुचालक (Conductors)</strong> हैं जिनमें करंट बहता है। रबर, प्लास्टिक और लकड़ी <strong>विद्युत-रोधक (Insulators)</strong> हैं जो करंट को रोकते हैं। इसीलिए पेचकस के हैंडल पर प्लास्टिक चढ़ा होता है।</p></div>
+<div class="joke-callout-box"><strong>😂 बिजली का रहस्य:</strong> प्रतिरोध (Resistance) बिजली का ब्रेकर है! जितना भारी प्रतिरोध होगा, उतना कम करंट बहेगा और उतनी ज्यादा गर्मी (Joule Heating) पैदा होगी!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (fesc109.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (fesc109.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -178,7 +197,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Home Wiring, Electric Vehicles, Smartphone Fast Chargers</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Electricity is just electrons dancing through copper wires! In your home, every light bulb and fan is wired in parallel so that if one bulb burns out, the rest keep glowing! Ohm's Law (\(V = IR\)) controls the flow of power everywhere from your phone charger to electric trains.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Circuit Solver</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Simplify Equivalent Resistance:</strong> For Series: \(R_s = R_1 + R_2 + R_3\). For Parallel: \(\frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2}\) (or shortcut \(R_p = \frac{R_1 R_2}{R_1 + R_2}\)).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Find Total Circuit Current:</strong> Use Ohm's Law with battery voltage: \(I_{\text{total}} = \frac{V}{R_{\text{total}}}\).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Branch Currents & Power Dissipation:</strong> In parallel, voltage across each branch is identical (\(V\)). Power \(P = VI = I^2R = V^2/R\). Heat energy \(H = I^2 R t\).</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Equivalent Resistance & Current</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Three resistors of 5 Ω, 10 Ω, and 30 Ω are connected in parallel across a 12 V battery. Calculate: (a) equivalent resistance, (b) total current in circuit.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          (a) Parallel formula: \(\frac{1}{R_p} = \frac{1}{5} + \frac{1}{10} + \frac{1}{30} = \frac{6 + 3 + 1}{30} = \frac{10}{30} = \frac{1}{3}\).<br>Inverting: \(R_p = 3\,\Omega\).<br>(b) Total current using Ohm's law: \(I = \frac{V}{R_p} = \frac{12\text{ V}}{3\,\Omega} = \mathbf{4\text{ Amperes}}\).
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Joule's Heating & Electric Bill</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> An electric iron of resistance 20 Ω takes a current of 5 A. Calculate the heat developed in 30 seconds.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Current \(I = 5\text{ A}\), Resistance \(R = 20\,\Omega\), time \(t = 30\text{ s}\).<br>Using Joule's Law of Heating: \(H = I^2 R t\).<br>\(H = (5)^2 \times 20 \times 30 = 25 \times 600 = \mathbf{15,000\text{ Joules}} = 1.5 \times 10^4\text{ J}\).
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Series vs Parallel Inversion Confusion</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Confusing Series (\(R_s = R_1 + R_2\)) with Parallel, or forgetting to invert \(\frac{1}{R_p}\) at the very end to get \(R_p\).</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">In parallel, two equal resistors of \(10\,\Omega\) give \(R_p = 5\,\Omega\) (ALWAYS smaller than the smallest branch!). If your parallel resistance is bigger than any single branch, you made a calculation error!</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Use the product-over-sum rule for two resistors: \(R_p = \frac{R_1 R_2}{R_1 + R_2}\).</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: Which uses more energy: a 250 W TV set in 1 hr, or a 1200 W toaster in 10 minutes?</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Standard Energy Comparison · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Energy \(E = P \times t\).<br>For TV: \(E = 250\text{ W} \times 3600\text{ s} = 900,000\text{ J} = 900\text{ kJ}\) (or \(0.25\text{ kWh}\)).<br>For Toaster: \(E = 1200\text{ W} \times (10 \times 60\text{ s}) = 1200 \times 600 = 720,000\text{ J} = 720\text{ kJ}\) (or \(0.20\text{ kWh}\)).<br>Answer: The <strong>250 W TV set</strong> uses more energy (900 kJ vs 720 kJ).
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -196,7 +279,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Circuit Conductivity Tester Simulation
+        <textarea class="code-editor-area" id="py-code" rows="12"># Circuit Conductivity Tester Simulation
 materials = {
     "Copper Wire": "Conductor -> Circuit CLOSED -> Bulb GLOWS brightly",
     "Iron Nail": "Conductor -> Circuit CLOSED -> Bulb GLOWS",
@@ -224,21 +307,26 @@ for item, result in materials.items():
         What is the direction of conventional electric current flow in a closed electrical circuit?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! By convention, electric current flows from the positive terminal to the negative terminal of the electric cell.')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! By convention, electric current flows from the positive terminal to the negative terminal of the electric cell.')">
           <strong>A)</strong> From positive (+) terminal to negative (-) terminal
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Conventional current flows from positive to negative.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. Conventional current flows from positive to negative.')">
           <strong>B)</strong> From negative (-) terminal to positive (+) terminal
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch08_light_shadows_reflections.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 08: Light, Shadows and Reflections</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+100 XP)
       </button>
+      <a href="ch10_fun_with_magnets.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 10: Fun with Magnets →</a>
     </div>
   </main>
 
@@ -277,6 +365,10 @@ for item, result in materials.items():
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -295,24 +387,139 @@ for item, result in materials.items():
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {

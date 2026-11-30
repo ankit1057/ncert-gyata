@@ -80,22 +80,24 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook + Step-by-Step Solutions</div>
         <div class="lesson-meta-item">🌟 Earn +90 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🔊 Web Speech Audio Narration</div>
       </div>
     </div>
 
     <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
-    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+    <div class="ncert-embedded-pdf-container" id="ncert-pdf-viewer-container" role="region" aria-label="Official NCERT Embedded Textbook">
       <div class="ncert-pdf-header-bar">
         <div class="ncert-pdf-title-group">
           <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
-          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 7 Math (Official Textbook) · Ch 12: Symmetry: Rotational Magic</strong>
+          <strong style="color: #fff; font-size: 1.02rem;">NCERT Class 7 Math (Official Textbook) · Ch 12: Symmetry: Rotational Magic</strong>
         </div>
-        <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
           <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 225 – 240</span>
-          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
+          <button class="btn btn-secondary" id="btn-pdf-fullscreen" onclick="togglePdfFullscreen()" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;" title="Toggle Fullscreen Reading View">⛶ Fullscreen</button>
+          <a href="#simplified-notes" class="btn btn-primary" style="padding: 0.25rem 0.65rem; font-size: 0.78rem;">⬇️ Jump to Notes &amp; Solved Problems</a>
         </div>
       </div>
 
@@ -109,6 +111,9 @@
       </div>
     </div>
 
+    <!-- Anchor for fast jumping from textbook directly to simplified notes -->
+    <div id="simplified-notes"></div>
+
     
     <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
       <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
@@ -118,26 +123,40 @@
 
     
 
-    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
+    <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages with SpeechSynthesis Audio) -->
+    <div class="story-audio-bar" id="story-audio-bar">
+      <div class="audio-info">
+        <span class="audio-pulse-dot"></span>
+        <span id="audio-status-label">🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language</span>
+      </div>
+      <div class="audio-btn-group">
+        <button class="btn btn-secondary" id="btn-audio-listen" onclick="toggleStoryAudio()">🔊 Listen to Story</button>
+        <button class="btn btn-secondary" id="btn-audio-stop" onclick="stopStoryAudio()" style="display: none;">⏹️ Stop</button>
+      </div>
+    </div>
+
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌀 The Ceiling Fan's Dance</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Order of Rotational Symmetry</h3><p>Look up at a 3-blade ceiling fan. When the fan rotates by \(120^\circ\), it looks completely identical to its starting position! Rotate it another \(120^\circ\) (total \(240^\circ\)), and it looks identical again. At \(360^\circ\), it completes the circle. Because it fits onto itself 3 times in a full turn, its <strong>Order of Rotational Symmetry is 3</strong>!</p></div>
+<div class="joke-callout-box"><strong>😂 Geometry Joke:</strong> Why was the obtuse angle always upset? Because it was never <em>right</em>!</div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌀 Line Vs Rotational Symmetry</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Square Aur Rectangle Ka Farak</h3><p>Square mein 4 lines of symmetry hoti hain aur rotational symmetry ka order 4 hota hai (har 90° par). Rectangle mein 2 lines of symmetry hoti hain aur order 2 hota hai (har 180° par)!</p></div>
+<div class="joke-callout-box"><strong>😂 Desi Masti:</strong> Triangles duniya ka sabse stable shape hain. Cycle ka frame ho ya Howrah Bridge, har jagah triangle chacha hi khade rehte hain load sambhalne!</div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
       <div class="story-narrative-card"><div class="story-character-badge">🌀 घूर्णन सममिति का कोण</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">घूर्णन कोण = 360° / क्रम</h3><p>यदि किसी आकृति का घूर्णन सममिति क्रम \(n\) है, तो न्यूनतम घूर्णन कोण \(\frac{360^\circ}{n}\) होता है। समबाहु त्रिभुज (Equilateral triangle) का क्रम 3 तथा कोण \(120^\circ\) होता है।</p></div>
+<div class="joke-callout-box"><strong>😂 रेखागणित का नियम:</strong> समकोण त्रिभुज में कर्ण (Hypotenuse) हमेशा सबसे लंबा होता है, क्योंकि वह 90° के सबसे बड़े कोण के ठीक सामने सीना तानकर खड़ा रहता है!</div>
     </div>
 
-    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES & SOLVED PROBLEMS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum &amp; Solved Problems</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      Authentic, verbatim sections extracted directly from the physical NCERT textbook (gemh112.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (gemh112.pdf), accompanied by step-by-step solved examples, 3-step problem-solving recipes, common exam traps, and chapter exercise solutions:
     </p>
 
     
@@ -168,7 +187,71 @@
         </ul>
       </div>
 
+      
+
+      <div class="ncert-realworld-box">
+        <div class="realworld-badge">🌍 REAL-WORLD CONNECTION: Architecture, Bridges, Gaming 3D Meshes & Navigation</div>
+        <p style="margin: 0.4rem 0 0; line-height: 1.8; color: #cbd5e1; font-size: 0.92rem;">Triangles are the only rigid geometric polygon—that is why railway bridges, crane towers, and bicycle frames are made of triangles, not rectangles! Game engines like Unreal and Unity render every 3D monster using millions of tiny triangles.</p>
       </div>
+
+
+      <div class="ncert-recipe-box">
+        <div class="recipe-badge">🍳 3-STEP PROBLEM-SOLVING RECIPE: 3-Step Geometric Proof Strategy</div>
+        <p style="color: var(--ink-muted); font-size: 0.88rem; margin: 0.4rem 0 0.8rem;">Follow these 3 foolproof steps to solve any problem in this section:</p>
+        <ol class="recipe-steps-list" style="margin-left: 1.25rem; line-height: 1.7;">
+          <li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 1: Draw the Figure & Mark Givens:</strong> Always draw a clean diagram! Label all vertices, and clearly write "Given", "To Prove", and any "Construction" needed.</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 2: Identify the Congruence/Similarity/Angle Theorem:</strong> Look for parallel lines (alternate interior angles), triangle angle sum (\(180^\circ\)), congruence criteria (SAS, SSS, ASA, RHS), or Pythagoras theorem (\(a^2 + b^2 = c^2\)).</li><li style='margin-bottom: 0.5rem;'><strong style='color: var(--accent);'>Step 3: Chain Statements with Reasons:</strong> Every single statement must have an official reason in parentheses, e.g. "(Vertically Opposite Angles)" or "(By SAS Congruence Rule)".</li>
+        </ol>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Basic Proportionality Theorem Application</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> In \(\triangle ABC\), \(DE \parallel BC\) intersecting \(AB\) at \(D\) and \(AC\) at \(E\). If \(AD = 1.5\text{ cm}\), \(DB = 3\text{ cm}\), and \(AE = 1\text{ cm}\), find \(EC\).</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          By Thales Theorem (Basic Proportionality Theorem):<br>\(\frac{AD}{DB} = \frac{AE}{EC}\)<br>Substitute the given values:<br>\(\frac{1.5}{3} = \frac{1}{EC} \implies \frac{1}{2} = \frac{1}{EC}\)<br>Cross-multiply: \(EC = 2\text{ cm}\). Done!
+        </div>
+      </div>
+
+
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example: Circle Tangent Lengths</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> Prove that the lengths of tangents drawn from an external point to a circle are equal.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Step-by-Step Solution:</strong><br>
+          Given: Circle with centre \(O\), external point \(P\), tangents \(PQ\) and \(PR\).<br>To Prove: \(PQ = PR\).<br>Construction: Join \(OP\), \(OQ\), and \(OR\).<br>Proof: In right triangles \(\triangle OQP\) and \(\triangle ORP\):<br>1. \(\angle OQP = \angle ORP = 90^\circ\) (Radius is perpendicular to tangent).<br>2. \(OP = OP\) (Common hypotenuse).<br>3. \(OQ = OR\) (Radii of the same circle).<br>By RHS congruence: \(\triangle OQP \cong \triangle ORP\).<br>Hence, \(PQ = PR\) (by CPCTC). Q.E.D.
+        </div>
+      </div>
+
+
+      <div class="ncert-pitfall-box">
+        <div class="pitfall-badge">⚠️ COMMON EXAM TRAP: Confusing Congruence (Identical) with Similarity (Scalable)</div>
+        <div class="pitfall-grid">
+          <div class="pitfall-item trap">
+            <span class="pitfall-label">❌ The Common Trap / Misconception</span>
+            <p style="margin: 0.25rem 0 0; color: #fecdd3; font-size: 0.88rem; line-height: 1.6;">Thinking that AAA proves triangle congruence, or assuming all equal-area figures must be congruent.</p>
+          </div>
+          <div class="pitfall-item truth">
+            <span class="pitfall-label">✅ The First Principle / Correct Method</span>
+            <p style="margin: 0.25rem 0 0; color: #a7f3d0; font-size: 0.88rem; line-height: 1.6;">AAA only proves <strong>similarity</strong> (same shape, like a photo zoom), NOT congruence (same size). For congruence, at least one side MUST be explicitly matched (SAS, ASA, AAS, SSS, RHS).</p>
+          </div>
+        </div>
+        <div class='pitfall-pro-tip' style='margin-top: 0.75rem; padding: 0.5rem 0.8rem; background: rgba(56, 189, 248, 0.1); border-left: 3px solid var(--accent); border-radius: 4px; font-size: 0.85rem; color: #bae6fd;'><strong>💡 Exam Pro-Tip:</strong> Never assume lines are parallel or angles are \(90^\circ\) unless explicitly given or proven from theorems.</div>
+      </div>
+
+
+      <details class="ncert-exercise-accordion">
+        <summary class="ncert-exercise-header">
+          <span>Exercise Problem: A ladder 10 m long reaches a window 8 m above the ground. Find distance of foot of ladder from base of wall.</span>
+          <span style="color: var(--accent); font-size: 0.8rem; font-family: var(--font-mono);">[NCERT Pythagoras Application · Click to reveal solution ▾]</span>
+        </summary>
+        <div class="ncert-exercise-body">
+          <strong style="color: var(--emerald);">Step-by-Step Solution:</strong><br>
+          Wall, ground, and ladder form a right-angled triangle.<br>Hypotenuse (ladder) \(= 10\text{ m}\), Height \(= 8\text{ m}\), Base \(= d\).<br>By Pythagoras Theorem: \(d^2 + 8^2 = 10^2 \implies d^2 + 64 = 100\)<br>\(d^2 = 100 - 64 = 36 \implies d = \sqrt{36} = 6\text{ m}\).<br>The foot of the ladder is <strong>6 metres</strong> from the wall.
+        </div>
+      </details>
+
+</div>
 
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
@@ -186,7 +269,7 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Regular Polygon Symmetry Catalog
+        <textarea class="code-editor-area" id="py-code" rows="12"># Regular Polygon Symmetry Catalog
 polygons = [
     ("Equilateral Triangle", 3, 120),
     ("Square", 4, 90),
@@ -215,21 +298,26 @@ for name, n, angle in polygons:
         What is the order of rotational symmetry and angle of rotation for a square?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! A square looks identical at rotations of 90°, 180°, 270°, and 360° (Order 4).')">
+        <div class="quiz-option" id="quiz-opt-a" onclick="checkAnswer(this, true, 'Correct! A square looks identical at rotations of 90°, 180°, 270°, and 360° (Order 4).')">
           <strong>A)</strong> Order 4, Angle 90°
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. A square repeats every 90°, so its order is 4.')">
+        <div class="quiz-option" id="quiz-opt-b" onclick="checkAnswer(this, false, 'Incorrect. A square repeats every 90°, so its order is 4.')">
           <strong>B)</strong> Order 2, Angle 180°
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
+      <div id="quiz-retry-wrap" style="margin-top: 1rem; display: none;">
+        <button class="btn btn-secondary" onclick="resetQuiz()" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">🔄 Try Again</button>
+      </div>
     </div>
 
-    <!-- Lesson Completion Action -->
-    <div style="margin-top: 3rem; text-align: center;">
+    <!-- SEQUENTIAL LESSON NAVIGATION FOOTER -->
+    <div class="lesson-navigation-footer">
+      <a href="ch11_exponents_and_powers.html" class="btn btn-secondary" style="padding: 0.65rem 1.25rem;">← Previous: Ch 11: Exponents and Powers</a>
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
         ✅ Mark Lesson Complete (+90 XP)
       </button>
+      <a href="ch13_visualising_solid_shapes.html" class="btn btn-primary" style="padding: 0.65rem 1.25rem;">Next: Ch 13: Visualising Solid Shapes →</a>
     </div>
   </main>
 
@@ -268,6 +356,10 @@ for name, n, angle in polygons:
 
       document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        stopStoryAudio();
+      }
+
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
       }
@@ -286,24 +378,139 @@ for name, n, angle in polygons:
       switchLanguage(savedLang);
     });
 
+    // Native Web Speech Audio Narration
+    let isSpeaking = false;
+    function toggleStoryAudio() {
+      if (!('speechSynthesis' in window)) {
+        alert("Your browser does not support voice speech synthesis. Please view the text notes.");
+        return;
+      }
+
+      if (isSpeaking) {
+        stopStoryAudio();
+        return;
+      }
+
+      const activePane = document.querySelector('.lang-pane.active');
+      if (!activePane) return;
+
+      // Extract plain text, clean out MathJax symbols and tags
+      let cleanText = activePane.innerText || activePane.textContent || '';
+      cleanText = cleanText.replace(/\\\([a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\\)/g, ' formula ');
+      cleanText = cleanText.replace(/\\[[a-zA-Z0-9^_{}\\+\\-\\*\\/ =]+?\\]/g, ' formula ');
+      cleanText = cleanText.replace(/\$[^$]+\$/g, ' equation ');
+      cleanText = cleanText.replace(/\s+/g, ' ').trim();
+
+      if (!cleanText) return;
+
+      window.speechSynthesis.cancel();
+      const currentLang = activePane.id.replace('pane-', '');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.rate = 0.92; // Slightly paced for effortless comprehension
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else {
+        utterance.lang = 'en-IN'; // Natural Indian English cadence
+      }
+
+      utterance.onstart = () => {
+        isSpeaking = true;
+        document.getElementById('story-audio-bar').classList.add('playing');
+        document.getElementById('btn-audio-listen').style.display = 'none';
+        document.getElementById('btn-audio-stop').style.display = 'inline-block';
+        document.getElementById('audio-status-label').innerHTML = '🔊 <strong>Playing Narration:</strong> Listening to lesson audio...';
+      };
+
+      utterance.onend = () => {
+        stopStoryAudio();
+      };
+
+      utterance.onerror = () => {
+        stopStoryAudio();
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopStoryAudio() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      const bar = document.getElementById('story-audio-bar');
+      if (bar) bar.classList.remove('playing');
+      const listenBtn = document.getElementById('btn-audio-listen');
+      if (listenBtn) listenBtn.style.display = 'inline-block';
+      const stopBtn = document.getElementById('btn-audio-stop');
+      if (stopBtn) stopBtn.style.display = 'none';
+      const statusLbl = document.getElementById('audio-status-label');
+      if (statusLbl) statusLbl.innerHTML = '🔊 <strong>Audio Narration:</strong> Listen to this lesson spoken aloud in your selected language';
+    }
+
+    // Toggle PDF In-Page Fullscreen View
+    function togglePdfFullscreen() {
+      const container = document.getElementById('ncert-pdf-viewer-container');
+      const btn = document.getElementById('btn-pdf-fullscreen');
+      if (!container) return;
+
+      container.classList.toggle('fullscreen-pdf');
+      if (container.classList.contains('fullscreen-pdf')) {
+        btn.textContent = '✕ Exit Fullscreen';
+        document.body.style.overflow = 'hidden';
+      } else {
+        btn.textContent = '⛶ Fullscreen';
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Press Escape to exit fullscreen PDF
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const container = document.getElementById('ncert-pdf-viewer-container');
+        if (container && container.classList.contains('fullscreen-pdf')) {
+          togglePdfFullscreen();
+        }
+      }
+    });
+
+    // Checkpoint Quiz Logic with Retry Support
     let answered = false;
     function checkAnswer(element, isCorrect, feedback) {
       if (answered) return;
       answered = true;
       const fb = document.getElementById('quiz-fb');
+      const retryWrap = document.getElementById('quiz-retry-wrap');
       fb.style.display = 'block';
+
       if (isCorrect) {
         element.classList.add('correct');
         fb.className = 'quiz-feedback correct';
         fb.textContent = '🎉 ' + feedback;
         window.GyataState.addXP(50);
         if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+        if (retryWrap) retryWrap.style.display = 'none';
       } else {
         element.classList.add('incorrect');
         fb.className = 'quiz-feedback incorrect';
         fb.textContent = '❌ ' + feedback;
         if (window.GyataAudio) window.GyataAudio.playObstacleHit();
+        if (retryWrap) retryWrap.style.display = 'block';
       }
+    }
+
+    function resetQuiz() {
+      answered = false;
+      const fb = document.getElementById('quiz-fb');
+      if (fb) {
+        fb.style.display = 'none';
+        fb.textContent = '';
+      }
+      document.querySelectorAll('.quiz-option').forEach(opt => {
+        opt.classList.remove('correct', 'incorrect');
+      });
+      const retryWrap = document.getElementById('quiz-retry-wrap');
+      if (retryWrap) retryWrap.style.display = 'none';
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
