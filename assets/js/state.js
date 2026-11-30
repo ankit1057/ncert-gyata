@@ -15,6 +15,7 @@
     completedLabs: [],
     unlockedBadges: ['recruit'],
     quizResults: {},
+    lastVisitedLesson: null,
     settings: {
       sound: true,
       theme: 'dark',
@@ -208,6 +209,26 @@
 
     getLanguage() {
       return this.state.settings.language || 'en';
+    }
+
+    setLastVisitedLesson(lesson) {
+      if (!lesson) return;
+      this.state.lastVisitedLesson = {
+        id: lesson.id,
+        title: lesson.title,
+        gradeDisplay: lesson.gradeDisplay,
+        gradeId: lesson.gradeId || lesson.grade,
+        subject: lesson.subject,
+        chapterNumber: lesson.chapterNumber,
+        path: lesson.path,
+        xp: lesson.xp || 100,
+        timestamp: new Date().toISOString()
+      };
+      this.saveState();
+    }
+
+    getLastVisitedLesson() {
+      return this.state.lastVisitedLesson || null;
     }
 
     showXPToast(amount, reason) {

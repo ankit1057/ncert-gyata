@@ -3,73 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NCERT Gyata · Gamified & Interactive Classes 9 & 10 Explorer</title>
+  <title>NCERT Gyata · The Complete Interactive Curriculum Workshop (Classes 6-10)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/gamification.css">
-  <link rel="stylesheet" href="assets/css/lab.css">
 </head>
 <body data-theme="dark">
 
   <!-- Top Navigation Bar -->
   <header class="top-nav">
     <div class="brand-group">
-      <div class="brand-logo">ज्ञ</div>
+      <a href="index.html" class="brand-logo">ज्ञ</a>
       <div class="brand-title">
         <a href="index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">Gamified NCERT Classes 6–10</span>
+        <span class="brand-tagline">100% NCERT Standard Curriculum Workshop · Classes 6-10</span>
       </div>
-    </div>
-
-    <div class="nav-links">
-      <a href="#curriculum-section" class="nav-item">📚 Curriculum</a>
-      <a href="#labs-section" class="nav-item">🧪 3D Labs</a>
-      <a href="#games-section" class="nav-item">🎮 Mini-Games</a>
-      <button class="nav-item" id="btn-open-badges" style="background: none; border: none; cursor: pointer;">🏆 Badges</button>
     </div>
 
     <div class="player-stats-bar">
-      <div class="stat-pill xp-pill" title="Total XP Earned">
-        <span>⭐</span> <span id="user-xp">0</span> XP
+      <!-- Global Language Switcher -->
+      <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem 0.4rem; background: rgba(0,0,0,0.25);">
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="setGlobalLang('en')">🇬🇧 EN</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="setGlobalLang('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="setGlobalLang('hi')">🕉️ हिंदी</button>
       </div>
-      <div class="stat-pill level-pill" title="Current Scholar Rank">
-        <span id="user-level-badge">Lvl 1</span>
+
+      <div class="stat-pill xp-pill">
+        <span class="xp-icon">⚡</span>
+        <span id="user-xp">0</span> XP
       </div>
-      <div class="stat-pill streak-pill" title="Daily Learning Streak">
-        <span class="streak-flame">🔥</span> <span id="user-streak">1</span>d
+
+      <div class="stat-pill streak-pill">
+        <span class="streak-flame">🔥</span>
+        <span id="user-streak">1</span>d
       </div>
-      <div class="nav-controls">
-        <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem;">
-          <button class="lang-pill-btn active" id="btn-lang-en" onclick="setGlobalLang('en')">🇬🇧 EN</button>
-          <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="setGlobalLang('hinglish')">🇮🇳 Hinglish</button>
-          <button class="lang-pill-btn" id="btn-lang-hi" onclick="setGlobalLang('hi')">🕉️ हिंदी</button>
-        </div>
-        <button class="audio-btn" id="btn-toggle-audio" title="Toggle Sound SFX">🔊</button>
-        <button class="theme-btn" id="btn-toggle-theme" title="Toggle Light/Dark Theme">🌓</button>
-      </div>
+
+      <div class="stat-pill level-pill" id="user-level-badge">Lvl 1</div>
+
+      <button class="btn btn-secondary" id="btn-open-badges" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">
+        🏆 Badges
+      </button>
+
+      <button class="btn btn-secondary icon-btn" id="btn-toggle-audio" title="Toggle Sound">🔊</button>
+      <button class="btn btn-secondary icon-btn" id="btn-toggle-theme" title="Toggle Theme">🌓</button>
     </div>
   </header>
 
-  <!-- Master Layout Container -->
+  <!-- Main Workshop Hub -->
   <main class="main-wrapper">
 
-    <!-- Hero Section -->
-    <section class="hero-card">
+    <!-- RESUME WORKSHOP HERO (Dynamically Injected on First Launch or Return) -->
+    <div id="resume-workshop-container"></div>
+
+    <!-- Hero Value Proposition Banner -->
+    <section class="hero-banner" style="padding: 2rem 2.5rem; margin-bottom: 2rem;">
       <div class="hero-badge">⚡ Full NCERT Books As-Is + Simplified Stories, Jokes &amp; 3D Physics</div>
-      <h1 class="hero-title">
-        Gamifying NCERT From <span class="gradient-text">First Principles.</span>
+      <h1 class="hero-title" style="font-size: 2.3rem;">
+        NCERT Curriculum <span class="gradient-text">Interactive Training Workshop.</span>
       </h1>
-      <p class="hero-subtitle">
-        Every formula, concept, and theorem across <strong>Classes 6 through 10</strong> with full original NCERT textbook curriculum, 
-        complemented by hilarious stories, jokes, and mental models in <strong>English, Hinglish, and हिंदी</strong>. 
-        Interactive 3D numerical physics engines and in-browser Python sandboxes (via Pyodide WebAssembly). 
-        Zero desktop dependencies. Learn, build, and conquer your exams!
+      <p class="hero-subtitle" style="font-size: 1.05rem; max-width: 900px;">
+        Designed specifically for self-learning and underprivileged students. Select your <strong>Class</strong>, 
+        pick your <strong>Subject</strong>, and explore the complete official <strong>NCERT Table of Contents</strong> 
+        with word-for-word textbook content, solved examples, in-browser Python (via Pyodide WebAssembly), and relatable stories in <strong>English, Hinglish, and हिंदी</strong>.
       </p>
       <div class="hero-actions">
-        <a href="#curriculum-section" class="btn btn-primary">🚀 Explore Curriculum</a>
-        <a href="#labs-section" class="btn btn-secondary">🪐 Open 3D Labs</a>
+        <a href="#workshop-section" class="btn btn-primary">📚 Open Workshop Table of Contents</a>
+        <a href="#labs-section" class="btn btn-secondary">🪐 3D Simulation Labs</a>
         <button class="btn btn-secondary" id="btn-export-data">💾 Backup Progress (JSON)</button>
         <button class="btn btn-secondary" id="btn-import-data">📥 Restore Progress</button>
         <input type="file" id="file-import" accept=".json" style="display: none;">
@@ -81,7 +82,7 @@
       <div>
         <div class="progress-header">
           <span class="progress-title" id="rank-title">🌱 Novice Scholar (Level 1)</span>
-          <span class="progress-metric" id="progress-percent">0% Completed (0 / 30 Chapters)</span>
+          <span class="progress-metric" id="progress-percent">0% Completed (0 / 171 Chapters)</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="master-progress-bar"></div>
@@ -95,8 +96,100 @@
       </div>
     </section>
 
+    <!-- ========================================================================
+         WORKSHOP SECTION: HIERARCHICAL CLASS -> SUBJECT -> TABLE OF CONTENTS
+         ======================================================================== -->
+    <section id="workshop-section" style="margin-top: 2.5rem;">
+      
+      <!-- STEP 1: CLASS SELECTION -->
+      <div class="workshop-step-header">
+        <span class="step-number-badge">STEP 1</span>
+        <h2 class="step-title">Select Your Class</h2>
+      </div>
+
+      <div class="class-select-grid" id="class-select-grid">
+        <div class="class-card" data-grade="class6" onclick="selectClass('class6')">
+          <div class="class-icon">🏫</div>
+          <div class="class-name">Class 6</div>
+          <div class="class-subtext">Foundations of Numbers, Matter &amp; Earliest Cities (36 Chapters)</div>
+        </div>
+        <div class="class-card" data-grade="class7" onclick="selectClass('class7')">
+          <div class="class-icon">🏫</div>
+          <div class="class-name">Class 7</div>
+          <div class="class-subtext">Pre-Algebra, Heat, Respiration &amp; Medieval India (34 Chapters)</div>
+        </div>
+        <div class="class-card" data-grade="class8" onclick="selectClass('class8')">
+          <div class="class-icon">🏫</div>
+          <div class="class-name">Class 8</div>
+          <div class="class-subtext">Rational Numbers, Force, Sound &amp; Constitution (34 Chapters)</div>
+        </div>
+        <div class="class-card" data-grade="class9" onclick="selectClass('class9')">
+          <div class="class-icon">🎓</div>
+          <div class="class-name">Class 9</div>
+          <div class="class-subtext">Kinematics, Atomic Shells, Cells &amp; Euclid Geometry (32 Chapters)</div>
+        </div>
+        <div class="class-card active" data-grade="class10" onclick="selectClass('class10')">
+          <div class="class-icon">🏆</div>
+          <div class="class-name">Class 10</div>
+          <div class="class-subtext">Board Exam Masterclass: Trigonometry, Optics &amp; Reactions (35 Chapters)</div>
+        </div>
+      </div>
+
+      <!-- STEP 2: SUBJECT SELECTION -->
+      <div class="workshop-step-header">
+        <span class="step-number-badge">STEP 2</span>
+        <h2 class="step-title" id="subject-step-title">Select Subject for Class 10</h2>
+      </div>
+
+      <div class="subject-tabs-bar" id="subject-tabs-bar">
+        <button class="subject-tab-btn" data-subject="math" onclick="selectSubject('math')">
+          <span>📐</span>
+          <span>Mathematics</span>
+          <span class="subject-count-pill" id="count-math">14 Ch</span>
+        </button>
+        <button class="subject-tab-btn active" data-subject="science" onclick="selectSubject('science')">
+          <span>🔬</span>
+          <span>Science (Physics, Chem, Bio)</span>
+          <span class="subject-count-pill" id="count-science">13 Ch</span>
+        </button>
+        <button class="subject-tab-btn" data-subject="social" onclick="selectSubject('social')">
+          <span>🏛️</span>
+          <span>Social Science</span>
+          <span class="subject-count-pill" id="count-social">8 Ch</span>
+        </button>
+      </div>
+
+      <!-- STEP 3: OFFICIAL NCERT TABLE OF CONTENTS -->
+      <div class="workshop-step-header">
+        <span class="step-number-badge">STEP 3</span>
+        <h2 class="step-title" id="toc-step-title">Class 10 Science · Official NCERT Table of Contents</h2>
+      </div>
+
+      <div class="toc-wrapper">
+        <div class="toc-header-bar">
+          <div class="toc-title-group">
+            <span style="font-size: 1.2rem;">📖</span>
+            <div>
+              <strong style="color: #fff; font-size: 1.05rem;" id="toc-breadcrumb">Class 10 &gt; Science</strong>
+              <div style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);" id="toc-status-summary">13 Chapters · 100% Standard NCERT Syllabus</div>
+            </div>
+          </div>
+
+          <div class="search-box" style="margin: 0; min-width: 260px;">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="curriculum-search" placeholder="Search chapters in this subject...">
+          </div>
+        </div>
+
+        <!-- Sequential Chapter Rows Container -->
+        <div class="toc-list" id="toc-list-container">
+          <!-- Dynamically populated via JavaScript in official NCERT order -->
+        </div>
+      </div>
+    </section>
+
     <!-- Featured 3D Labs & Mini-Games Showcase -->
-    <section id="labs-section" style="margin-bottom: 3.5rem;">
+    <section id="labs-section" style="margin: 4rem 0 2rem;">
       <div class="section-header">
         <div class="section-title-group">
           <div class="section-icon-badge math-icon">🪐</div>
@@ -108,95 +201,35 @@
       </div>
 
       <div class="curriculum-grid">
-        <!-- 3D Earth Space C6 -->
+        <!-- 3D Trigonometry Height Surveyor -->
         <div class="chapter-card">
           <div class="card-top">
-            <span class="grade-badge">Class 6 Science/Geo</span>
+            <span class="grade-badge">Class 10 Math</span>
             <span class="chapter-badge">3D Lab</span>
           </div>
-          <h3 class="card-title">🌌 3D Solar System &amp; Planetary Scales</h3>
+          <h3 class="card-title">📐 3D Trigonometry &amp; Surveyor Theodolite</h3>
           <p class="card-summary">
-            Inspect all 8 planets in 3D orbit around the Sun, Saturn's rings, orbital distances, and how axial tilt generates our 4 seasons.
+            Measure tower heights without climbing! Aim the virtual theodolite scope, measure base distance and elevation angle &theta;, and watch real-time right-triangle trigonometry solve the skyscraper height.
           </p>
           <div class="card-tags">
             <span class="card-tag tag-3d">Three.js 3D</span>
-            <span class="card-tag tag-pyodide">Astronomy</span>
+            <span class="card-tag tag-game">Trigonometry</span>
           </div>
           <div class="card-footer">
             <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/3d_earth_space_c6.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
+            <a href="labs/3d_trigonometry_heights.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
           </div>
         </div>
 
-        <!-- 3D Heat Convection C7 -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 7 Science</span>
-            <span class="chapter-badge">Thermal Lab</span>
-          </div>
-          <h3 class="card-title">🌡️ 3D Heat Convection &amp; Conduction</h3>
-          <p class="card-summary">
-            Watch boiling water molecules expand, lose density, and rise up in convection loops. Interactive coastal Sea Breeze vs Land Breeze simulator!
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-3d">Kinetic Engine</span>
-            <span class="card-tag tag-game">Heat</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/3d_heat_convection_c7.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
-          </div>
-        </div>
-
-        <!-- Number Line C6 Game -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 6 Math</span>
-            <span class="chapter-badge">Mini-Game</span>
-          </div>
-          <h3 class="card-title">🔢 Integer Number Line Tug-of-War</h3>
-          <p class="card-summary">
-            Adding negatives moves you LEFT; subtracting negatives reverses you RIGHT! Tug-of-war puzzle game on an interactive number line.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Mini-Game</span>
-            <span class="card-tag tag-pyodide">Integers</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/game_number_line_c6.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-
-        <!-- Friction C8 Game -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 8 Science</span>
-            <span class="chapter-badge">Physics Lab</span>
-          </div>
-          <h3 class="card-title">🛷 Friction &amp; Asperity Interlocking Engine</h3>
-          <p class="card-summary">
-            Real Amontons-Coulomb friction engine. Tilt ramp to test Angle of Repose (tan θ = μ_s), watch static friction break into sliding kinetic friction, and inspect 10,000x microscopic cold-welded asperities.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Physics Sim</span>
-            <span class="card-tag">Friction</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/game_friction_force_c8.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-
-        <!-- 3D Orbit -->
+        <!-- 3D Solar Gravitation -->
         <div class="chapter-card">
           <div class="card-top">
             <span class="grade-badge">Class 9 Physics</span>
-            <span class="chapter-badge">3D Lab</span>
+            <span class="chapter-badge">3D Physics Lab</span>
           </div>
-          <h3 class="card-title">🪐 Real N-Body Gravity &amp; Slingshot Engine</h3>
+          <h3 class="card-title">🪐 N-Body Velocity-Verlet Orbital Gravity</h3>
           <p class="card-summary">
-            True Velocity Verlet numerical integrator with pairwise F = G·m₁m₂/r². Shift-drag in 3D to fling custom satellites into Keplerian ellipses, test escape velocity v_esc, and watch physical collisions!
+            Rigorous N-body numerical integrator with inverse-square gravitation F = G·M·m/r². Shift+drag slingshot launcher, Keplerian eccentric orbits, binary star collisions, and energy conservation telemetry!
           </p>
           <div class="card-tags">
             <span class="card-tag tag-3d">Three.js 3D</span>
@@ -287,151 +320,6 @@
             <a href="labs/3d_human_eye_optics.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
           </div>
         </div>
-
-        <!-- 3D Trigonometry & Height Surveyor -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 10 Math</span>
-            <span class="chapter-badge">3D Lab</span>
-          </div>
-          <h3 class="card-title">📐 3D Trigonometry &amp; Surveyor Theodolite</h3>
-          <p class="card-summary">
-            Measure tower heights without climbing! Aim the virtual theodolite scope, measure base distance and elevation angle &theta;, and watch real-time right-triangle trigonometry solve the skyscraper height.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-3d">Three.js 3D</span>
-            <span class="card-tag tag-game">Trigonometry</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/3d_trigonometry_heights.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
-          </div>
-        </div>
-
-        <!-- Chemical Balancer Game -->
-        <div class="chapter-card" id="games-section">
-          <div class="card-top">
-            <span class="grade-badge">Class 10 Chemistry</span>
-            <span class="chapter-badge">Mini-Game</span>
-          </div>
-          <h3 class="card-title">⚖️ Chemical Reaction Balancer</h3>
-          <p class="card-summary">
-            Balance stoichiometric coefficients for combustion, respiration, and rust reactions. Live balance scales prove conservation of mass!
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Mini-Game</span>
-            <span class="card-tag tag-pyodide">Stoichiometry</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +100 XP</span>
-            <a href="labs/game_chemical_balancer.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-
-        <!-- Mendel Genetics Game -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 10 Biology</span>
-            <span class="chapter-badge">Mini-Game</span>
-          </div>
-          <h3 class="card-title">🧬 Mendel's Genetics Punnett Lab</h3>
-          <p class="card-summary">
-            Cross pure and heterozygous pea plants (Tt x Tt). Discover why the 3:1 phenotypic and 1:2:1 genotypic ratios are mathematical inevitabilities.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Mini-Game</span>
-            <span class="card-tag">Genetics</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/game_punnett_genetics.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-
-        <!-- Federalism Scale Game -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 10 Civics</span>
-            <span class="chapter-badge">Mini-Game</span>
-          </div>
-          <h3 class="card-title">🏛️ Indian Federalism Power Scale</h3>
-          <p class="card-summary">
-            Drag policy subjects (Defense, Police, Forests, Banking, Agriculture) into Union, State, and Concurrent Lists under Article 246.
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Mini-Game</span>
-            <span class="card-tag">Constitution</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/game_federalism_scale.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-
-        <!-- Parabola Artillery Game -->
-        <div class="chapter-card">
-          <div class="card-top">
-            <span class="grade-badge">Class 10 Math</span>
-            <span class="chapter-badge">Mini-Game</span>
-          </div>
-          <h3 class="card-title">🎯 Aerodynamic Ballistics &amp; Parabola Engine</h3>
-          <p class="card-summary">
-            Numerical aerodynamic flight integrator with air drag F_d = ½·ρ·C_d·A·v² vs. theoretical textbook vacuum parabola. Real-time wind, planet gravity presets, and destructible targets!
-          </p>
-          <div class="card-tags">
-            <span class="card-tag tag-game">Mini-Game</span>
-            <span class="card-tag tag-pyodide">Aerodynamics</span>
-          </div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +150 XP</span>
-            <a href="labs/game_parabola_artillery.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Master Curriculum Search & Filter Hub -->
-    <section id="curriculum-section">
-      <div class="section-header">
-        <div class="section-title-group">
-          <div class="section-icon-badge math-icon">📚</div>
-          <div>
-            <h2 class="section-title">Complete Curriculum Explorer</h2>
-            <span class="section-count" id="active-chapters-count">Showing 30 Chapters</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Controls & Filter Pills -->
-      <div class="controls-bar">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="curriculum-search" placeholder="Search chapters, formulas, theorems, concepts...">
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-          <!-- Grade Pills -->
-          <div class="filter-pills" id="grade-pills">
-            <button class="filter-pill active" data-grade="all">All Grades</button>
-            <button class="filter-pill" data-grade="class6">Class 6</button>
-            <button class="filter-pill" data-grade="class7">Class 7</button>
-            <button class="filter-pill" data-grade="class8">Class 8</button>
-            <button class="filter-pill" data-grade="class9">Class 9</button>
-            <button class="filter-pill" data-grade="class10">Class 10</button>
-          </div>
-          <!-- Subject Pills -->
-          <div class="filter-pills" id="subject-pills">
-            <button class="filter-pill active" data-subject="all">All Subjects</button>
-            <button class="filter-pill" data-subject="math">Mathematics</button>
-            <button class="filter-pill" data-subject="science">Science</button>
-            <button class="filter-pill" data-subject="social">Social Science</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Curriculum Chapters Dynamic Grid -->
-      <div class="curriculum-grid" id="curriculum-grid-container">
-        <!-- Rendered via curriculum_data.js -->
       </div>
     </section>
   </main>
@@ -455,11 +343,11 @@
     <div class="footer-content">
       <div class="footer-brand">NCERT Gyata (ज्ञान / ज्ञाता)</div>
       <p class="footer-sub">
-        The Open-Source, Gamified &amp; Interactive Learning Platform for NCERT Classes 9 &amp; 10.
+        The Open-Source, Gamified &amp; Interactive Learning Platform for NCERT Classes 6 through 10.
       </p>
       <div class="footer-links">
         <a href="https://github.com/ankit1057/ncert-gyata" target="_blank">GitHub Repository</a>
-        <a href="#curriculum-section">Curriculum Index</a>
+        <a href="#workshop-section">Workshop Table of Contents</a>
         <a href="#labs-section">3D WebGL Labs</a>
       </div>
       <div class="footer-copy">
@@ -472,10 +360,24 @@
   <script src="assets/js/audio.js"></script>
   <script src="assets/js/curriculum_data.js"></script>
   <script>
-    // State Sync & Dashboard Renderer
-    let activeGrade = 'all';
-    let activeSubject = 'all';
+    // State Variables for Workshop Navigation
+    let activeGrade = 'class10';
+    let activeSubject = 'science';
     let searchQuery = '';
+
+    const GRADE_LABELS = {
+      'class6': 'Class 6',
+      'class7': 'Class 7',
+      'class8': 'Class 8',
+      'class9': 'Class 9',
+      'class10': 'Class 10'
+    };
+
+    const SUBJECT_LABELS = {
+      'math': 'Mathematics',
+      'science': 'Science (Physics, Chem, Bio)',
+      'social': 'Social Science'
+    };
 
     const RANKS = [
       { minXp: 0, title: '🌱 Novice Scholar', next: 'Axiom Apprentice (100 XP)' },
@@ -493,15 +395,161 @@
       return r;
     }
 
+    // Dynamic Resume Workshop Banner
+    function syncResumeBanner() {
+      const container = document.getElementById('resume-workshop-container');
+      const last = (window.GyataState && window.GyataState.getLastVisitedLesson) ? window.GyataState.getLastVisitedLesson() : null;
+
+      if (last && last.path) {
+        container.innerHTML = `
+          <div class="resume-workshop-hero">
+            <div>
+              <span class="resume-tag">▶ RESUME WORKSHOP LESSON</span>
+              <h2 class="resume-title">${last.gradeDisplay || 'Class 10'} · ${(last.subject || 'science').toUpperCase()} · ${last.chapterNumber}: ${last.title}</h2>
+              <p class="resume-desc">Pick up right where you left off. Continue your interactive training workshop!</p>
+            </div>
+            <a href="${last.path}" class="btn btn-emerald resume-cta-btn">Resume Lesson ➔</a>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="resume-workshop-hero first-launch">
+            <div>
+              <span class="resume-tag">🚀 WELCOME TO NCERT TRAINING WORKSHOP</span>
+              <h2 class="resume-title">Start Your Journey: Class 6 Foundations or Select Your Class Below</h2>
+              <p class="resume-desc">Comprehensive NCERT curriculum with simplified stories, 3D labs, and zero rote learning!</p>
+            </div>
+            <a href="modules/class6/math/ch01_knowing_our_numbers.html" class="btn btn-primary resume-cta-btn">Begin Class 6 Ch 01 ➔</a>
+          </div>
+        `;
+      }
+    }
+
+    // Step 1: Select Class
+    function selectClass(grade) {
+      activeGrade = grade;
+      document.querySelectorAll('#class-select-grid .class-card').forEach(c => {
+        if (c.getAttribute('data-grade') === grade) c.classList.add('active');
+        else c.classList.remove('active');
+      });
+
+      document.getElementById('subject-step-title').textContent = `Select Subject for ${GRADE_LABELS[grade]}`;
+      updateSubjectCounts();
+      renderTOC();
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Step 2: Select Subject
+    function selectSubject(subject) {
+      activeSubject = subject;
+      document.querySelectorAll('#subject-tabs-bar .subject-tab-btn').forEach(b => {
+        if (b.getAttribute('data-subject') === subject) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      renderTOC();
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    }
+
+    // Update chapter count pills on subject tabs for current class
+    function updateSubjectCounts() {
+      const all = window.GYATA_CURRICULUM.chapters;
+      const countMath = all.filter(ch => ch.grade === activeGrade && ch.subject === 'math').length;
+      const countSci = all.filter(ch => ch.grade === activeGrade && ch.subject === 'science').length;
+      const countSoc = all.filter(ch => ch.grade === activeGrade && ch.subject === 'social').length;
+
+      document.getElementById('count-math').textContent = `${countMath} Ch`;
+      document.getElementById('count-science').textContent = `${countSci} Ch`;
+      document.getElementById('count-social').textContent = `${countSoc} Ch`;
+    }
+
+    // Step 3: Render Table of Contents
+    function renderTOC() {
+      const listContainer = document.getElementById('toc-list-container');
+      listContainer.innerHTML = '';
+
+      const state = window.GyataState.state;
+      const allChapters = window.GYATA_CURRICULUM.chapters;
+
+      // Filter by active class and active subject
+      let chapters = allChapters.filter(ch => ch.grade === activeGrade && ch.subject === activeSubject);
+
+      // Search filtering
+      if (searchQuery.trim() !== '') {
+        const q = searchQuery.toLowerCase();
+        chapters = chapters.filter(ch => {
+          return ch.title.toLowerCase().includes(q) ||
+                 ch.eli5.toLowerCase().includes(q) ||
+                 ch.summary.toLowerCase().includes(q) ||
+                 ch.chapterNumber.toLowerCase().includes(q);
+        });
+      }
+
+      // Update TOC Header
+      document.getElementById('toc-step-title').textContent = `${GRADE_LABELS[activeGrade]} ${SUBJECT_LABELS[activeSubject]} · Official NCERT Table of Contents`;
+      document.getElementById('toc-breadcrumb').textContent = `${GRADE_LABELS[activeGrade]} > ${SUBJECT_LABELS[activeSubject]}`;
+      document.getElementById('toc-status-summary').textContent = `${chapters.length} Chapters · 100% Standard NCERT Syllabus`;
+
+      if (chapters.length === 0) {
+        listContainer.innerHTML = `
+          <div style="text-align: center; padding: 2.5rem; color: var(--ink-secondary);">
+            🔍 No chapters match your search query "${searchQuery}".
+          </div>
+        `;
+        return;
+      }
+
+      chapters.forEach((ch, idx) => {
+        const isCompleted = state.completedModules && state.completedModules.includes(ch.id);
+        const row = document.createElement('div');
+        row.className = `toc-row ${isCompleted ? 'completed' : ''}`;
+
+        const tagsHtml = (ch.tags || []).map(t => {
+          let cls = 'card-tag';
+          if (t.includes('3D')) cls += ' tag-3d';
+          else if (t.includes('Pyodide')) cls += ' tag-pyodide';
+          else if (t.includes('Game')) cls += ' tag-game';
+          return `<span class="${cls}" style="font-size: 0.72rem; padding: 0.15rem 0.45rem;">${t}</span>`;
+        }).join('');
+
+        row.innerHTML = `
+          <div class="toc-row-left">
+            <span class="toc-ch-badge">${ch.chapterNumber}</span>
+            <div style="flex: 1;">
+              <h3 class="toc-ch-title">${ch.title}</h3>
+              <p class="toc-ch-eli5">${ch.eli5}</p>
+              <div class="toc-row-meta">
+                <span class="card-tag" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; font-size: 0.72rem;">🇬🇧 🇮🇳 🕉️ EN · Hinglish · हिंदी</span>
+                ${tagsHtml}
+              </div>
+            </div>
+          </div>
+
+          <div class="toc-row-right">
+            <div style="text-align: right; margin-right: 0.5rem;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: #f59e0b;">⭐ +${ch.xp} XP</div>
+              <span class="status-badge ${isCompleted ? 'completed' : 'pending'}" style="margin-top: 0.2rem; display: inline-block;">
+                ${isCompleted ? '✅ Completed' : '⏳ Ready'}
+              </span>
+            </div>
+            <a href="${ch.path}" class="btn ${isCompleted ? 'btn-secondary' : 'btn-emerald'}" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
+              ${isCompleted ? 'Review Chapter ➔' : 'Start Workshop ➔'}
+            </a>
+          </div>
+        `;
+        listContainer.appendChild(row);
+      });
+    }
+
     function syncDashboard() {
       const state = window.GyataState.state;
       document.getElementById('user-xp').textContent = state.xp;
       document.getElementById('user-streak').textContent = state.streak;
       document.getElementById('user-level-badge').textContent = `Lvl ${state.level}`;
 
-      // Progress Tracker
+      // Progress Tracker across all 171 chapters
       const totalChaps = window.GYATA_CURRICULUM.chapters.length;
-      const completedCount = state.completedModules.length;
+      const completedCount = (state.completedModules || []).length;
       const percent = Math.min(100, Math.round((completedCount / totalChaps) * 100));
 
       document.getElementById('master-progress-bar').style.width = `${percent}%`;
@@ -510,64 +558,6 @@
       const rank = getRank(state.xp);
       document.getElementById('rank-title').textContent = `${rank.title} (Level ${state.level})`;
       document.getElementById('next-rank-text').textContent = rank.next;
-    }
-
-    function renderCurriculum() {
-      const container = document.getElementById('curriculum-grid-container');
-      container.innerHTML = '';
-
-      const state = window.GyataState.state;
-      const allChapters = window.GYATA_CURRICULUM.chapters;
-
-      const filtered = allChapters.filter(ch => {
-        if (activeGrade !== 'all' && ch.grade !== activeGrade) return false;
-        if (activeSubject !== 'all' && ch.subject !== activeSubject) return false;
-        if (searchQuery.trim() !== '') {
-          const q = searchQuery.toLowerCase();
-          const matchTitle = ch.title.toLowerCase().includes(q);
-          const matchEli5 = ch.eli5.toLowerCase().includes(q);
-          const matchSummary = ch.summary.toLowerCase().includes(q);
-          const matchTags = ch.tags.some(t => t.toLowerCase().includes(q));
-          if (!matchTitle && !matchEli5 && !matchSummary && !matchTags) return false;
-        }
-        return true;
-      });
-
-      document.getElementById('active-chapters-count').textContent = `Showing ${filtered.length} Chapters`;
-
-      filtered.forEach(ch => {
-        const isCompleted = state.completedModules.includes(ch.id);
-        const card = document.createElement('div');
-        card.className = 'chapter-card';
-
-        const tagsHtml = ch.tags.map(t => {
-          let tagClass = 'card-tag';
-          if (t.includes('3D')) tagClass += ' tag-3d';
-          else if (t.includes('Pyodide')) tagClass += ' tag-pyodide';
-          else if (t.includes('Game')) tagClass += ' tag-game';
-          return `<span class="${tagClass}">${t}</span>`;
-        }).join('');
-
-        card.innerHTML = `
-          <div class="card-top">
-            <span class="grade-badge">${ch.gradeDisplay}</span>
-            <span class="chapter-badge">${ch.chapterNumber}</span>
-          </div>
-          <h3 class="card-title">${ch.title}</h3>
-          <p class="card-summary">${ch.eli5}</p>
-          <div class="card-tags">${tagsHtml}</div>
-          <div class="card-footer">
-            <span class="xp-value">⭐ +${ch.xp} XP</span>
-            <div style="display: flex; align-items: center; gap: 0.6rem;">
-              <span class="status-badge ${isCompleted ? 'completed' : 'pending'}">
-                ${isCompleted ? '✅ Done' : '⏳ Pending'}
-              </span>
-              <a href="${ch.path}" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;">Open Lesson →</a>
-            </div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
     }
 
     function renderBadgesModal() {
@@ -590,30 +580,10 @@
       });
     }
 
-    // Filter Listeners
+    // Search filter inside TOC
     document.getElementById('curriculum-search').addEventListener('input', (e) => {
       searchQuery = e.target.value;
-      renderCurriculum();
-    });
-
-    document.querySelectorAll('#grade-pills .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#grade-pills .filter-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeGrade = btn.getAttribute('data-grade');
-        renderCurriculum();
-        if (window.GyataAudio) window.GyataAudio.playClick();
-      });
-    });
-
-    document.querySelectorAll('#subject-pills .filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#subject-pills .filter-pill').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeSubject = btn.getAttribute('data-subject');
-        renderCurriculum();
-        if (window.GyataAudio) window.GyataAudio.playClick();
-      });
+      renderTOC();
     });
 
     // Audio & Theme Toggles
@@ -676,7 +646,8 @@
         if (ok) {
           alert('Progress successfully restored!');
           syncDashboard();
-          renderCurriculum();
+          syncResumeBanner();
+          renderTOC();
           if (window.GyataAudio) window.GyataAudio.playSuccess();
         } else {
           alert('Invalid progress JSON file.');
@@ -688,7 +659,8 @@
     // Listen to Gyata State changes
     window.addEventListener('gyata:state-changed', () => {
       syncDashboard();
-      renderCurriculum();
+      syncResumeBanner();
+      renderTOC();
     });
 
     // Global Language Toggle
@@ -706,9 +678,11 @@
     const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
     setGlobalLang(savedLang);
 
-    // Initial Load
+    // Initial Load Setup
     syncDashboard();
-    renderCurriculum();
+    syncResumeBanner();
+    updateSubjectCounts();
+    renderTOC();
   </script>
 </body>
 </html>

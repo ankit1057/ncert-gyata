@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Fundamental Unit of Life: Cell City Architecture · NCERT Gyata</title>
+  <title>The Fundamental Unit of Life: Cell · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@
     <div class="player-stats-bar">
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
-      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
     </div>
   </header>
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="lesson-breadcrumbs">Class 9 &gt; Science &gt; Ch 05 (Bio)</div>
-      <h1 class="lesson-title">The Fundamental Unit of Life: Cell City Architecture</h1>
+      <div class="lesson-breadcrumbs">Class 9 &gt; Science &gt; Ch 05</div>
+      <h1 class="lesson-title">The Fundamental Unit of Life: Cell</h1>
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
@@ -44,8 +44,8 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
-        <div class="lesson-meta-item">🌟 Earn +130 XP</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
     </div>
@@ -167,7 +167,7 @@ print(f"★ Final Excreted Urine:     {urine_excreted} Liters/day")
 print(f"★ Reabsorbed into Blood:    {reabsorbed_water:.1f} Liters/day")
 print(f"★ Nephron Efficiency:       {reabsorption_percentage:.2f}% conservation!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Code' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
       </div>
     </div>
@@ -195,7 +195,7 @@ print(f"★ Nephron Efficiency:       {reabsorption_percentage:.2f}% conservatio
     <!-- Lesson Completion Action -->
     <div style="margin-top: 3rem; text-align: center;">
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
-        ✅ Mark Lesson Complete (+130 XP)
+        ✅ Mark Lesson Complete (+100 XP)
       </button>
     </div>
   </main>
@@ -204,6 +204,22 @@ print(f"★ Nephron Efficiency:       {reabsorption_percentage:.2f}% conservatio
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Record this lesson as the last visited lesson for 1-click resume
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.GyataState && window.GyataState.setLastVisitedLesson) {
+        window.GyataState.setLastVisitedLesson({
+          id: 'c9_s_05',
+          title: 'The Fundamental Unit of Life: Cell',
+          gradeDisplay: 'Class 9',
+          gradeId: 'class9',
+          subject: 'science',
+          chapterNumber: 'Ch 05',
+          path: 'modules/class9/science/ch05_cell_unit_of_life.html',
+          xp: 100
+        });
+      }
+    });
+
     // Multi-Language Switcher Logic
     function switchLanguage(lang) {
       document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
@@ -247,9 +263,9 @@ print(f"★ Nephron Efficiency:       {reabsorption_percentage:.2f}% conservatio
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('c9_sci_05', 130);
+      window.GyataState.completeChapter('c9_s_05', 100);
       const btn = document.getElementById('btn-complete-lesson');
-      btn.textContent = '🎉 Completed! +130 XP Recorded';
+      btn.textContent = '🎉 Completed! +100 XP Recorded';
       btn.disabled = true;
     });
   </script>

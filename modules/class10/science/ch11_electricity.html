@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Electricity: The Flow of Electron Highways · NCERT Gyata</title>
+  <title>Electricity: Ohm’s Law & Resistance · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@
     <div class="player-stats-bar">
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
-      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
     </div>
   </header>
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="lesson-breadcrumbs">Class 10 &gt; Science &gt; Ch 11 (Phys)</div>
-      <h1 class="lesson-title">Electricity: The Flow of Electron Highways</h1>
+      <div class="lesson-breadcrumbs">Class 10 &gt; Science &gt; Ch 11</div>
+      <h1 class="lesson-title">Electricity: Ohm’s Law & Resistance</h1>
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
@@ -44,7 +44,7 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
         <div class="lesson-meta-item">🌟 Earn +150 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
@@ -186,7 +186,7 @@ print(f"★ Area A          = {A:.4e} m²")
 print(f"★ Resistivity rho = {rho:.3e} Ohm-meter")
 print("★ Verified with textbook: 1.84 x 10^-6 Ohm*m!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Code' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
       </div>
     </div>
@@ -223,6 +223,22 @@ print("★ Verified with textbook: 1.84 x 10^-6 Ohm*m!")</textarea>
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Record this lesson as the last visited lesson for 1-click resume
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.GyataState && window.GyataState.setLastVisitedLesson) {
+        window.GyataState.setLastVisitedLesson({
+          id: 'c10_s_11',
+          title: 'Electricity: Ohm’s Law & Resistance',
+          gradeDisplay: 'Class 10',
+          gradeId: 'class10',
+          subject: 'science',
+          chapterNumber: 'Ch 11',
+          path: 'modules/class10/science/ch11_electricity.html',
+          xp: 150
+        });
+      }
+    });
+
     // Multi-Language Switcher Logic
     function switchLanguage(lang) {
       document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
@@ -266,7 +282,7 @@ print("★ Verified with textbook: 1.84 x 10^-6 Ohm*m!")</textarea>
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('c10_sci_11', 150);
+      window.GyataState.completeChapter('c10_s_11', 150);
       const btn = document.getElementById('btn-complete-lesson');
       btn.textContent = '🎉 Completed! +150 XP Recorded';
       btn.disabled = true;

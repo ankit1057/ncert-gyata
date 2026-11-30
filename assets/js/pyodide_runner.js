@@ -1,6 +1,6 @@
 /**
  * NCERT Gyata - In-Browser Python Runtime (Pyodide WebAssembly Engine)
- * Runs real CPython in the browser with stdout/stderr redirection and assertion testing.
+ * Runs real CPython in the browser with reliable stdout/stderr capture without altering code indentation.
  */
 
 (function () {
@@ -22,39 +22,33 @@
       if (statusCallback) statusCallback("⚡ Initializing WebAssembly Python engine...");
 
       this.loadPromise = new Promise((resolve, reject) => {
-        // Load pyodide.js script if not present
+        const onScriptReady = async () => {
+          try {
+            if (statusCallback) statusCallback("📦 Loading CPython WebAssembly binaries...");
+            this.pyodide = await window.loadPyodide({
+              indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/"
+            });
+            this.isReady = true;
+            this.isLoading = false;
+            if (statusCallback) statusCallback("✅ Python engine ready!");
+            resolve(this.pyodide);
+          } catch (err) {
+            this.isLoading = false;
+            reject(err);
+          }
+        };
+
         if (!window.loadPyodide) {
           const script = document.createElement("script");
           script.src = PYODIDE_CDN;
-          script.onload = async () => {
-            try {
-              if (statusCallback) statusCallback("📦 Loading CPython WebAssembly binaries...");
-              this.pyodide = await window.loadPyodide({
-                indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/"
-              });
-              this.isReady = true;
-              this.isLoading = false;
-              if (statusCallback) statusCallback("✅ Python engine ready!");
-              resolve(this.pyodide);
-            } catch (err) {
-              this.isLoading = false;
-              reject(err);
-            }
-          };
+          script.onload = onScriptReady;
           script.onerror = (e) => {
             this.isLoading = false;
             reject(new Error("Failed to load Pyodide script from CDN"));
           };
           document.head.appendChild(script);
         } else {
-          window.loadPyodide({
-            indexURL: "https://cdn.jsdelivr.net/pyodide/v0.26.2/full/"
-          }).then(py => {
-            this.pyodide = py;
-            this.isReady = true;
-            this.isLoading = false;
-            resolve(py);
-          }).catch(reject);
+          onScriptReady();
         }
       });
 
@@ -70,32 +64,45 @@
 
         if (statusCallback) statusCallback("⏳ Running code...");
 
-        // Setup IO redirection inside Python
-        const wrappedCode = `
+        // Setup IO redirection in Python without wrapping or indenting user code
+        await this.pyodide.runPythonAsync(`
 import sys
 import io
-import math
-import random
+
+if not hasattr(sys, '_orig_stdout'):
+    sys._orig_stdout = sys.stdout
+    sys._orig_stderr = sys.stderr
 
 _sys_stdout = io.StringIO()
 _sys_stderr = io.StringIO()
 sys.stdout = _sys_stdout
 sys.stderr = _sys_stderr
+`);
 
-try:
-${code.split('\\n').map(line => '    ' + line).join('\\n')}
-except Exception as _e:
-    import traceback
-    traceback.print_exc(file=_sys_stderr)
+        let execError = null;
+        try {
+          // Execute user code directly at top-level module scope
+          await this.pyodide.runPythonAsync(code);
+        } catch (err) {
+          execError = err;
+        }
 
-_out_str = _sys_stdout.getvalue()
-_err_str = _sys_stderr.getvalue()
-`;
+        // Restore stdout/stderr and fetch output strings
+        await this.pyodide.runPythonAsync(`
+sys.stdout = sys._orig_stdout
+sys.stderr = sys._orig_stderr
+_captured_stdout = _sys_stdout.getvalue()
+_captured_stderr = _sys_stderr.getvalue()
+`);
 
-        await this.pyodide.runPythonAsync(wrappedCode);
+        let stdout = this.pyodide.globals.get('_captured_stdout') || '';
+        let stderr = this.pyodide.globals.get('_captured_stderr') || '';
 
-        const stdout = this.pyodide.globals.get('_out_str');
-        const stderr = this.pyodide.globals.get('_err_str');
+        if (execError) {
+          const errMsg = execError.message || String(execError);
+          stderr = (stderr ? stderr + '\n' : '') + errMsg;
+        }
+
         const duration = ((performance.now() - startTime) / 1000).toFixed(2);
 
         if (outputElement) {
@@ -129,12 +136,40 @@ _err_str = _sys_stderr.getvalue()
         console.error("Pyodide execution error:", err);
         const duration = ((performance.now() - startTime) / 1000).toFixed(2);
         if (outputElement) {
-          outputElement.innerHTML = `<div class="stderr">${err.message}</div>`;
+          outputElement.innerHTML = `<div class="stderr">${err.message || String(err)}</div>`;
         }
-        return { stdout: '', stderr: err.message, success: false, duration };
+        return { stdout: '', stderr: err.message || String(err), success: false, duration };
       }
     }
   }
 
   window.GyataPyodide = new PyodideManager();
+
+  // Automatic wiring for any lesson page containing editor & run button
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('run-py-btn');
+    const codeArea = document.getElementById('py-code');
+    const output = document.getElementById('py-output');
+
+    if (btn && codeArea && output) {
+      btn.addEventListener('click', async () => {
+        const code = codeArea.value;
+        const originalText = btn.textContent;
+        btn.textContent = '⏳ Running...';
+        btn.disabled = true;
+
+        output.innerHTML = '<span class="pyodide-status">⚡ Executing in WebAssembly CPython...</span>';
+
+        const res = await window.GyataPyodide.runCode(code, output, (status) => {
+          output.innerHTML = `<span class="pyodide-status">${status}</span>`;
+        });
+
+        btn.textContent = originalText;
+        btn.disabled = false;
+        if (res.success && window.GyataAudio) {
+          window.GyataAudio.playQuestComplete();
+        }
+      });
+    }
+  });
 })();

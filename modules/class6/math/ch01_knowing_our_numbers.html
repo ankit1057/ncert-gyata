@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knowing Our Numbers: Large Quantities & Place Value · NCERT Gyata</title>
+  <title>Knowing Our Numbers · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@
     <div class="player-stats-bar">
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
-      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
     </div>
   </header>
 
   <main class="lesson-container">
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">Class 6 &gt; Math &gt; Ch 01</div>
-      <h1 class="lesson-title">Knowing Our Numbers: Large Quantities & Place Value</h1>
+      <h1 class="lesson-title">Knowing Our Numbers</h1>
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
@@ -44,7 +44,7 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
         <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
@@ -172,7 +172,7 @@ print(f"★ LCM(6, 20) = {lcm}")
 print(f"★ Product a*b = {a*b} | HCF*LCM = {hcf*lcm}")
 print("★ Verified with textbook: Both products equal 120!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Code' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
       </div>
     </div>
@@ -209,6 +209,22 @@ print("★ Verified with textbook: Both products equal 120!")</textarea>
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Record this lesson as the last visited lesson for 1-click resume
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.GyataState && window.GyataState.setLastVisitedLesson) {
+        window.GyataState.setLastVisitedLesson({
+          id: 'c6_m_01',
+          title: 'Knowing Our Numbers',
+          gradeDisplay: 'Class 6',
+          gradeId: 'class6',
+          subject: 'math',
+          chapterNumber: 'Ch 01',
+          path: 'modules/class6/math/ch01_knowing_our_numbers.html',
+          xp: 100
+        });
+      }
+    });
+
     // Multi-Language Switcher Logic
     function switchLanguage(lang) {
       document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
@@ -252,7 +268,7 @@ print("★ Verified with textbook: Both products equal 120!")</textarea>
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('all', 100);
+      window.GyataState.completeChapter('c6_m_01', 100);
       const btn = document.getElementById('btn-complete-lesson');
       btn.textContent = '🎉 Completed! +100 XP Recorded';
       btn.disabled = true;

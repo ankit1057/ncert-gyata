@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Statistics: Turning Chaos into Insight · NCERT Gyata</title>
+  <title>Statistics: Grouped Data & Histograms · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@
     <div class="player-stats-bar">
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
-      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
     </div>
   </header>
 
   <main class="lesson-container">
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">Class 9 &gt; Math &gt; Ch 12</div>
-      <h1 class="lesson-title">Statistics: Turning Chaos into Insight</h1>
+      <h1 class="lesson-title">Statistics: Grouped Data & Histograms</h1>
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
@@ -44,8 +44,8 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
-        <div class="lesson-meta-item">🌟 Earn +120 XP</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">🌟 Earn +100 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
     </div>
@@ -169,7 +169,7 @@ print(f"★ P(Blue)  = {blue}/{total} = {p_blue:.3f}")
 print(f"★ P(Red)   = {red}/{total} = {p_red:.3f}")
 print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1.0)!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Code' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
       </div>
     </div>
@@ -197,7 +197,7 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
     <!-- Lesson Completion Action -->
     <div style="margin-top: 3rem; text-align: center;">
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
-        ✅ Mark Lesson Complete (+120 XP)
+        ✅ Mark Lesson Complete (+100 XP)
       </button>
     </div>
   </main>
@@ -206,6 +206,22 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Record this lesson as the last visited lesson for 1-click resume
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.GyataState && window.GyataState.setLastVisitedLesson) {
+        window.GyataState.setLastVisitedLesson({
+          id: 'c9_m_12',
+          title: 'Statistics: Grouped Data & Histograms',
+          gradeDisplay: 'Class 9',
+          gradeId: 'class9',
+          subject: 'math',
+          chapterNumber: 'Ch 12',
+          path: 'modules/class9/math/ch12_statistics.html',
+          xp: 100
+        });
+      }
+    });
+
     // Multi-Language Switcher Logic
     function switchLanguage(lang) {
       document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
@@ -249,9 +265,9 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('c9_math_12', 120);
+      window.GyataState.completeChapter('c9_m_12', 100);
       const btn = document.getElementById('btn-complete-lesson');
-      btn.textContent = '🎉 Completed! +120 XP Recorded';
+      btn.textContent = '🎉 Completed! +100 XP Recorded';
       btn.disabled = true;
     });
   </script>

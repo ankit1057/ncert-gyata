@@ -26,7 +26,7 @@
     <div class="player-stats-bar">
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
-      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+      <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
     </div>
   </header>
 
@@ -44,8 +44,8 @@
       </div>
 
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ Full NCERT Book + Simplified Stories</div>
-        <div class="lesson-meta-item">🌟 Earn +130 XP</div>
+        <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
+        <div class="lesson-meta-item">🌟 Earn +110 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
     </div>
@@ -165,7 +165,7 @@ print(f"Latent heat of vaporization:   {Q_latent:.1e} Joules")
 print(f"★ Latent heat is {Q_latent / Q_sensible:.1f}x higher than heating energy!")
 print("★ Explains why steam burns are far more severe than boiling water!")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click 'Run Code' to execute...</span>
+          <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
       </div>
     </div>
@@ -193,7 +193,7 @@ print("★ Explains why steam burns are far more severe than boiling water!")</t
     <!-- Lesson Completion Action -->
     <div style="margin-top: 3rem; text-align: center;">
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
-        ✅ Mark Lesson Complete (+130 XP)
+        ✅ Mark Lesson Complete (+110 XP)
       </button>
     </div>
   </main>
@@ -202,6 +202,22 @@ print("★ Explains why steam burns are far more severe than boiling water!")</t
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
+    // Record this lesson as the last visited lesson for 1-click resume
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.GyataState && window.GyataState.setLastVisitedLesson) {
+        window.GyataState.setLastVisitedLesson({
+          id: 'c7_s_03',
+          title: 'Heat: Conduction, Convection & Radiation',
+          gradeDisplay: 'Class 7',
+          gradeId: 'class7',
+          subject: 'science',
+          chapterNumber: 'Ch 03',
+          path: 'modules/class7/science/ch03_heat_and_temperature.html',
+          xp: 110
+        });
+      }
+    });
+
     // Multi-Language Switcher Logic
     function switchLanguage(lang) {
       document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
@@ -245,9 +261,9 @@ print("★ Explains why steam burns are far more severe than boiling water!")</t
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('c7_sci_03', 130);
+      window.GyataState.completeChapter('c7_s_03', 110);
       const btn = document.getElementById('btn-complete-lesson');
-      btn.textContent = '🎉 Completed! +130 XP Recorded';
+      btn.textContent = '🎉 Completed! +110 XP Recorded';
       btn.disabled = true;
     });
   </script>
