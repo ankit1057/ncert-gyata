@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quadratic Equations · Class 10 Mathematics · NCERT Gyata</title>
+  <title>Quadratic Equations: The Discriminant Radar · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
@@ -15,13 +15,12 @@
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
 </head>
 <body data-theme="dark">
-
   <header class="top-nav">
     <div class="brand-group">
       <a href="../../../index.html" class="brand-logo">ज्ञ</a>
       <div class="brand-title">
         <a href="../../../index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">Class 10 Mathematics · Chapter 4</span>
+        <span class="brand-tagline">Class 10 · Math</span>
       </div>
     </div>
     <div class="player-stats-bar">
@@ -33,113 +32,113 @@
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="lesson-breadcrumbs">Class 10 &gt; Mathematics &gt; Chapter 04</div>
-      <h1 class="lesson-title">Quadratic Equations: The Mathematics of Curves &amp; Projectiles</h1>
+      <div class="lesson-breadcrumbs">Class 10 &gt; Math &gt; Ch 04</div>
+      <h1 class="lesson-title">Quadratic Equations: The Discriminant Radar</h1>
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 20 min read &amp; play</div>
+        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
         <div class="lesson-meta-item">🌟 Earn +150 XP</div>
-        <div class="lesson-meta-item">🎮 Play Parabola Artillery Game</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
       </div>
     </div>
 
-    <!-- ELI5 Hook -->
+    <!-- Feynman First-Principles Simplification -->
     <div class="eli5-box">
-      <div class="eli5-tag">Explain Like I'm 5</div>
-      <div class="eli5-title">The Bouncing Ball Parabola</div>
-      <p style="color: var(--ink-secondary); line-height: 1.6; margin: 0;">
-        A linear equation \(y = mx + c\) is a stiff, stubborn wooden stick that can only draw straight lines. 
-        A quadratic equation \(y = ax^2 + bx + c\) introduces a squared term \(x^2\), which bends space into a smooth, beautiful 
-        <strong>U-shape parabola</strong>! Every cricket ball sixer hit into the stadium crowd moves along an inverted parabola.
+      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
+      <div class="eli5-title">Quadratics: The Shape of Gravity and Flight</div>
+      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
+        Whenever nature multiplies a quantity by itself (x²), a curve appears. Throw any ball: sideways motion is steady (x ∝ t), but gravity accelerates downward (y ∝ t²). Combine them and you get y = ax² + bx + c—the parabola! The famous quadratic formula x = (-b ± √(b² - 4ac)) / 2a isn't random algebra; it simply finds the exact two roots where the ball touches the ground (y = 0)!
       </p>
     </div>
 
-    <!-- 3D / Game Callout -->
-    <div style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15)); border: 1px solid var(--accent); border-radius: var(--radius-lg); padding: 1.5rem; margin: 2rem 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+    
+    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <h3 style="font-size: 1.25rem; color: #fff; margin-bottom: 0.4rem;">🎮 Play the Parabola Artillery Game!</h3>
-        <p style="font-size: 0.92rem; color: var(--ink-secondary); margin: 0;">Launch cannonballs and hit moving target flags by tweaking coefficients \(a, b, c\).</p>
+        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Lab Available!</strong>
+        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields and collisions.</div>
       </div>
-      <a href="../../../labs/game_parabola_artillery.html" class="btn btn-primary">Open 2D Game Lab →</a>
+      <a href="../../../labs/game_parabola_artillery.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
+        Open 3D Lab ➔
+      </a>
     </div>
 
-    <!-- Discriminant Decoded -->
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2rem 0 1rem;">1. The Discriminant Radar (\(D = b^2 - 4ac\))</h2>
-    <p>Before doing tedious calculations, check the Discriminant \(D\) to predict the nature of roots instantly:</p>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.5rem 0; font-family: var(--font-mono); font-size: 1rem; line-height: 1.8;">
-      <div style="color: var(--emerald);">• \(D &gt; 0\): Two distinct real roots \(x = \frac{-b \pm \sqrt{D}}{2a}\) (Cuts x-axis twice)</div>
-      <div style="color: var(--accent); margin-top: 0.4rem;">• \(D = 0\): Two equal real roots \(x = \frac{-b}{2a}\) (Vertex kisses x-axis once)</div>
-      <div style="color: var(--rose); margin-top: 0.4rem;">• \(D &lt; 0\): No real roots! Curve floats above/below axis without touching.</div>
+
+    <!-- Core Breakdown Section -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
+    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
+      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
+        <li style="margin-bottom: 0.75rem;">Standard Form: ax² + bx + c = 0 (with a ≠ 0).</li>
+<li style="margin-bottom: 0.75rem;">Discriminant D = b² - 4ac: D > 0 (two real roots), D = 0 (one repeated root at vertex), D < 0 (no real roots, curve never hits ground).</li>
+<li style="margin-bottom: 0.75rem;">Vertex / Apex: Highest or lowest point occurs at x = -b / (2a).</li>
+      </ul>
     </div>
 
-    <!-- Live Pyodide Quadratic Root Engine -->
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2.5rem 0 1rem;">2. Live Python Lab: Universal Quadratic Root Finder</h2>
-
+    <!-- Live In-Browser Python Pyodide Sandbox -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
+    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
+      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    </p>
+    
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
-          <span>🐍 Pyodide Quadratic Solver &amp; Discriminant Engine</span>
+          <span>🐍 Pyodide Code Sandbox</span>
         </div>
         <div class="sandbox-controls">
-          <button class="run-code-btn" id="run-py-btn">▶ Solve Quadratic</button>
+          <button class="run-code-btn" id="run-py-btn">▶ Run Simulation</button>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="16">
+        <textarea class="code-editor-area" id="py-code" rows="12"># Quadratic Equation Solver & Discriminant Visualizer
 import math
-import cmath
 
-def solve_quadratic(a, b, c):
-    print(f"Solving: {a}x² + ({b})x + ({c}) = 0")
+def analyze_quadratic(a, b, c):
+    print(f"\n★ Equation: {a}x² + ({b})x + ({c}) = 0")
     D = b**2 - 4*a*c
-    print(f"★ Discriminant D = b² - 4ac = {D}")
+    vertex_x = -b / (2*a)
+    vertex_y = a*(vertex_x**2) + b*vertex_x + c
+    print(f"  • Discriminant D: {D:.2f}")
+    print(f"  • Apex / Vertex:  ({vertex_x:.2f}, {vertex_y:.2f})")
     
     if D > 0:
-        r1 = (-b + math.sqrt(D)) / (2*a)
-        r2 = (-b - math.sqrt(D)) / (2*a)
-        print(f"★ Two Distinct Real Roots: x1 = {r1:.3f}, x2 = {r2:.3f}")
+        x1 = (-b + math.sqrt(D)) / (2*a)
+        x2 = (-b - math.sqrt(D)) / (2*a)
+        print(f"  • Two Real Landing Roots: x1 = {x1:.2f}, x2 = {x2:.2f}")
     elif D == 0:
-        r = -b / (2*a)
-        print(f"★ One Double Real Root: x = {r:.3f}")
+        print(f"  • Single Tangent Root: x = {vertex_x:.2f}")
     else:
-        r1 = (-b + cmath.sqrt(D)) / (2*a)
-        r2 = (-b - cmath.sqrt(D)) / (2*a)
-        print(f"★ Complex Conjugate Roots: {r1} and {r2}")
+        print(f"  • Complex Roots (No Real Landing)")
 
-# Test with 2x² - 7x + 3 = 0
-solve_quadratic(2, -7, 3)
-        </textarea>
+analyze_quadratic(-0.05, 1.2, 0) # Ballistic artillery
+analyze_quadratic(1, -6, 9)      # Perfect square</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click "Solve Quadratic" to test Pyodide WebAssembly...</span>
+          <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
         </div>
       </div>
     </div>
 
-    <!-- Checkpoint Quiz -->
+    <!-- Conceptual Checkpoint Quiz -->
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Checkpoint Quiz (Earn +50 XP)</span>
+        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
       </div>
-      <div class="quiz-question">
-        For what value of \(k\) does the equation \(2x^2 + kx + 3 = 0\) have two EQUAL real roots?
+      <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
+        If a cannonball follows height equation h(t) = -5t² + 30t, at what time does it land back on the ground?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Excellent! For equal roots D = 0 => k² - 4(2)(3) = 0 => k² = 24 => k = ±√24 = ±2√6')">
-          A) \(k = \pm 2\sqrt{6}\)
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Brilliant! Factoring out t gives t(-5t + 30) = 0. Launch is at t=0, and landing is at t=6 seconds!')">
+          <strong>A)</strong> t = 6 seconds (factor: t(-5t + 30) = 0 ➔ t = 30/5 = 6s).
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Wrong! Check your arithmetic: 4 * 2 * 3 = 24, not 36.')">
-          B) \(k = \pm 6\)
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Wrong! Roots must consider both positive and negative square roots.')">
-          C) \(k = 4\)
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Factor -5t² + 30t = 0 => t = 0 (launch) or t = 6s (landing).')">
+          <strong>B)</strong> t = 30 seconds.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
     </div>
 
-    <!-- Complete Chapter Button -->
-    <div style="text-align: center; margin: 3rem 0;">
-      <button class="btn btn-primary" id="btn-complete-chap" style="padding: 0.85rem 2rem; font-size: 1.1rem;">
-        ✅ Mark Chapter Completed (+150 XP)
+    <!-- Lesson Completion Action -->
+    <div style="margin-top: 3rem; text-align: center;">
+      <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
+        ✅ Mark Lesson Complete (+150 XP)
       </button>
     </div>
   </main>
@@ -148,51 +147,32 @@ solve_quadratic(2, -7, 3)
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
-    document.getElementById('run-py-btn').addEventListener('click', async () => {
-      const code = document.getElementById('py-code').value;
-      const out = document.getElementById('py-output');
-      const btn = document.getElementById('run-py-btn');
-      btn.disabled = true;
-
-      await window.GyataPyodide.runCode(code, out, (msg) => {
-        out.innerHTML = `<span class="pyodide-status">${msg}</span>`;
-      });
-      btn.disabled = false;
-    });
-
-    function checkAnswer(el, isCorrect, reason) {
-      const parent = el.parentElement;
-      parent.querySelectorAll('.quiz-option').forEach(opt => {
-        opt.classList.remove('correct', 'wrong');
-        opt.style.pointerEvents = 'none';
-      });
-
+    let answered = false;
+    function checkAnswer(element, isCorrect, feedback) {
+      if (answered) return;
+      answered = true;
       const fb = document.getElementById('quiz-fb');
-      fb.className = `quiz-feedback show ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
-      fb.textContent = reason;
-
+      fb.style.display = 'block';
       if (isCorrect) {
-        el.classList.add('correct');
-        window.GyataState.addXP(50, 'Answered Quiz correctly');
+        element.classList.add('correct');
+        fb.className = 'quiz-feedback correct';
+        fb.textContent = '🎉 ' + feedback;
+        window.GyataState.addXP(50);
+        if (window.GyataAudio) window.GyataAudio.playQuestComplete();
       } else {
-        el.classList.add('wrong');
-        if (window.GyataAudio) window.GyataAudio.playError();
+        element.classList.add('incorrect');
+        fb.className = 'quiz-feedback incorrect';
+        fb.textContent = '❌ ' + feedback;
+        if (window.GyataAudio) window.GyataAudio.playObstacleHit();
       }
     }
 
-    document.getElementById('btn-complete-chap').addEventListener('click', () => {
-      window.GyataState.completeModule('c10_math_04', 150);
-      document.getElementById('btn-complete-chap').textContent = '🎉 Chapter Completed!';
-      document.getElementById('btn-complete-chap').disabled = true;
+    document.getElementById('btn-complete-lesson').addEventListener('click', () => {
+      window.GyataState.completeChapter('c10_math_04', 150);
+      const btn = document.getElementById('btn-complete-lesson');
+      btn.textContent = '🎉 Completed! +150 XP Recorded';
+      btn.disabled = true;
     });
-
-    function syncStats() {
-      const s = window.GyataState.state;
-      document.getElementById('user-xp').textContent = s.xp;
-      document.getElementById('user-streak').textContent = s.streak;
-    }
-    window.addEventListener('gyata:state-changed', syncStats);
-    syncStats();
   </script>
 </body>
 </html>

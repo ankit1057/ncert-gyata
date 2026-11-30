@@ -20,7 +20,7 @@
       <a href="../../../index.html" class="brand-logo">ज्ञ</a>
       <div class="brand-title">
         <a href="../../../index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">Interactive Lesson</span>
+        <span class="brand-tagline">Class 6 · Science</span>
       </div>
     </div>
     <div class="player-stats-bar">
@@ -32,31 +32,43 @@
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="lesson-breadcrumbs">NCERT Curriculum &gt; Interactive Lesson</div>
+      <div class="lesson-breadcrumbs">Class 6 &gt; Science &gt; Ch 01</div>
       <h1 class="lesson-title">Components of Food: The Body Fuel Tank</h1>
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 15 min read &amp; practice</div>
+        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
         <div class="lesson-meta-item">🌟 Earn +110 XP</div>
-        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
       </div>
     </div>
 
+    <!-- Feynman First-Principles Simplification -->
     <div class="eli5-box">
-      <div class="eli5-tag">Explain Like I'm 5</div>
-      <div class="eli5-title">The First Principles Analogy</div>
-      <p style="color: var(--ink-secondary); line-height: 1.6; margin: 0;">
-        Your body is a high-performance sports car: Carbohydrates and Fats are petrol for fuel, Proteins are spare parts for engine repair, and Vitamins/Minerals are the motor oil preventing breakdowns!
+      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
+      <div class="eli5-title">Life is Nanotechnology Running in Liquid Water!</div>
+      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
+        Every single living cell in your body is a hyper-complex automated metropolis. The cell membrane is a selective security border. Mitochondria are ATP coal-power plants. Ribosomes are molecular 3D printers assembling enzymes. DNA is an ancient digital operating system storing 3 billion letters of code. In heredity, Mendel proved traits are discrete packets (alleles): dominant alleles are loud megaphones, while recessive alleles are whispers!
       </p>
     </div>
 
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2rem 0 1rem;">1. Fundamental Principles</h2>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.5rem 0; line-height: 1.8;">
-      <div style="color: var(--ink-secondary);">
-        Master the essential concepts, axioms, and formulas for this chapter with zero rote-memorization.
-      </div>
+    
+
+    <!-- Core Breakdown Section -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
+    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
+      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
+        <li style="margin-bottom: 0.75rem;">Cell Theory: All living organisms are made of cells; the cell is the structural and functional unit of life.</li>
+<li style="margin-bottom: 0.75rem;">Mendel's Laws: Alleles segregate independently. Crossing Tt × Tt yields a 3:1 phenotypic ratio (3 Tall : 1 Dwarf).</li>
+<li style="margin-bottom: 0.75rem;">Cellular Respiration: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O + 38 ATP of chemical energy.</li>
+<li style="margin-bottom: 0.75rem;">Ecosystem Energy Flow: The 10% Rule—only 10% of energy captured in one trophic level transfers to the next.</li>
+      </ul>
     </div>
 
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2.5rem 0 1rem;">2. Live Python Lab</h2>
+    <!-- Live In-Browser Python Pyodide Sandbox -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
+    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
+      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    </p>
+    
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
@@ -67,41 +79,57 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="10">
-# Interactive computation for Components of Food: The Body Fuel Tank
-import math
-print("=== Running Python WebAssembly Experiment ===")
-print("★ Topic: Components of Food: The Body Fuel Tank")
-result = [x**2 for x in range(1, 6)]
-print("★ Computed sequence:", result)
-        </textarea>
+        <textarea class="code-editor-area" id="py-code" rows="12"># Mendelian Genetics: Punnett Square Simulation
+# Cross: Heterozygous Tall (Tt) x Heterozygous Tall (Tt)
+p1 = ['T', 't']
+p2 = ['T', 't']
+
+offspring = []
+for a1 in p1:
+    for a2 in p2:
+        offspring.append(''.join(sorted([a1, a2], key=lambda x: (x.islower(), x))))
+
+counts = {}
+for g in offspring:
+    counts[g] = counts.get(g, 0) + 1
+
+print("=== MENDELIAN MONOHYBRID CROSS (Tt × Tt) ===")
+print("★ Offspring Genotypes:", offspring)
+for g, c in counts.items():
+    print(f"  • Genotype {g:2s}: {c}/4 ({(c/4)*100:.0f}%)")
+
+tall = sum(c for g, c in counts.items() if 'T' in g)
+dwarf = counts.get('tt', 0)
+print(f"\n★ Phenotypic Ratio: {tall} Tall : {dwarf} Dwarf (Classic 3:1 Ratio!)")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
         </div>
       </div>
     </div>
 
+    <!-- Conceptual Checkpoint Quiz -->
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Checkpoint Quiz (Earn +50 XP)</span>
+        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
       </div>
-      <div class="quiz-question">
-        Which concept represents the core invariant of this system?
+      <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
+        If two heterozygous brown-eyed parents (Bb × Bb) have a child, what is the exact probability the child has blue eyes (bb)?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Conservation and symmetry hold.')">
-          A) The conservation principle under standard reference conditions.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! The 4 Punnett outcomes are BB, Bb, Bb, bb. Only bb (1 in 4 = 25%) exhibits the recessive blue trait.')">
+          <strong>A)</strong> 25% (1 in 4 chance: only the 'bb' combination produces blue eyes).
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect.')">
-          B) Arbitrary random unbounded change.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Both parents must contribute the recessive \'b\', which occurs with probability 1/2 × 1/2 = 1/4 (25%).')">
+          <strong>B)</strong> 50% (1 in 2 chance).
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
     </div>
 
-    <div style="text-align: center; margin: 3rem 0;">
-      <button class="btn btn-primary" id="btn-complete-chap" style="padding: 0.85rem 2rem; font-size: 1.1rem;">
-        ✅ Mark Chapter Completed (+110 XP)
+    <!-- Lesson Completion Action -->
+    <div style="margin-top: 3rem; text-align: center;">
+      <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
+        ✅ Mark Lesson Complete (+110 XP)
       </button>
     </div>
   </main>
@@ -110,48 +138,32 @@ print("★ Computed sequence:", result)
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
-    document.getElementById('run-py-btn').addEventListener('click', async () => {
-      const code = document.getElementById('py-code').value;
-      const out = document.getElementById('py-output');
-      const btn = document.getElementById('run-py-btn');
-      btn.disabled = true;
-      await window.GyataPyodide.runCode(code, out, (msg) => {
-        out.innerHTML = `<span class="pyodide-status">${msg}</span>`;
-      });
-      btn.disabled = false;
-    });
-
-    function checkAnswer(el, isCorrect, reason) {
-      const parent = el.parentElement;
-      parent.querySelectorAll('.quiz-option').forEach(opt => {
-        opt.classList.remove('correct', 'wrong');
-        opt.style.pointerEvents = 'none';
-      });
+    let answered = false;
+    function checkAnswer(element, isCorrect, feedback) {
+      if (answered) return;
+      answered = true;
       const fb = document.getElementById('quiz-fb');
-      fb.className = `quiz-feedback show ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
-      fb.textContent = reason;
+      fb.style.display = 'block';
       if (isCorrect) {
-        el.classList.add('correct');
-        window.GyataState.addXP(50, 'Answered Checkpoint correctly');
+        element.classList.add('correct');
+        fb.className = 'quiz-feedback correct';
+        fb.textContent = '🎉 ' + feedback;
+        window.GyataState.addXP(50);
+        if (window.GyataAudio) window.GyataAudio.playQuestComplete();
       } else {
-        el.classList.add('wrong');
-        if (window.GyataAudio) window.GyataAudio.playError();
+        element.classList.add('incorrect');
+        fb.className = 'quiz-feedback incorrect';
+        fb.textContent = '❌ ' + feedback;
+        if (window.GyataAudio) window.GyataAudio.playObstacleHit();
       }
     }
 
-    document.getElementById('btn-complete-chap').addEventListener('click', () => {
-      window.GyataState.completeModule('c6_sci_01', 110);
-      document.getElementById('btn-complete-chap').textContent = '🎉 Chapter Completed!';
-      document.getElementById('btn-complete-chap').disabled = true;
+    document.getElementById('btn-complete-lesson').addEventListener('click', () => {
+      window.GyataState.completeChapter('c6_sci_01', 110);
+      const btn = document.getElementById('btn-complete-lesson');
+      btn.textContent = '🎉 Completed! +110 XP Recorded';
+      btn.disabled = true;
     });
-
-    function syncStats() {
-      const s = window.GyataState.state;
-      document.getElementById('user-xp').textContent = s.xp;
-      document.getElementById('user-streak').textContent = s.streak;
-    }
-    window.addEventListener('gyata:state-changed', syncStats);
-    syncStats();
   </script>
 </body>
 </html>

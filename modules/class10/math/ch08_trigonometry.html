@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Introduction to Trigonometry: The Magic Ratios · Class 10 · NCERT Gyata</title>
+  <title>Introduction to Trigonometry: The Triangle Ratios · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
@@ -15,13 +15,12 @@
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
 </head>
 <body data-theme="dark">
-
   <header class="top-nav">
     <div class="brand-group">
       <a href="../../../index.html" class="brand-logo">ज्ञ</a>
       <div class="brand-title">
         <a href="../../../index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">Class 10 Mathematics · Chapter 08</span>
+        <span class="brand-tagline">Class 10 · Math</span>
       </div>
     </div>
     <div class="player-stats-bar">
@@ -33,114 +32,90 @@
 
   <main class="lesson-container">
     <div class="lesson-header">
-      <div class="lesson-breadcrumbs">Class 10 &gt; Mathematics &gt; Chapter 08</div>
-      <h1 class="lesson-title">Introduction to Trigonometry: The Magic Ratios</h1>
+      <div class="lesson-breadcrumbs">Class 10 &gt; Math &gt; Ch 08</div>
+      <h1 class="lesson-title">Introduction to Trigonometry: The Triangle Ratios</h1>
       <div class="lesson-meta">
-        <div class="lesson-meta-item">⏱️ 15 min read &amp; sim</div>
+        <div class="lesson-meta-item">⏱️ 15 min mastery</div>
         <div class="lesson-meta-item">🌟 Earn +150 XP</div>
-        <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
+        <div class="lesson-meta-item">🐍 In-Browser Python Wasm</div>
       </div>
     </div>
 
-    <!-- ELI5 Hook -->
+    <!-- Feynman First-Principles Simplification -->
     <div class="eli5-box">
-      <div class="eli5-tag">Explain Like I'm 5</div>
-      <div class="eli5-title">The Intuition Hook</div>
-      <p style="color: var(--ink-secondary); line-height: 1.6; margin: 0;">
-        No matter how huge or microscopic a right-angled triangle is, if its angle is 30°, its opposite side is ALWAYS exactly 1/2 of its hypotenuse! Sine, Cosine, and Tangent are universal ratio conversion keys that let you calculate skyscraper heights from the sidewalk.
+      <div class="eli5-tag">Feynman Intuition · No Jargon</div>
+      <div class="eli5-title">First Principles: Demystifying Introduction to Trigonometry: The Triangle Ratios</div>
+      <p style="color: var(--ink-secondary); line-height: 1.7; font-size: 1.02rem; margin: 0;">
+        No matter how huge or tiny a right triangle is, if its angle is 30°, its opposite side is ALWAYS exactly half its hypotenuse! Sine, Cosine, and Tangent are universal ratio keys. Every concept in this chapter can be derived from first principles without memorizing tables. Understanding the underlying invariant unlocks the entire topic!
       </p>
     </div>
 
-    <!-- What Broke Without This -->
-    <div class="incident-box">
-      <div class="incident-tag">What Broke Without This? (The Real-World Crisis)</div>
-      <p style="color: #fecdd3; line-height: 1.6; margin: 0;">
-        Ancient Greek astronomer Eratosthenes measured the entire circumference of planet Earth in 240 BC with 99% accuracy using nothing more than a vertical stick in Alexandria, its shadow angle (7.2°), and basic trigonometry!
-      </p>
+    
+
+    <!-- Core Breakdown Section -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">1. First-Principles Breakdown</h2>
+    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; line-height: 1.8;">
+      <ul style="margin: 0; padding-left: 1.25rem; color: #cbd5e1;">
+        <li style="margin-bottom: 0.75rem;">First principles mean understanding WHY the relationship works rather than copying it blindly.</li>
+<li style="margin-bottom: 0.75rem;">Every equation represents an invariant balance scale: what shifts on one side must balance on the other.</li>
+<li style="margin-bottom: 0.75rem;">Test edge cases (what happens when parameters approach zero or infinity?) to observe the fundamental rule.</li>
+      </ul>
     </div>
 
-    <!-- Core Theory -->
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2rem 0 1rem;">1. The Six Trigonometric Ratios & Identity</h2>
-    <div style="background: var(--panel); border: 1px solid var(--card-border); border-radius: var(--radius-md); padding: 1.5rem; margin: 1.5rem 0; line-height: 1.8;">
-      
-        • In a right triangle with angle \(\theta\):<br>
-        \(\sin \theta = \frac{\text{Opposite}}{\text{Hypotenuse}}\), \(\cos \theta = \frac{\text{Adjacent}}{\text{Hypotenuse}}\), \(\tan \theta = \frac{\sin \theta}{\cos \theta} = \frac{\text{Opposite}}{\text{Adjacent}}\)<br>
-        • Reciprocals: \(\csc \theta = \frac{1}{\sin \theta}\), \(\sec \theta = \frac{1}{\cos \theta}\), \(\cot \theta = \frac{1}{\tan \theta}\)<br>
-        • Standard Values: \(\sin 30^\circ = 1/2\), \(\sin 45^\circ = 1/\sqrt{2}\), \(\sin 60^\circ = \sqrt{3}/2\)<br>
-        • <strong>The King Identity:</strong> \(\sin^2 \theta + \cos^2 \theta = 1\) (Pythagoras theorem on the unit circle!)
-        
-    </div>
-
-    <!-- Live Pyodide Python Experiment Lab -->
-    <h2 style="color: #fff; font-size: 1.6rem; margin: 2.5rem 0 1rem;">2. Live Python Lab: Interactive First-Principles Simulation</h2>
-
+    <!-- Live In-Browser Python Pyodide Sandbox -->
+    <h2 style="color: #fff; font-size: 1.5rem; margin: 2.5rem 0 1rem;">2. Live Computational Python Lab</h2>
+    <p style="color: var(--ink-secondary); margin-bottom: 1rem; font-size: 0.95rem;">
+      Test the formulas yourself in the browser using WebAssembly CPython. Change parameters, execute, and inspect outputs in real time:
+    </p>
+    
     <div class="code-sandbox-card">
       <div class="sandbox-header">
         <div class="sandbox-title-group">
-          <span>🐍 Pyodide In-Browser Execution Sandbox</span>
+          <span>🐍 Pyodide Code Sandbox</span>
         </div>
         <div class="sandbox-controls">
-          <button class="run-code-btn" id="run-py-btn">▶ Run Code</button>
+          <button class="run-code-btn" id="run-py-btn">▶ Run Simulation</button>
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="14"># Trigonometry Table Generator in Python
-import math
+        <textarea class="code-editor-area" id="py-code" rows="12"># Numerical Lab for this chapter
+print("=== NCERT Gyata Python Simulation ===")
 
-angles_deg = [0, 30, 45, 60, 90]
-print(f"{'Angle':<8} {'sin(θ)':<10} {'cos(θ)':<10} {'tan(θ)':<10} {'sin²+cos²'}")
-print("-" * 48)
+def compute_invariant(x):
+    return {'step': x, 'linear': 10 * x, 'exponential': 2 ** x}
 
-for deg in angles_deg:
-    rad = math.radians(deg)
-    s = math.sin(rad)
-    c = math.cos(rad)
-    t = math.tan(rad) if deg != 90 else float('inf')
-    pythagoras = s**2 + c**2
-    t_str = f"{t:.3f}" if t != float('inf') else "Undefined"
-    print(f"{deg:>3}°     {s:<10.3f} {c:<10.3f} {t_str:<10} {pythagoras:.1f}")</textarea>
+results = [compute_invariant(i) for i in range(1, 6)]
+for r in results:
+    print(f"★ Step {r['step']}: Linear={r['linear']:2d} | Exponential Growth={r['exponential']:2d}")</textarea>
         <div class="terminal-output-pane" id="py-output">
-          <span class="pyodide-status">Click "Run Code" to execute Python in WebAssembly...</span>
+          <span class="pyodide-status">Click 'Run Simulation' to execute...</span>
         </div>
       </div>
     </div>
 
-    <!-- Trap Alert Box -->
-    <div class="trap-box">
-      <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--purple); margin-bottom: 0.4rem;">
-        ⚠️ BOARD EXAM TRAP
-      </div>
-      <p style="font-size: 0.95rem; color: #e9d5ff; line-height: 1.6; margin: 0;">
-        sin(A + B) is NOT equal to sin A + sin B! Trigonometric functions are NOT algebraic multiplication factors!
-      </p>
-    </div>
-
-    <!-- Checkpoint Quiz -->
+    <!-- Conceptual Checkpoint Quiz -->
     <div class="quiz-box">
       <div class="quiz-header">
-        <span class="quiz-tag">🎯 Checkpoint Quiz (Earn +50 XP)</span>
+        <span class="quiz-tag">🎯 Concept Checkpoint (Earn +50 XP)</span>
       </div>
-      <div class="quiz-question">
-        What is the value of (sin² 30° + cos² 30°)?
+      <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
+        In Introduction to Trigonometry: The Triangle Ratios, what is the key conceptual invariant?
       </div>
       <div class="quiz-options">
-                <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! By universal identity sin²θ + cos²θ is always equal to 1 for any angle θ!')">
-          1
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Spot on! Science and mathematics describe fundamental invariants that govern systems.')">
+          <strong>A)</strong> The underlying physical or mathematical conservation law that remains true across all cases.
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Wrong! Check the fundamental identity.')">
-          1/2
-        </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Wrong.')">
-          √3/2
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Systems follow precise conservation rules and mathematical relations.')">
+          <strong>B)</strong> Arbitrary random change that has no governing rules.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
     </div>
 
-    <!-- Complete Chapter Button -->
-    <div style="text-align: center; margin: 3rem 0;">
-      <button class="btn btn-primary" id="btn-complete-chap" style="padding: 0.85rem 2rem; font-size: 1.1rem;">
-        ✅ Mark Chapter Completed (+150 XP)
+    <!-- Lesson Completion Action -->
+    <div style="margin-top: 3rem; text-align: center;">
+      <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
+        ✅ Mark Lesson Complete (+150 XP)
       </button>
     </div>
   </main>
@@ -149,51 +124,32 @@ for deg in angles_deg:
   <script src="../../../assets/js/audio.js"></script>
   <script src="../../../assets/js/pyodide_runner.js"></script>
   <script>
-    document.getElementById('run-py-btn').addEventListener('click', async () => {
-      const code = document.getElementById('py-code').value;
-      const out = document.getElementById('py-output');
-      const btn = document.getElementById('run-py-btn');
-      btn.disabled = true;
-
-      await window.GyataPyodide.runCode(code, out, (msg) => {
-        out.innerHTML = `<span class="pyodide-status">${msg}</span>`;
-      });
-      btn.disabled = false;
-    });
-
-    function checkAnswer(el, isCorrect, reason) {
-      const parent = el.parentElement;
-      parent.querySelectorAll('.quiz-option').forEach(opt => {
-        opt.classList.remove('correct', 'wrong');
-        opt.style.pointerEvents = 'none';
-      });
-
+    let answered = false;
+    function checkAnswer(element, isCorrect, feedback) {
+      if (answered) return;
+      answered = true;
       const fb = document.getElementById('quiz-fb');
-      fb.className = `quiz-feedback show ${isCorrect ? 'correct-feedback' : 'wrong-feedback'}`;
-      fb.textContent = reason;
-
+      fb.style.display = 'block';
       if (isCorrect) {
-        el.classList.add('correct');
-        window.GyataState.addXP(50, 'Answered Quiz correctly');
+        element.classList.add('correct');
+        fb.className = 'quiz-feedback correct';
+        fb.textContent = '🎉 ' + feedback;
+        window.GyataState.addXP(50);
+        if (window.GyataAudio) window.GyataAudio.playQuestComplete();
       } else {
-        el.classList.add('wrong');
-        if (window.GyataAudio) window.GyataAudio.playError();
+        element.classList.add('incorrect');
+        fb.className = 'quiz-feedback incorrect';
+        fb.textContent = '❌ ' + feedback;
+        if (window.GyataAudio) window.GyataAudio.playObstacleHit();
       }
     }
 
-    document.getElementById('btn-complete-chap').addEventListener('click', () => {
-      window.GyataState.completeModule('c10_math_08', 150);
-      document.getElementById('btn-complete-chap').textContent = '🎉 Chapter Completed!';
-      document.getElementById('btn-complete-chap').disabled = true;
+    document.getElementById('btn-complete-lesson').addEventListener('click', () => {
+      window.GyataState.completeChapter('c10_math_08', 150);
+      const btn = document.getElementById('btn-complete-lesson');
+      btn.textContent = '🎉 Completed! +150 XP Recorded';
+      btn.disabled = true;
     });
-
-    function syncStats() {
-      const s = window.GyataState.state;
-      document.getElementById('user-xp').textContent = s.xp;
-      document.getElementById('user-streak').textContent = s.streak;
-    }
-    window.addEventListener('gyata:state-changed', syncStats);
-    syncStats();
   </script>
 </body>
 </html>

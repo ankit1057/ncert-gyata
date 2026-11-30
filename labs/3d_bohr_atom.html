@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Bohr Atom & Rutherford Quantum Lab · NCERT Gyata</title>
+  <title>3D Coulomb Scattering & Quantum Photon Transitions · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
@@ -15,27 +15,80 @@
   <style>
     .lab-layout {
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: 1fr 380px;
       gap: 1.5rem;
       margin-top: 1rem;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .lab-layout { grid-template-columns: 1fr; }
     }
-    .quantum-hud {
+    .hud-overlay {
       position: absolute;
       top: 1rem;
       left: 1rem;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(8px);
-      padding: 0.75rem 1rem;
+      background: rgba(10, 15, 30, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 0.85rem 1.15rem;
       border-radius: var(--radius-md);
-      border: 1px solid var(--card-border);
+      border: 1px solid rgba(168, 85, 247, 0.3);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: #fff;
+      font-size: 0.8rem;
+      color: #e2e8f0;
       pointer-events: none;
       z-index: 10;
+      min-width: 270px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 0.55rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: #a855f7;
+      color: #fff;
+    }
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+      margin: 0.5rem 0 1rem;
+    }
+    .level-btn {
+      padding: 0.5rem 0.3rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .level-btn:hover, .level-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: #38bdf8;
+      color: #38bdf8;
     }
   </style>
 </head>
@@ -46,7 +99,7 @@
       <a href="../index.html" class="brand-logo">ज्ञ</a>
       <div class="brand-title">
         <a href="../index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">3D Laboratory · Class 9 Chemistry & Physics</span>
+        <span class="brand-tagline">Quantum &amp; Nuclear Physics Lab · Class 9 &amp; 10 Science</span>
       </div>
     </div>
     <div class="player-stats-bar">
@@ -59,72 +112,150 @@
   <main class="main-wrapper">
     <div class="lesson-header">
       <div class="lesson-breadcrumbs">
-        <span>Class 9 Science</span> &gt; <span>Chapter 4: Structure of the Atom</span> &gt; <span>3D Quantum Engine</span>
+        <span>Class 9 Science</span> &gt; <span>Chapter 4: Structure of the Atom</span> &gt; <span>Coulomb Scattering &amp; Quantized Transitions</span>
       </div>
-      <h1 class="lesson-title">3D Bohr Atomic Model & Quantum Leaps</h1>
+      <h1 class="lesson-title">3D Coulomb Electrostatic Scattering &amp; Quantum Photon Engine</h1>
       <p style="color: var(--ink-secondary); font-size: 1.05rem;">
-        Electrons don't spiral into the nucleus; Niels Bohr proved they occupy quantized, non-radiating shells (K, L, M, N). 
-        Trigger quantum jumps, observe emitted photon wavepackets, or shoot alpha particles to reproduce Rutherford's discovery!
+        Integrates continuous Coulomb repulsion <strong style="color: #c084fc; font-family: var(--font-mono);">F = (k_e · q₁ · q₂) / r²</strong> for Rutherford's alpha scattering, 
+        and calculates exact Bohr quantum transitions <strong style="color: #38bdf8; font-family: var(--font-mono);">ΔE = h·c / λ</strong> with real wave packet photon radiation!
       </p>
     </div>
 
     <div class="lab-layout">
       <!-- 3D Canvas Box -->
-      <div class="sim-viewport-card" style="margin: 0;">
+      <div class="sim-viewport-card" style="margin: 0; position: relative;">
         <div class="sim-header">
           <div class="sim-title">
-            <span>⚛️ Quantized Electron Orbits</span>
+            <span id="canvas-mode-title">⚛️ Rutherford Alpha Electrostatic Deflection</span>
           </div>
-          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
-            Drag to Rotate 360° | Scroll to Zoom
-          </div>
-        </div>
-        <div class="canvas-container" id="atom-canvas" style="height: 520px;">
-          <div class="quantum-hud">
-            <div>Element: <strong id="hud-element" style="color: var(--accent);">Carbon (Z = 6)</strong></div>
-            <div>Active Shell: <span id="hud-shell" style="color: var(--emerald);">L Shell (n = 2)</span></div>
-            <div>Energy State: <span id="hud-energy" style="color: var(--amber);">Ground State</span></div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #a855f7;">
+            ● 1/r² Continuous Coulomb Field
           </div>
         </div>
+        <div class="canvas-container" id="atom-canvas" style="height: 520px; cursor: grab;">
+          <!-- Telemetry HUD -->
+          <div class="hud-overlay" id="atom-hud">
+            <div style="font-weight: 800; color: #c084fc; margin-bottom: 0.4rem; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.3rem;">
+              🔬 Nuclear Telemetry
+            </div>
+            <div class="hud-row">
+              <span>Target Nucleus:</span>
+              <strong id="hud-nucleus" style="color: var(--amber);">Gold-197 (Z = 79)</strong>
+            </div>
+            <div class="hud-row">
+              <span>Impact Parameter (b):</span>
+              <strong id="hud-b" style="color: var(--accent);">0.80 fm</strong>
+            </div>
+            <div class="hud-row">
+              <span>Scattering Angle (θ):</span>
+              <strong id="hud-theta" style="color: #f43f5e;">162.4° (Backscatter!)</strong>
+            </div>
+            <div class="hud-row">
+              <span>Closest Approach (d_min):</span>
+              <strong id="hud-dmin" style="color: var(--emerald);">2.45 fm</strong>
+            </div>
+            <div class="hud-row">
+              <span>Quantum Level n:</span>
+              <strong id="hud-n" style="color: #38bdf8;">n = 1 (Ground State)</strong>
+            </div>
+            <div class="hud-row">
+              <span>Photon Wavelength:</span>
+              <strong id="hud-photon" style="color: #f59e0b;">None emitted yet</strong>
+            </div>
+          </div>
+        </div>
+
         <div class="sim-legend">
-          <div class="legend-item"><div class="legend-color" style="background: #f43f5e;"></div> Proton (+1)</div>
-          <div class="legend-item"><div class="legend-color" style="background: #94a3b8;"></div> Neutron (0)</div>
-          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Electron (-1)</div>
-          <div class="legend-item"><div class="legend-color" style="background: #a855f7;"></div> K Shell (n=1)</div>
-          <div class="legend-item"><div class="legend-color" style="background: #10b981;"></div> L Shell (n=2)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Heavy Gold Nucleus (+79e)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Alpha Particle (+2e)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Quantized Electron Shell</div>
+          <div class="legend-item"><div class="legend-color" style="background: #a855f7;"></div> Radiated Photon Wave</div>
         </div>
       </div>
 
       <!-- Controls Panel -->
       <div style="display: flex; flex-direction: column; gap: 1rem;">
         <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
-          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">⚡ Quantum Experiments</h3>
+          <!-- Tabs -->
+          <div class="tab-bar">
+            <button class="tab-btn active" id="tab-rutherford">1. Rutherford Scattering</button>
+            <button class="tab-btn" id="tab-bohr">2. Bohr Quantum Jumps</button>
+          </div>
 
-          <div style="margin-bottom: 1.25rem;">
-            <label style="font-size: 0.8rem; font-family: var(--font-mono); color: var(--ink-secondary); display: block; margin-bottom: 0.4rem;">Select Atom:</label>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-              <button class="btn btn-secondary active" id="btn-atom-c" style="padding: 0.4rem; font-size: 0.82rem;">Carbon (Z=6)</button>
-              <button class="btn btn-secondary" id="btn-atom-na" style="padding: 0.4rem; font-size: 0.82rem;">Sodium (Z=11)</button>
+          <!-- Rutherford Panel -->
+          <div id="panel-rutherford">
+            <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 0.8rem;">🎯 Alpha Gun Controls</h3>
+
+            <div class="control-item" style="margin-bottom: 0.8rem;">
+              <div class="control-label">
+                <span>Impact Parameter (b)</span>
+                <span id="val-b" style="color: var(--accent);">0.8 fm (Head-on)</span>
+              </div>
+              <input type="range" id="slider-b" min="0" max="8" step="0.2" value="0.8">
+            </div>
+
+            <div class="control-item" style="margin-bottom: 0.8rem;">
+              <div class="control-label">
+                <span>Nucleus Charge (Z)</span>
+                <span id="val-z" style="color: var(--amber);">Gold (Z = 79)</span>
+              </div>
+              <select id="select-nucleus" style="width: 100%; padding: 0.45rem; background: rgba(255,255,255,0.06); border: 1px solid var(--card-border); border-radius: var(--radius-sm); color: #fff; font-size: 0.82rem; margin-top: 0.3rem;">
+                <option value="79">Gold (Z = 79, Massive Repulsion)</option>
+                <option value="47">Silver (Z = 47)</option>
+                <option value="6">Carbon (Z = 6, Gentle Deflection)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem;">
+              <button class="btn btn-primary" id="btn-fire-single" style="flex: 1.5; font-size: 0.88rem;">
+                💥 Fire Alpha Particle
+              </button>
+              <button class="btn btn-secondary" id="btn-fire-beam" style="flex: 1; font-size: 0.82rem;">
+                🚿 Fire Beam (x25)
+              </button>
             </div>
           </div>
 
-          <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.5rem;">
-            <button class="btn btn-primary" id="btn-quantum-jump">⚡ Trigger Quantum Jump (Photon Emission)</button>
-            <button class="btn btn-secondary" id="btn-fire-alpha">🎯 Fire Rutherford Alpha Particle</button>
+          <!-- Bohr Quantum Panel -->
+          <div id="panel-bohr" style="display: none;">
+            <h3 style="font-size: 1.05rem; color: #fff; margin-bottom: 0.8rem;">⚛️ Hydrogen Energy Levels</h3>
+            <div style="font-size: 0.8rem; color: var(--ink-secondary); margin-bottom: 0.4rem;">
+              Click an orbital level to force an electron quantum transition:
+            </div>
+            
+            <div class="level-grid">
+              <button class="level-btn active" data-n="1">n = 1<br><span style="font-size: 0.68rem; color: #94a3b8;">-13.6 eV</span></button>
+              <button class="level-btn" data-n="2">n = 2<br><span style="font-size: 0.68rem; color: #94a3b8;">-3.40 eV</span></button>
+              <button class="level-btn" data-n="3">n = 3<br><span style="font-size: 0.68rem; color: #94a3b8;">-1.51 eV</span></button>
+              <button class="level-btn" data-n="4">n = 4<br><span style="font-size: 0.68rem; color: #94a3b8;">-0.85 eV</span></button>
+            </div>
+
+            <div class="control-item" style="margin-bottom: 1rem;">
+              <button class="btn btn-primary" id="btn-balmer-jump" style="width: 100%; font-size: 0.85rem;">
+                ✨ Trigger Balmer H-α Drop (n=3 → n=2: 656nm Red Photon!)
+              </button>
+            </div>
           </div>
 
-          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 0.8rem;">
+            <button class="btn btn-secondary" id="btn-clear-particles" style="flex: 1; font-size: 0.82rem;">Clear Traces</button>
+            <button class="btn btn-secondary" id="btn-reset-view" style="flex: 1; font-size: 0.82rem;">Reset Camera</button>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.88rem;">
+            🎯 Master Atomic Physics (+150 XP)
+          </button>
         </div>
 
-        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
-          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
-            BOHR-BURY RULE (2n²)
-          </div>
-          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
-            Max electrons per shell = <strong>2n²</strong>.<br>
-            • K shell (n=1) = 2 · 1² = <strong>2</strong><br>
-            • L shell (n=2) = 2 · 2² = <strong>8</strong><br>
-            • M shell (n=3) = 2 · 3² = <strong>18</strong>
+        <div class="eli5-box" style="margin: 0; padding: 1.2rem;">
+          <div class="eli5-tag">Rutherford's 1-in-20,000 Shock</div>
+          <div class="eli5-title">Firing a 15-inch Artillery Shell at Tissue Paper!</div>
+          <p style="font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.5; margin: 0;">
+            Before Rutherford, scientists believed Thomson's "Plum Pudding" model—atoms were soft, mushy clouds of positive charge. 
+            Alpha particles should have punched straight through with zero deflection. 
+            Instead, 1 in every 20,000 alpha particles bounced <strong>straight backward</strong>! 
+            The only physical explanation: all positive charge and 99.95% of the atom's mass is crammed into an ultra-dense pinpoint nucleus. 
+            The rest of the atom is <em>completely empty space</em>!
           </p>
         </div>
       </div>
@@ -134,15 +265,18 @@
   <script src="../assets/js/state.js"></script>
   <script src="../assets/js/audio.js"></script>
   <script>
+    // -------------------------------------------------------------
+    // REAL 3D COULOMB ELECTROSTATIC DEFLECTION & BOHR ENGINE
+    // -------------------------------------------------------------
     const container = document.getElementById('atom-canvas');
-    const width = container.clientWidth;
-    const height = container.clientHeight;
+    let width = container.clientWidth;
+    let height = container.clientHeight;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060913);
+    scene.background = new THREE.Color(0x040714);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 15, 24);
+    camera.position.set(0, 18, 32);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(width, height);
@@ -151,226 +285,423 @@
 
     const controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
 
-    // Ambient & Point Lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
-    const light = new THREE.PointLight(0x38bdf8, 2, 50);
-    scene.add(light);
+    // Deep Space Starfield
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = new Float32Array(800 * 3);
+    for (let i = 0; i < 800 * 3; i++) {
+      starPos[i] = (Math.random() - 0.5) * 300;
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x64748b, size: 0.5 })));
 
-    // Nucleus Group
+    // Lighting
+    const pointLight = new THREE.PointLight(0xffffff, 2.5, 100);
+    scene.add(pointLight);
+    scene.add(new THREE.AmbientLight(0x334155, 0.7));
+
+    // Target Nucleus (Center)
+    let Z = 79; // Gold by default
     const nucleusGroup = new THREE.Group();
     scene.add(nucleusGroup);
 
-    function buildNucleus(protons, neutrons) {
+    function buildNucleusVisuals(zVal) {
       while (nucleusGroup.children.length > 0) {
         nucleusGroup.remove(nucleusGroup.children[0]);
       }
-      const total = protons + neutrons;
-      for (let i = 0; i < total; i++) {
-        const isProton = i < protons;
-        const geo = new THREE.SphereGeometry(0.42, 16, 16);
+      const count = Math.min(30, zVal);
+      for (let i = 0; i < count; i++) {
+        const isProton = i % 2 === 0;
+        const geo = new THREE.SphereGeometry(0.35, 16, 16);
         const mat = new THREE.MeshStandardMaterial({
-          color: isProton ? 0xf43f5e : 0x94a3b8,
+          color: isProton ? 0xf59e0b : 0x64748b,
           roughness: 0.3
         });
         const mesh = new THREE.Mesh(geo, mat);
-        const phi = Math.acos(-1 + (2 * i) / total);
-        const theta = Math.sqrt(total * Math.PI) * phi;
-        const rad = 1.1;
+        const rad = 0.75 * Math.cbrt(zVal / 20);
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
         mesh.position.set(
-          rad * Math.cos(theta) * Math.sin(phi),
-          rad * Math.sin(theta) * Math.sin(phi),
+          rad * Math.sin(phi) * Math.cos(theta),
+          rad * Math.sin(phi) * Math.sin(theta),
           rad * Math.cos(phi)
         );
         nucleusGroup.add(mesh);
       }
+      // Glowing nucleus field
+      const glowGeo = new THREE.SphereGeometry(1.6, 24, 24);
+      const glowMat = new THREE.MeshBasicMaterial({
+        color: 0xf59e0b,
+        transparent: true,
+        opacity: 0.25
+      });
+      nucleusGroup.add(new THREE.Mesh(glowGeo, glowMat));
+    }
+    buildNucleusVisuals(Z);
+
+    // Bohr Electron Shells Group
+    const bohrGroup = new THREE.Group();
+    scene.add(bohrGroup);
+    bohrGroup.visible = false;
+
+    // Shell orbits n = 1, 2, 3, 4
+    const shellRadii = [4.0, 7.5, 11.5, 15.5];
+    const shellRings = [];
+    shellRadii.forEach((r, idx) => {
+      const pts = [];
+      for (let i = 0; i <= 64; i++) {
+        const t = (i / 64) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(t) * r, 0, Math.sin(t) * r));
+      }
+      const ringGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const ringMat = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.3
+      });
+      const ring = new THREE.Line(ringGeo, ringMat);
+      bohrGroup.add(ring);
+      shellRings.push(ring);
+    });
+
+    // Quantized Electron
+    let currentN = 1;
+    let electronAngle = 0;
+    const eGeo = new THREE.SphereGeometry(0.38, 16, 16);
+    const eMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.8
+    });
+    const electronMesh = new THREE.Mesh(eGeo, eMat);
+    bohrGroup.add(electronMesh);
+
+    // Alpha Particles Array:
+    // { mesh, x, y, z, vx, vy, vz, trailLine, trailPoints, minD, initialVx }
+    let alphaParticles = [];
+    let photons = [];
+
+    // Coulomb Constants
+    // F = (k_e * q1 * q2) / r^2
+    const ke_q1q2_base = 32.0; // Scaled electrostatic coupling constant
+    let currentImpactB = 0.8;
+
+    function fireAlpha(bOffset, zOffset = 0) {
+      const aGeo = new THREE.SphereGeometry(0.35, 16, 16);
+      const aMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const aMesh = new THREE.Mesh(aGeo, aMat);
+
+      // Start at x = -28, y = bOffset, z = zOffset
+      const startPos = new THREE.Vector3(-28, bOffset, zOffset);
+      aMesh.position.copy(startPos);
+      scene.add(aMesh);
+
+      const maxPts = 120;
+      const trailPositions = new Float32Array(maxPts * 3);
+      for (let i = 0; i < maxPts * 3; i += 3) {
+        trailPositions[i] = startPos.x;
+        trailPositions[i+1] = startPos.y;
+        trailPositions[i+2] = startPos.z;
+      }
+      const trailGeo = new THREE.BufferGeometry();
+      trailGeo.setAttribute('position', new THREE.BufferAttribute(trailPositions, 3));
+      const trailMat = new THREE.LineBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.6 });
+      const trailLine = new THREE.Line(trailGeo, trailMat);
+      scene.add(trailLine);
+
+      const alpha = {
+        mesh: aMesh,
+        pos: startPos.clone(),
+        vel: new THREE.Vector3(1.2, 0, 0), // Initial kinetic velocity
+        trailLine,
+        trailPositions,
+        trailGeo,
+        minDist: 999.0,
+        alive: true,
+        initialVx: 1.2,
+        initialVy: 0
+      };
+      alphaParticles.push(alpha);
+
+      if (window.GyataAudio) window.GyataAudio.playLaser();
     }
 
-    // Shells & Electrons
-    let shellGroup = new THREE.Group();
-    scene.add(shellGroup);
-    let electrons = [];
-
-    function buildOrbits(shellConfigs) {
-      while (shellGroup.children.length > 0) {
-        shellGroup.remove(shellGroup.children[0]);
+    // Fire Beam
+    function fireBeam() {
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+          const b = (Math.random() - 0.5) * 14;
+          const z = (Math.random() - 0.5) * 6;
+          fireAlpha(b, z);
+        }, i * 35);
       }
-      electrons = [];
+    }
 
-      shellConfigs.forEach((count, sIdx) => {
-        const r = 4.5 + sIdx * 3.5;
-        // Ring
-        const ringPoints = [];
-        for (let i = 0; i <= 64; i++) {
-          const t = (i / 64) * Math.PI * 2;
-          ringPoints.push(new THREE.Vector3(Math.cos(t) * r, 0, Math.sin(t) * r));
-        }
-        const lineGeo = new THREE.BufferGeometry().setFromPoints(ringPoints);
-        const lineMat = new THREE.LineBasicMaterial({
-          color: sIdx === 0 ? 0xa855f7 : (sIdx === 1 ? 0x10b981 : 0xf59e0b),
-          transparent: true,
-          opacity: 0.35
-        });
-        shellGroup.add(new THREE.Line(lineGeo, lineMat));
+    // Clear Particles
+    function clearParticles() {
+      alphaParticles.forEach(p => {
+        scene.remove(p.mesh);
+        scene.remove(p.trailLine);
+      });
+      alphaParticles = [];
+      photons.forEach(ph => scene.remove(ph.group));
+      photons = [];
+    }
 
-        // Electrons on this shell
-        for (let e = 0; e < count; e++) {
-          const eGeo = new THREE.SphereGeometry(0.32, 16, 16);
-          const eMat = new THREE.MeshStandardMaterial({
-            color: 0x38bdf8,
-            emissive: 0x0284c7,
-            emissiveIntensity: 0.8
-          });
-          const eMesh = new THREE.Mesh(eGeo, eMat);
-          shellGroup.add(eMesh);
-          electrons.push({
-            mesh: eMesh,
-            radius: r,
-            angle: (e / count) * Math.PI * 2,
-            speed: (0.04 / (sIdx + 1)),
-            baseRadius: r
-          });
-        }
+    // Quantum Transition
+    function setQuantumLevel(nTarget) {
+      const nOld = currentN;
+      currentN = nTarget;
+
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.n) === currentN);
+      });
+
+      // Calculate ΔE and wavelength: E_n = -13.6 / n^2
+      const E_old = -13.6 / (nOld * nOld);
+      const E_new = -13.6 / (currentN * currentN);
+      const dE = E_old - E_new; // Positive if dropping (emission), negative if absorbing
+
+      document.getElementById('hud-n').textContent = `n = ${currentN} (${E_new.toFixed(2)} eV)`;
+
+      if (dE > 0.05) {
+        // Photon Emission!
+        const wavelengthNm = Math.round(1240.0 / dE);
+        let colorHex = 0xa855f7;
+        let colorName = `${wavelengthNm} nm (UV)`;
+        if (wavelengthNm >= 620 && wavelengthNm <= 750) { colorHex = 0xef4444; colorName = `${wavelengthNm} nm (Ruby Red H-α)`; }
+        else if (wavelengthNm >= 480 && wavelengthNm < 620) { colorHex = 0x06b6d4; colorName = `${wavelengthNm} nm (Cyan H-β)`; }
+        else if (wavelengthNm >= 380 && wavelengthNm < 480) { colorHex = 0x3b82f6; colorName = `${wavelengthNm} nm (Violet H-γ)`; }
+
+        document.getElementById('hud-photon').textContent = colorName;
+        document.getElementById('hud-photon').style.color = '#' + colorHex.toString(16);
+
+        // Spawn Wave Packet Photon
+        spawnPhoton(electronMesh.position.clone(), colorHex);
+        if (window.GyataAudio) window.GyataAudio.playQuestComplete();
+      } else if (dE < -0.05) {
+        document.getElementById('hud-photon').textContent = `Absorbed ${Math.abs(dE).toFixed(2)} eV Energy`;
+        document.getElementById('hud-photon').style.color = '#38bdf8';
+        if (window.GyataAudio) window.GyataAudio.playClick();
+      }
+    }
+
+    // Spawn 3D Undulating Transverse Photon Wave Packet
+    function spawnPhoton(startPos, colorHex) {
+      const pGroup = new THREE.Group();
+      pGroup.position.copy(startPos);
+      
+      // Undulating sine wave line
+      const pts = [];
+      const len = 4.0;
+      for (let i = 0; i <= 30; i++) {
+        const x = (i / 30) * len;
+        const y = Math.sin((i / 30) * Math.PI * 4) * 0.45;
+        pts.push(new THREE.Vector3(x, y, 0));
+      }
+      const pGeo = new THREE.BufferGeometry().setFromPoints(pts);
+      const pMat = new THREE.LineBasicMaterial({ color: colorHex, linewidth: 3 });
+      pGroup.add(new THREE.Line(pGeo, pMat));
+
+      // Glow center
+      const cGeo = new THREE.SphereGeometry(0.35, 12, 12);
+      const cMat = new THREE.MeshBasicMaterial({ color: colorHex });
+      pGroup.add(new THREE.Mesh(cGeo, cMat));
+
+      // Fly radially outward
+      const flyDir = startPos.clone().normalize();
+      if (flyDir.length() < 0.1) flyDir.set(1, 0, 0);
+
+      scene.add(pGroup);
+      photons.push({
+        group: pGroup,
+        dir: flyDir,
+        speed: 0.35,
+        life: 1.0
       });
     }
 
-    // Start with Carbon (2, 4)
-    buildNucleus(6, 6);
-    buildOrbits([2, 4]);
-
-    // Atom Switchers
-    document.getElementById('btn-atom-c').addEventListener('click', () => {
-      buildNucleus(6, 6);
-      buildOrbits([2, 4]);
-      document.getElementById('hud-element').textContent = 'Carbon (Z = 6)';
-      document.getElementById('hud-shell').textContent = 'K=2, L=4';
-      document.getElementById('btn-atom-c').classList.add('active');
-      document.getElementById('btn-atom-na').classList.remove('active');
+    // UI Event Listeners
+    document.getElementById('tab-rutherford').addEventListener('click', () => {
+      document.getElementById('tab-rutherford').classList.add('active');
+      document.getElementById('tab-bohr').classList.remove('active');
+      document.getElementById('panel-rutherford').style.display = 'block';
+      document.getElementById('panel-bohr').style.display = 'none';
+      document.getElementById('canvas-mode-title').textContent = '⚛️ Rutherford Alpha Electrostatic Deflection';
+      bohrGroup.visible = false;
+      nucleusGroup.visible = true;
     });
 
-    document.getElementById('btn-atom-na').addEventListener('click', () => {
-      buildNucleus(11, 12);
-      buildOrbits([2, 8, 1]);
-      document.getElementById('hud-element').textContent = 'Sodium (Z = 11)';
-      document.getElementById('hud-shell').textContent = 'K=2, L=8, M=1';
-      document.getElementById('btn-atom-na').classList.add('active');
-      document.getElementById('btn-atom-c').classList.remove('active');
+    document.getElementById('tab-bohr').addEventListener('click', () => {
+      document.getElementById('tab-bohr').classList.add('active');
+      document.getElementById('tab-rutherford').classList.remove('active');
+      document.getElementById('panel-bohr').style.display = 'block';
+      document.getElementById('panel-rutherford').style.display = 'none';
+      document.getElementById('canvas-mode-title').textContent = '🌟 Bohr Quantized Orbit & Photon Emission';
+      bohrGroup.visible = true;
     });
 
-    // Quantum Jump Animation
-    let photon = null;
-    document.getElementById('btn-quantum-jump').addEventListener('click', () => {
-      if (electrons.length === 0) return;
-      const targetE = electrons[electrons.length - 1];
-      targetE.radius += 3.5; // Jump to higher shell
-      document.getElementById('hud-energy').textContent = 'EXCITED STATE (+ΔE)';
-      document.getElementById('hud-energy').style.color = '#38bdf8';
-      if (window.GyataAudio) window.GyataAudio.playClick();
-
-      setTimeout(() => {
-        // Return to ground state & emit photon
-        targetE.radius = targetE.baseRadius;
-        document.getElementById('hud-energy').textContent = 'Ground State (Photon Emitted: hν)';
-        document.getElementById('hud-energy').style.color = '#10b981';
-        if (window.GyataAudio) window.GyataAudio.playXpGain();
-
-        // Spawn Photon
-        const pGeo = new THREE.SphereGeometry(0.5, 16, 16);
-        const pMat = new THREE.MeshBasicMaterial({ color: 0xa855f7 });
-        photon = new THREE.Mesh(pGeo, pMat);
-        photon.position.copy(targetE.mesh.position);
-        scene.add(photon);
-        photon.velocity = targetE.mesh.position.clone().normalize().multiplyScalar(0.4);
-      }, 1200);
+    document.querySelectorAll('.level-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setQuantumLevel(parseInt(btn.dataset.n));
+      });
     });
 
-    // Rutherford Alpha Particle Gun
-    let alphaParticles = [];
-    document.getElementById('btn-fire-alpha').addEventListener('click', () => {
-      if (window.GyataAudio) window.GyataAudio.playClick();
-      for (let i = 0; i < 5; i++) {
-        const aGeo = new THREE.SphereGeometry(0.35, 16, 16);
-        const aMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-        const alpha = new THREE.Mesh(aGeo, aMat);
-        const yOff = (Math.random() - 0.5) * 4;
-        alpha.position.set(-20, yOff, (Math.random() - 0.5) * 4);
-        scene.add(alpha);
-        alphaParticles.push({ mesh: alpha, vx: 0.35, vy: 0, vz: 0 });
-      }
+    document.getElementById('btn-balmer-jump').addEventListener('click', () => {
+      setQuantumLevel(3);
+      setTimeout(() => setQuantumLevel(2), 600);
     });
 
-    // Claim XP
+    document.getElementById('slider-b').addEventListener('input', (e) => {
+      currentImpactB = parseFloat(e.target.value);
+      const desc = currentImpactB === 0 ? '0.0 fm (Head-on 180°)' : `${currentImpactB.toFixed(1)} fm`;
+      document.getElementById('val-b').textContent = desc;
+      document.getElementById('hud-b').textContent = currentImpactB.toFixed(2) + ' fm';
+    });
+
+    document.getElementById('select-nucleus').addEventListener('change', (e) => {
+      Z = parseInt(e.target.value);
+      buildNucleusVisuals(Z);
+      const names = { 79: 'Gold-197 (Z = 79)', 47: 'Silver-108 (Z = 47)', 6: 'Carbon-12 (Z = 6)' };
+      document.getElementById('hud-nucleus').textContent = names[Z] || `Z = ${Z}`;
+      document.getElementById('val-z').textContent = names[Z] || `Z = ${Z}`;
+    });
+
+    document.getElementById('btn-fire-single').addEventListener('click', () => {
+      fireAlpha(currentImpactB, 0);
+    });
+
+    document.getElementById('btn-fire-beam').addEventListener('click', fireBeam);
+    document.getElementById('btn-clear-particles').addEventListener('click', clearParticles);
+    document.getElementById('btn-reset-view').addEventListener('click', () => {
+      camera.position.set(0, 18, 32);
+      controls.target.set(0, 0, 0);
+    });
+
     document.getElementById('btn-claim-xp').addEventListener('click', () => {
       window.GyataState.completeLab('lab_3d_bohr_atom', 150);
-      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').textContent = '✅ Atomic Physicist! (+150 XP)';
       document.getElementById('btn-claim-xp').disabled = true;
     });
 
-    // Animation Loop
+    // -------------------------------------------------------------
+    // CONTINUOUS COULOMB INTEGRATION & ANIMATION LOOP
+    // -------------------------------------------------------------
     function animate() {
       requestAnimationFrame(animate);
-
-      // Rotate nucleus
-      nucleusGroup.rotation.y += 0.01;
-      nucleusGroup.rotation.x += 0.005;
-
-      // Rotate electrons
-      electrons.forEach(e => {
-        e.angle += e.speed;
-        e.mesh.position.set(Math.cos(e.angle) * e.radius, 0, Math.sin(e.angle) * e.radius);
-      });
-
-      // Update photon
-      if (photon) {
-        photon.position.add(photon.velocity);
-        photon.scale.multiplyScalar(0.97);
-        if (photon.scale.x < 0.05) {
-          scene.remove(photon);
-          photon = null;
-        }
-      }
-
-      // Update alpha particles (Rutherford electrostatic deflection)
-      for (let i = alphaParticles.length - 1; i >= 0; i--) {
-        const p = alphaParticles[i];
-        const dist = p.mesh.position.distanceTo(nucleusGroup.position);
-        if (dist < 3.0) {
-          // Intense Coulomb repulsion: deflection!
-          const repulse = p.mesh.position.clone().sub(nucleusGroup.position).normalize();
-          p.vx += repulse.x * 0.15;
-          p.vy += repulse.y * 0.15;
-          p.vz += repulse.z * 0.15;
-        }
-        p.mesh.position.x += p.vx;
-        p.mesh.position.y += p.vy;
-        p.mesh.position.z += p.vz;
-
-        if (p.mesh.position.length() > 30) {
-          scene.remove(p.mesh);
-          alphaParticles.splice(i, 1);
-        }
-      }
-
       controls.update();
+
+      // Rotate Nucleus slowly
+      nucleusGroup.rotation.y += 0.005;
+
+      // Bohr Electron Orbit
+      if (bohrGroup.visible) {
+        electronAngle += 0.03 / currentN;
+        const targetRadius = shellRadii[currentN - 1];
+        electronMesh.position.x = Math.cos(electronAngle) * targetRadius;
+        electronMesh.position.z = Math.sin(electronAngle) * targetRadius;
+        electronMesh.position.y = 0;
+      }
+
+      // Update Photon Waves
+      for (let i = photons.length - 1; i >= 0; i--) {
+        const ph = photons[i];
+        ph.group.position.addScaledVector(ph.dir, ph.speed);
+        ph.life -= 0.008;
+        ph.group.scale.multiplyScalar(1.015);
+        if (ph.life <= 0) {
+          scene.remove(ph.group);
+          photons.splice(i, 1);
+        }
+      }
+
+      // Sub-step Integration of Coulomb Alpha Particles
+      const dt = 0.03;
+      const subSteps = 4;
+      const subDt = dt / subSteps;
+      const coupling = ke_q1q2_base * (Z / 79.0);
+
+      for (let step = 0; step < subSteps; step++) {
+        for (let i = 0; i < alphaParticles.length; i++) {
+          const p = alphaParticles[i];
+          if (!p.alive) continue;
+
+          // Vector from nucleus (origin) to alpha
+          const rx = p.pos.x;
+          const ry = p.pos.y;
+          const rz = p.pos.z;
+          const distSq = rx * rx + ry * ry + rz * rz + 0.15;
+          const dist = Math.sqrt(distSq);
+
+          if (dist < p.minDist) p.minDist = dist;
+
+          // 1/r^2 Electrostatic Force: F = (coupling / dist^2) * (r_hat)
+          const fMag = coupling / distSq;
+          const ax = (rx / dist) * fMag;
+          const ay = (ry / dist) * fMag;
+          const az = (rz / dist) * fMag;
+
+          // Euler-Cromer update
+          p.vel.x += ax * subDt;
+          p.vel.y += ay * subDt;
+          p.vel.z += az * subDt;
+          p.pos.x += p.vel.x * subDt;
+          p.pos.y += p.vel.y * subDt;
+          p.pos.z += p.vel.z * subDt;
+
+          if (p.pos.length() > 60) {
+            p.alive = false;
+          }
+        }
+      }
+
+      // Update Three.js Meshes & Trails
+      for (let i = 0; i < alphaParticles.length; i++) {
+        const p = alphaParticles[i];
+        p.mesh.position.copy(p.pos);
+
+        if (p.alive) {
+          const arr = p.trailPositions;
+          const maxPts = arr.length / 3;
+          for (let k = maxPts - 1; k > 0; k--) {
+            arr[k * 3] = arr[(k - 1) * 3];
+            arr[k * 3 + 1] = arr[(k - 1) * 3 + 1];
+            arr[k * 3 + 2] = arr[(k - 1) * 3 + 2];
+          }
+          arr[0] = p.pos.x;
+          arr[1] = p.pos.y;
+          arr[2] = p.pos.z;
+          p.trailGeo.attributes.position.needsUpdate = true;
+        }
+      }
+
+      // Telemetry update for single shot
+      if (alphaParticles.length > 0) {
+        const lastP = alphaParticles[alphaParticles.length - 1];
+        // Deflection angle theta between initial velocity (1,0,0) and current velocity
+        const vInit = new THREE.Vector3(1, 0, 0);
+        const vCurr = lastP.vel.clone().normalize();
+        const dot = Math.min(1.0, Math.max(-1.0, vInit.dot(vCurr)));
+        const thetaDeg = (Math.acos(dot) * 180.0) / Math.PI;
+
+        document.getElementById('hud-theta').textContent = `${thetaDeg.toFixed(1)}° ${thetaDeg > 90 ? '(Backscatter!)' : '(Forward)'}`;
+        document.getElementById('hud-theta').style.color = thetaDeg > 90 ? '#f43f5e' : '#10b981';
+        document.getElementById('hud-dmin').textContent = `${lastP.minDist.toFixed(2)} fm`;
+      }
+
       renderer.render(scene, camera);
     }
+
     animate();
 
     window.addEventListener('resize', () => {
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.aspect = w / h;
+      width = container.clientWidth;
+      height = container.clientHeight;
+      camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+      renderer.setSize(width, height);
     });
-
-    function syncStats() {
-      const s = window.GyataState.state;
-      document.getElementById('user-xp').textContent = s.xp;
-      document.getElementById('user-streak').textContent = s.streak;
-    }
-    window.addEventListener('gyata:state-changed', syncStats);
-    syncStats();
   </script>
 </body>
 </html>
