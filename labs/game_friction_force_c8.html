@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friction & Surface Roughness Lab · Class 8 · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .friction-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Class 8 Science · Chapter 9 Lab</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">Class 8 &gt; Science &gt; Chapter 09 &gt; Friction Lab</div>
+      <h1 class="lesson-title">Friction &amp; Surface Interlocking Physics Lab</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Even the smoothest looking mirror has microscopic jagged mountain peaks and valleys. 
+        When two surfaces press together, these irregularities interlock. Increase pulling force until static friction 
+        breaks and the block slides!
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- 2D Canvas Box -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>📦 Block Pull &amp; Microscopic Surface Zoom</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Static vs Kinetic Friction
+          </div>
+        </div>
+        <div class="canvas-container" id="friction-container" style="height: 480px; position: relative;">
+          <canvas id="friction-canvas"></canvas>
+          <div class="friction-hud">
+            <div>Surface: <strong id="hud-surface" style="color: var(--accent);">Polished Wood (μ = 0.35)</strong></div>
+            <div>Applied Pull Force F: <span id="hud-force" style="color: var(--emerald);">25 N</span></div>
+            <div>Frictional Resistance f: <span id="hud-fric" style="color: var(--amber);">25 N (Static)</span></div>
+            <div>State: <strong id="hud-state" style="color: #38bdf8;">Locked in Place</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Test Surfaces</h3>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 1.25rem;">
+            <button class="btn btn-secondary" onclick="setSurface('Ice', 0.08, 0.04)">Smooth Ice</button>
+            <button class="btn btn-secondary active" id="btn-wood" onclick="setSurface('Polished Wood', 0.35, 0.25)">Wood Floor</button>
+            <button class="btn btn-secondary" onclick="setSurface('Coarse Sandpaper', 0.85, 0.65)">Sandpaper</button>
+            <button class="btn btn-secondary" onclick="setSurface('Lubricated Oil', 0.12, 0.07)">Oiled Surface</button>
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Applied Pulling Force (Newtons)</span>
+              <span id="force-val" style="color: var(--accent);">25 N</span>
+            </div>
+            <input type="range" id="slider-force" min="0" max="100" step="1" value="25">
+          </div>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Crate Mass (Normal Force)</span>
+              <span id="mass-val" style="color: var(--amber);">10 kg (N = 98 N)</span>
+            </div>
+            <input type="range" id="slider-mass" min="5" max="30" step="5" value="10">
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="mnemonic-box" style="margin: 0; padding: 1.2rem;">
+          <div style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 800; color: var(--amber); margin-bottom: 0.4rem;">
+            FRICTION HIERARCHY
+          </div>
+          <p style="font-size: 0.85rem; color: #fef3c7; line-height: 1.5; margin: 0;">
+            <strong>Static Friction &gt; Sliding Friction &gt; Rolling Friction</strong><br><br>
+            That is why wheels and ball bearings are the greatest invention in human mechanics: they convert difficult sliding into effortless rolling!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const canvas = document.getElementById('friction-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('friction-container');
+
+    let surfaceName = "Polished Wood";
+    let mu_s = 0.35;
+    let mu_k = 0.25;
+    let mass = 10; // kg
+    let pullForce = 25; // N
+    let blockX = 120;
+    let blockVx = 0;
+
+    function resize() {
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.setSurface = function(name, s, k) {
+      surfaceName = name;
+      mu_s = s;
+      mu_k = k;
+      document.getElementById('hud-surface').textContent = `${name} (μ = ${s})`;
+      if (window.GyataAudio) window.GyataAudio.playClick();
+    };
+
+    document.getElementById('slider-force').addEventListener('input', (e) => {
+      pullForce = parseFloat(e.target.value);
+      document.getElementById('force-val').textContent = pullForce + ' N';
+      document.getElementById('hud-force').textContent = pullForce + ' N';
+    });
+
+    document.getElementById('slider-mass').addEventListener('input', (e) => {
+      mass = parseFloat(e.target.value);
+      document.getElementById('mass-val').textContent = `${mass} kg (N = ${Math.round(mass*9.8)} N)`;
+    });
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const groundY = canvas.height - 120;
+      const normalForce = mass * 9.8;
+      const maxStaticFriction = mu_s * normalForce;
+      const kineticFriction = mu_k * normalForce;
+
+      let actualFriction = 0;
+      let stateText = "";
+
+      if (pullForce < maxStaticFriction && blockVx === 0) {
+        // Locked static
+        actualFriction = pullForce;
+        blockVx = 0;
+        stateText = "Static Equilibrium (Locked)";
+        document.getElementById('hud-state').style.color = '#38bdf8';
+      } else {
+        // Sliding
+        actualFriction = kineticFriction;
+        const netForce = pullForce - actualFriction;
+        const accel = netForce / mass;
+        blockVx += accel * 0.05;
+        blockX += blockVx;
+        if (blockX > canvas.width - 160) {
+          blockX = 50; // loop back
+          blockVx = 0;
+        }
+        stateText = `Accelerating (${accel.toFixed(1)} m/s²)`;
+        document.getElementById('hud-state').style.color = '#10b981';
+      }
+
+      document.getElementById('hud-fric').textContent = `${actualFriction.toFixed(1)} N`;
+      document.getElementById('hud-state').textContent = stateText;
+
+      // Draw Ground
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, groundY, canvas.width, 120);
+
+      // Draw surface texture lines
+      ctx.strokeStyle = surfaceName.includes('Sandpaper') ? '#92400e' : (surfaceName.includes('Ice') ? '#38bdf8' : '#64748b');
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, groundY);
+      ctx.lineTo(canvas.width, groundY);
+      ctx.stroke();
+
+      // Draw Crate
+      const crateW = 90;
+      const crateH = 70;
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(blockX, groundY - crateH, crateW, crateH);
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(blockX, groundY - crateH, crateW, crateH);
+
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText(`${mass} kg`, blockX + 28, groundY - crateH / 2);
+
+      // Force Vector Arrows
+      // Pull Arrow (Right)
+      if (pullForce > 0) {
+        ctx.strokeStyle = '#10b981';
+        ctx.fillStyle = '#10b981';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(blockX + crateW, groundY - crateH / 2);
+        ctx.lineTo(blockX + crateW + pullForce * 1.5, groundY - crateH / 2);
+        ctx.stroke();
+        ctx.fillText(`F = ${pullForce}N`, blockX + crateW + pullForce * 1.5 + 8, groundY - crateH / 2 + 4);
+      }
+
+      // Friction Arrow (Left)
+      if (actualFriction > 0) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.fillStyle = '#f43f5e';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(blockX, groundY - 10);
+        ctx.lineTo(blockX - actualFriction * 1.5, groundY - 10);
+        ctx.stroke();
+        ctx.fillText(`f = ${actualFriction.toFixed(0)}N`, blockX - actualFriction * 1.5 - 50, groundY - 14);
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('game_friction_force_c8', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

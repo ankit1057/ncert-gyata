@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Heat Convection & Conduction Lab · Class 7 · NCERT Gyata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/gamification.css">
+  <link rel="stylesheet" href="../assets/css/lab.css">
+  <style>
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    @media (max-width: 900px) {
+      .lab-layout { grid-template-columns: 1fr; }
+    }
+    .thermal-hud {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #fff;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <header class="top-nav">
+    <div class="brand-group">
+      <a href="../index.html" class="brand-logo">ज्ञ</a>
+      <div class="brand-title">
+        <a href="../index.html" class="brand-name">NCERT Gyata</a>
+        <span class="brand-tagline">Class 7 Science · Chapter 3 Lab</span>
+      </div>
+    </div>
+    <div class="player-stats-bar">
+      <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
+      <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
+      <a href="../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Hub</a>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="lesson-header">
+      <div class="lesson-breadcrumbs">Class 7 &gt; Science &gt; Chapter 03 &gt; Thermal Convection</div>
+      <h1 class="lesson-title">Heat Transfer: Conduction, Convection &amp; Radiation</h1>
+      <p style="color: var(--ink-secondary); font-size: 1.05rem;">
+        Heat always flows from a body at higher temperature to one at lower temperature! 
+        Watch how hot water at the bottom of a beaker becomes less dense and floats upward, setting up continuous 
+        <strong>convection loops</strong> that also drive planetary weather, sea breezes, and ocean currents.
+      </p>
+    </div>
+
+    <div class="lab-layout">
+      <!-- Canvas Box -->
+      <div class="sim-viewport-card" style="margin: 0;">
+        <div class="sim-header">
+          <div class="sim-title">
+            <span>🌡️ Particle Agitation &amp; Convection Loop</span>
+          </div>
+          <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent);">
+            Real-time Molecular Kinetic Energy
+          </div>
+        </div>
+        <div class="canvas-container" id="convection-container" style="height: 480px; position: relative;">
+          <canvas id="convection-canvas"></canvas>
+          <div class="thermal-hud">
+            <div>Burner State: <strong id="hud-flame" style="color: #f97316;">ON (High Heat)</strong></div>
+            <div>Bottom Water Temp: <span id="hud-bottom-t" style="color: #ef4444;">88°C</span></div>
+            <div>Top Surface Temp: <span id="hud-top-t" style="color: #38bdf8;">34°C</span></div>
+            <div>Mode: <span id="hud-mode" style="color: var(--emerald);">Beaker Convection Loop</span></div>
+          </div>
+        </div>
+        <div class="sim-legend">
+          <div class="legend-item"><div class="legend-color" style="background: #ef4444;"></div> Hot Rising Molecules (Low Density)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #38bdf8;"></div> Cold Sinking Molecules (High Density)</div>
+          <div class="legend-item"><div class="legend-color" style="background: #f59e0b;"></div> Bunsen Flame</div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="sim-viewport-card" style="margin: 0; padding: 1.25rem;">
+          <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;">🎛️ Thermal Controls</h3>
+
+          <div class="control-item" style="margin-bottom: 1.25rem;">
+            <div class="control-label">
+              <span>Burner Heat Intensity</span>
+              <span id="heat-val" style="color: var(--rose);">80%</span>
+            </div>
+            <input type="range" id="slider-heat" min="0" max="100" step="5" value="80">
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.25rem;">
+            <button class="btn btn-secondary active" id="btn-mode-beaker">🧪 Beaker Fluid Convection</button>
+            <button class="btn btn-secondary" id="btn-mode-seabreeze">🌊 Coastal Sea Breeze &amp; Land Breeze</button>
+          </div>
+
+          <button class="btn btn-emerald" id="btn-claim-xp" style="width: 100%; font-size: 0.9rem;">Claim +150 XP</button>
+        </div>
+
+        <div class="eli5-box" style="margin: 0; padding: 1.2rem;">
+          <div class="eli5-tag">SEA BREEZE EXPLAINED</div>
+          <p style="font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.5; margin: 0;">
+            During daytime, coastal land heats up much faster than seawater. Hot air over land rises up, creating low pressure. 
+            Cool, dense sea air rushes in to take its place — creating the refreshing <strong>Sea Breeze</strong>!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../assets/js/state.js"></script>
+  <script src="../assets/js/audio.js"></script>
+  <script>
+    const canvas = document.getElementById('convection-canvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('convection-container');
+
+    let heatLevel = 80;
+    let mode = 'beaker'; // 'beaker' | 'seabreeze'
+
+    function resize() {
+      canvas.width = container.clientWidth;
+      canvas.height = container.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Molecular Particles for Convection
+    const particles = [];
+    const NUM_PARTICLES = 120;
+    for (let i = 0; i < NUM_PARTICLES; i++) {
+      particles.push({
+        x: Math.random() * 260 + 100,
+        y: Math.random() * 260 + 100,
+        temp: Math.random() * 50 + 20
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+
+      if (mode === 'beaker') {
+        const beakerW = 280;
+        const beakerH = 300;
+        const bLeft = centerX - beakerW / 2;
+        const bTop = centerY - 100;
+
+        // Draw Beaker Glass
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(bLeft, bTop, beakerW, beakerH);
+
+        // Water fluid background
+        ctx.fillStyle = 'rgba(14, 165, 233, 0.12)';
+        ctx.fillRect(bLeft, bTop + 40, beakerW, beakerH - 40);
+
+        // Bunsen Burner at bottom
+        if (heatLevel > 0) {
+          ctx.fillStyle = '#f97316';
+          ctx.beginPath();
+          ctx.moveTo(centerX - 30, bTop + beakerH + 35);
+          ctx.lineTo(centerX + 30, bTop + beakerH + 35);
+          ctx.lineTo(centerX, bTop + beakerH + 5 - (heatLevel * 0.25));
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#facc15';
+          ctx.beginPath();
+          ctx.arc(centerX, bTop + beakerH + 25, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Update & Render Particles
+        particles.forEach(p => {
+          // Heat near bottom center
+          const distFromHeat = Math.hypot(p.x - centerX, p.y - (bTop + beakerH));
+          if (distFromHeat < 100) {
+            p.temp = Math.min(100, p.temp + heatLevel * 0.02);
+          } else {
+            p.temp = Math.max(25, p.temp - 0.2); // cools near edges and top
+          }
+
+          // Buoyancy: hot rises, cold sinks
+          const vy = (p.temp - 50) * -0.05 * (heatLevel / 50);
+          let vx = 0;
+          if (p.y < bTop + 90) {
+            // Push outwards at top surface
+            vx = p.x < centerX ? -1.2 : 1.2;
+          } else if (p.y > bTop + beakerH - 40) {
+            // Pull inward at bottom
+            vx = p.x < centerX ? 1.0 : -1.0;
+          }
+
+          p.x += vx;
+          p.y += vy;
+
+          // Boundary checks inside beaker
+          if (p.x < bLeft + 15) p.x = bLeft + 15;
+          if (p.x > bLeft + beakerW - 15) p.x = bLeft + beakerW - 15;
+          if (p.y < bTop + 50) p.y = bTop + 50;
+          if (p.y > bTop + beakerH - 10) p.y = bTop + beakerH - 10;
+
+          // Render particle: color by temperature (Blue -> Yellow -> Red)
+          const heatRatio = (p.temp - 25) / 75;
+          const r = Math.round(56 + heatRatio * 199);
+          const g = Math.round(189 - heatRatio * 100);
+          const b = Math.round(248 - heatRatio * 200);
+
+          ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4 + heatRatio * 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // HUD updates
+        document.getElementById('hud-bottom-t').textContent = Math.round(25 + heatLevel * 0.75) + '°C';
+        document.getElementById('hud-top-t').textContent = Math.round(22 + heatLevel * 0.18) + '°C';
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    document.getElementById('slider-heat').addEventListener('input', (e) => {
+      heatLevel = parseInt(e.target.value);
+      document.getElementById('heat-val').textContent = heatLevel + '%';
+      document.getElementById('hud-flame').textContent = heatLevel === 0 ? 'OFF' : `ON (${heatLevel}%)`;
+    });
+
+    document.getElementById('btn-claim-xp').addEventListener('click', () => {
+      window.GyataState.completeLab('lab_3d_heat_convection_c7', 150);
+      document.getElementById('btn-claim-xp').textContent = '✅ Claimed +150 XP';
+      document.getElementById('btn-claim-xp').disabled = true;
+    });
+
+    function syncStats() {
+      const s = window.GyataState.state;
+      document.getElementById('user-xp').textContent = s.xp;
+      document.getElementById('user-streak').textContent = s.streak;
+    }
+    window.addEventListener('gyata:state-changed', syncStats);
+    syncStats();
+  </script>
+</body>
+</html>

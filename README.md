@@ -1,7 +1,7 @@
 # NCERT Gyata · ज्ञान / ज्ञाता
 
 > **Overly Simplified. Intensely Visual. 3D Interactive. Zero Desktop Dependencies.**  
-> Complete interactive NCERT curriculum for **Class 9 & Class 10** running entirely in your browser.
+> Complete interactive NCERT curriculum from **Class 6 all the way to Class 10** running entirely in your browser.
 
 **🌐 Live Platform:** [https://ankit1057.github.io/ncert-gyata/](https://ankit1057.github.io/ncert-gyata/)  
 **📦 GitHub Repository:** [https://github.com/ankit1057/ncert-gyata](https://github.com/ankit1057/ncert-gyata)
@@ -10,7 +10,7 @@
 
 ## 🌟 Vision & The "Builder's Pedagogy"
 
-Most textbooks present science and mathematics as rigid dogma to be memorized for board exams. **NCERT Gyata** flips the script:
+Most textbooks present science and mathematics as rigid dogma to be memorized for exams. **NCERT Gyata** flips the script:
 
 1. **Explain Like I'm 5 (ELI5) Hooks:** Every chapter begins with an intuitive, playful real-world analogy.
 2. **"What Broke Without This?":** Explains the historical crisis before each theorem/law was discovered.
@@ -22,8 +22,12 @@ Most textbooks present science and mathematics as rigid dogma to be memorized fo
 
 ## 🧪 Featured 3D Labs & Interactive Games
 
-| Lab / Game | Subject & Grade | Core First-Principles Concept | Interactive Engine |
+| Lab / Game | Grade & Subject | Core First-Principles Concept | Interactive Engine |
 |---|---|---|---|
+| **[🌌 3D Solar System & Space Scales](https://ankit1057.github.io/ncert-gyata/labs/3d_earth_space_c6.html)** | Class 6 Science/Geo | 8 planetary orbits, axial tilt, seasons, solar scale comparison | Three.js WebGL |
+| **[🌡️ Heat Convection & Conduction](https://ankit1057.github.io/ncert-gyata/labs/3d_heat_convection_c7.html)** | Class 7 Science (Ch 3) | Kinetic molecular agitation, thermal density changes, Sea Breeze vs Land Breeze | HTML5 Kinetic Engine |
+| **[🔢 Integer Tug-of-War](https://ankit1057.github.io/ncert-gyata/labs/game_number_line_c6.html)** | Class 6 Math (Ch 6) | Negative integers, adding/subtracting signed numbers on number line | Interactive Canvas Game |
+| **[🛷 Friction & Surface Interlocking](https://ankit1057.github.io/ncert-gyata/labs/game_friction_force_c8.html)** | Class 8 Science (Ch 9) | Microscopic tooth interlocking, Static vs Kinetic friction threshold | 2D Physics Engine |
 | **[🪐 Solar Gravitation & Orbits](https://ankit1057.github.io/ncert-gyata/labs/3d_solar_gravitation.html)** | Class 9 Physics (Ch 9) | Universal Gravitation $F = G \frac{m_1 m_2}{r^2}$, orbital velocities, Keplerian ellipse | Three.js WebGL + Force Vector HUD |
 | **[⚛️ Bohr Atom & Quantum Leaps](https://ankit1057.github.io/ncert-gyata/labs/3d_bohr_atom.html)** | Class 9 Science (Ch 4) | Discrete $K, L, M$ shells ($2n^2$), Rutherford $\alpha$-particle scattering, photon emission $h\nu$ | Three.js WebGL + Particle Emitter |
 | **[🌈 Glass Prism & VIBGYOR Dispersion](https://ankit1057.github.io/ncert-gyata/labs/3d_light_prism.html)** | Class 10 Physics (Ch 10) | Snell's Law $n_1 \sin i = n_2 \sin r$, Cauchy dispersion, wavelength vs deviation angle | Three.js WebGL + Ray Optics |
@@ -36,7 +40,22 @@ Most textbooks present science and mathematics as rigid dogma to be memorized fo
 
 ---
 
-## 📚 Curriculum Breakdown
+## 📚 Complete Curriculum Coverage (Classes 6–10)
+
+### 🎒 Class 6
+- **Mathematics:** Knowing Our Numbers, Whole Numbers & Zero, Playing with Numbers (HCF/LCM/Primes), Basic Geometrical Ideas, Integers & Negative Numbers, Fractions, Decimals, Algebra.
+- **Science:** Components of Food, Separation of Substances, Motion & Distances, Light Shadows & Reflections, Electricity & Circuits, Fun with Magnets.
+- **Social Science:** The Earth in the Solar System, In the Earliest Cities (Harappa & Mohenjodaro).
+
+### 🎒 Class 7
+- **Mathematics:** Integers (Multiplication/Division Rules), Simple Equations, Triangles & Pythagoras Property, Comparing Quantities & Simple Interest, Perimeter & Area, Exponents and Powers.
+- **Science:** Nutrition in Plants (Photosynthesis & Stomata), Heat (Conduction, Convection & Radiation), Physical & Chemical Changes, Motion and Time (Simple Pendulums), Light & Spherical Mirrors.
+- **Social Science:** The Delhi Sultans, Inside Our Earth (Crust, Mantle, Core & Rock Cycle).
+
+### 🎒 Class 8
+- **Mathematics:** Rational Numbers (Properties & Inverses), Linear Equations in One Variable, Squares & Square Roots, Comparing Quantities (Discounts, GST, Compound Interest), Algebraic Expressions & Identities, Direct and Inverse Proportions.
+- **Science:** Microorganisms (Friend and Foe), Combustion & Flame, Force and Pressure, Friction & Surface Interlocking, Sound & Vocal Vibrations, Chemical Effects of Electric Current (Electroplating).
+- **Social Science:** When People Rebel (1857 Revolt), The Indian Constitution & Key Features.
 
 ### 📘 Class 9
 - **Mathematics:** Number Systems, Polynomials, Coordinate Geometry, Linear Equations in Two Variables, Euclid's Geometry, Lines & Angles, Triangles, Quadrilaterals, Circles, Heron's Formula, Surface Areas & Volumes, Statistics.

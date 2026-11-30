@@ -19,7 +19,7 @@
       <div class="brand-logo">ज्ञ</div>
       <div class="brand-title">
         <a href="index.html" class="brand-name">NCERT Gyata</a>
-        <span class="brand-tagline">Gamified NCERT Classes 9 &amp; 10</span>
+        <span class="brand-tagline">Gamified NCERT Classes 6–10</span>
       </div>
     </div>
 
@@ -57,7 +57,7 @@
         Gamifying NCERT From <span class="gradient-text">First Principles.</span>
       </h1>
       <p class="hero-subtitle">
-        Every formula, concept, and theorem across <strong>Classes 9 &amp; 10</strong> translated into playful mental models, 
+        Every formula, concept, and theorem across <strong>Classes 6 through 10</strong> translated into playful mental models, 
         interactive 3D physics engines, and in-browser Python sandboxes (via Pyodide WebAssembly). 
         Zero desktop dependencies. Learn, build, and conquer your exams!
       </p>
@@ -102,6 +102,86 @@
       </div>
 
       <div class="curriculum-grid">
+        <!-- 3D Earth Space C6 -->
+        <div class="chapter-card">
+          <div class="card-top">
+            <span class="grade-badge">Class 6 Science/Geo</span>
+            <span class="chapter-badge">3D Lab</span>
+          </div>
+          <h3 class="card-title">🌌 3D Solar System &amp; Planetary Scales</h3>
+          <p class="card-summary">
+            Inspect all 8 planets in 3D orbit around the Sun, Saturn's rings, orbital distances, and how axial tilt generates our 4 seasons.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag tag-3d">Three.js 3D</span>
+            <span class="card-tag tag-pyodide">Astronomy</span>
+          </div>
+          <div class="card-footer">
+            <span class="xp-value">⭐ +150 XP</span>
+            <a href="labs/3d_earth_space_c6.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
+          </div>
+        </div>
+
+        <!-- 3D Heat Convection C7 -->
+        <div class="chapter-card">
+          <div class="card-top">
+            <span class="grade-badge">Class 7 Science</span>
+            <span class="chapter-badge">Thermal Lab</span>
+          </div>
+          <h3 class="card-title">🌡️ 3D Heat Convection &amp; Conduction</h3>
+          <p class="card-summary">
+            Watch boiling water molecules expand, lose density, and rise up in convection loops. Interactive coastal Sea Breeze vs Land Breeze simulator!
+          </p>
+          <div class="card-tags">
+            <span class="card-tag tag-3d">Kinetic Engine</span>
+            <span class="card-tag tag-game">Heat</span>
+          </div>
+          <div class="card-footer">
+            <span class="xp-value">⭐ +150 XP</span>
+            <a href="labs/3d_heat_convection_c7.html" class="btn btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Launch Lab →</a>
+          </div>
+        </div>
+
+        <!-- Number Line C6 Game -->
+        <div class="chapter-card">
+          <div class="card-top">
+            <span class="grade-badge">Class 6 Math</span>
+            <span class="chapter-badge">Mini-Game</span>
+          </div>
+          <h3 class="card-title">🔢 Integer Number Line Tug-of-War</h3>
+          <p class="card-summary">
+            Adding negatives moves you LEFT; subtracting negatives reverses you RIGHT! Tug-of-war puzzle game on an interactive number line.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag tag-game">Mini-Game</span>
+            <span class="card-tag tag-pyodide">Integers</span>
+          </div>
+          <div class="card-footer">
+            <span class="xp-value">⭐ +150 XP</span>
+            <a href="labs/game_number_line_c6.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
+          </div>
+        </div>
+
+        <!-- Friction C8 Game -->
+        <div class="chapter-card">
+          <div class="card-top">
+            <span class="grade-badge">Class 8 Science</span>
+            <span class="chapter-badge">Physics Lab</span>
+          </div>
+          <h3 class="card-title">🛷 Friction &amp; Surface Interlocking</h3>
+          <p class="card-summary">
+            Pull crates across ice, wood, and sandpaper. Microscopic zoom reveals jagged interlocking teeth. Static vs sliding friction dynamics.
+          </p>
+          <div class="card-tags">
+            <span class="card-tag tag-game">Physics Sim</span>
+            <span class="card-tag">Friction</span>
+          </div>
+          <div class="card-footer">
+            <span class="xp-value">⭐ +150 XP</span>
+            <a href="labs/game_friction_force_c8.html" class="btn btn-emerald" style="padding: 0.35rem 0.85rem; font-size: 0.82rem;">Play Game →</a>
+          </div>
+        </div>
+
         <!-- 3D Orbit -->
         <div class="chapter-card">
           <div class="card-top">
@@ -307,6 +387,9 @@
           <!-- Grade Pills -->
           <div class="filter-pills" id="grade-pills">
             <button class="filter-pill active" data-grade="all">All Grades</button>
+            <button class="filter-pill" data-grade="class6">Class 6</button>
+            <button class="filter-pill" data-grade="class7">Class 7</button>
+            <button class="filter-pill" data-grade="class8">Class 8</button>
             <button class="filter-pill" data-grade="class9">Class 9</button>
             <button class="filter-pill" data-grade="class10">Class 10</button>
           </div>
