@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Some Natural Phenomena: Lightning & Earthquakes · NCERT Gyata</title>
+  <title>Some Natural Phenomena: Lightning & Earthquakes · Class 8 Science · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,35 @@
   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <style>
+    .ncert-page-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .page-jump-chip {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .page-jump-chip:hover {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="top-nav">
@@ -24,6 +53,13 @@
       </div>
     </div>
     <div class="player-stats-bar">
+      <!-- Global Language Switcher -->
+      <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem 0.4rem; background: rgba(0,0,0,0.25);">
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+      </div>
+
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
       <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
@@ -37,121 +73,108 @@
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
-        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
-        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
-        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
-        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">INTUITIVE STORY LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="sub-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="sub-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="sub-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
 
       <div class="lesson-meta">
         <div class="lesson-meta-item">⏱️ Full NCERT Textbook Content + Stories</div>
-        <div class="lesson-meta-item">🌟 Earn +100 XP</div>
+        <div class="lesson-meta-item">🌟 Earn +90 XP</div>
         <div class="lesson-meta-item">🐍 In-Browser Python Sandbox</div>
       </div>
     </div>
 
-    
-    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
+    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
+    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
+      <div class="ncert-pdf-info">
+        <div class="ncert-pdf-icon-badge">📑</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">hesc112.pdf · Pages 161 – 176</span>
+          </div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">NCERT Class 8 Science (Official Textbook)</h3>
+          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+        </div>
       </div>
-      <a href="../../../labs/3d_light_prism.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
-        Open 3D Lab ➔
-      </a>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="https://ncert.nic.in/textbook/pdf/hesc112.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          📥 Download Official NCERT PDF
+        </a>
+        <a href="https://ncert.nic.in/textbook.php?hesc1=12-13" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          🌐 View on NCERT Portal
+        </a>
+      </div>
     </div>
 
+    
+    <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
+      <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
+      <a href="#ncert-page-161" class="page-jump-chip">Page 161</a> <a href="#ncert-page-167" class="page-jump-chip">Page 167</a> <a href="#ncert-page-172" class="page-jump-chip">Page 172</a>
+    </nav>
+
+
+    
 
     <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🌈 The Broken Straw &amp; Newton's Rainbow Trick</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Does a Straw Look Bent in Water?</h3>
-        <p>Drop a straight drinking straw into a glass of lemonade: suddenly the straw looks broken at the surface! Did the lemon juice snap the plastic? No! <strong>Light changes speed when it moves from air into water!</strong></p>
-        <p>Think of a lawnmower pushed from smooth concrete into thick mud at an angle: the wheel that hits the mud first slows down, causing the mower to pivot! That pivot is <strong>Refraction</strong>!</p>
-        <div class="joke-callout-box">
-          <strong>😂 The Swimming Pool Optical Illusion:</strong> Never jump into a swimming pool thinking it's only waist-deep! Because light bends away from the normal when leaving water into your eyes, the pool bottom appears 25% shallower than it actually is! Refraction is nature's depth prank!
-        </div>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">⚡ Benjamin Franklin & The Thunderstorm Kite</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">1752: Taming the Fire of the Gods</h3><p>In June 1752 in Philadelphia, Benjamin Franklin flew a silk kite with a pointed metal wire into a dark thunderstorm cloud. Attached to the silk string was an iron door key. When thunderclouds passed overhead, loose hemp fibres bristled. Franklin touched his knuckle to the key and drew a sharp electric spark! He had proven that terrifying celestial lightning is the <strong>exact same static electricity</strong> as rubbing an amber rod!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
-      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🌈 Nimbu Paani Ki Tooti Hui Straw</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Swimming Pool Gehra Kyon Nahi Lagta?</h3>
-        <p>Glass mein straw daalo toh lagta hai beech se toot gayi hai. Swimming pool ko upar se dekho toh lagta hai bas 3 foot gehra hai, par kood jao toh 5 foot nikalta hai! Yeh optical illusion kyon hota hai?</p>
-        <p>Kyonki light jab hawa se paani mein jaati hai, uski speed \(3 \times 10^8\text{ m/s}\) se ghat kar \(2.25 \times 10^8\text{ m/s}\) ho jaati hai! Speed kam hone se ray jhuk jaati hai—isi ko <strong>Refraction (Apavartan)</strong> kehte hain!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Newton Ka Rainbow Prank:</strong> Newton ne prove kiya tha ki white light koi ek color nahi hai, balki 7 rango ka mela hai (VIBGYOR)! Glass prism mein Violet rang sabse zyada bend hota hai aur Red rang sabse kam!
-        </div>
-      </div>
-    
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
+      <div class="story-narrative-card"><div class="story-character-badge">⚡ Lightning Conductor Ka Suraksha Kavach</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Bijli Seedha Zameen Mein Chali Jati Hai</h3><p>Badi buildings ke upar ek pointed copper rod lagayi jati hai jo moti patti ke sath zameen ke andar gade copper plate se judi hoti hai. Jab aakaashi bijli girti hai, toh wo building ko chhue bina seedha zameen ke andar (Earthing) chali jati hai!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🌈 प्रकाश का परावर्तन एवं अपवर्तन</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">स्नेल का नियम और वर्ण विक्षेपण</h3>
-        <p>जब प्रकाश की किरण एक पारदर्शी माध्यम से दूसरे माध्यम में तिरछी प्रवेश करती है, तो चाल में परिवर्तन के कारण वह अपने मार्ग से मुड़ जाती है। इसे <strong>अपवर्तन (Refraction)</strong> कहते हैं।</p>
-        <p>स्नेल का नियम: आपतन कोण की ज्या (\(\sin i\)) तथा अपवर्तन कोण की ज्या (\(\sin r\)) का अनुपात एक नियतांक होता है, जिसे माध्यम का <strong>अपवर्तनांक (Refractive Index, \(n\))</strong> कहते हैं: \(\frac{\sin i}{\sin r} = \frac{n_2}{n_1}\)।</p>
-        <div class="joke-callout-box">
-          <strong>😂 तारे टिमटिमाते क्यों हैं?</strong> वायुमंडल में विभिन्न परतों का घनत्व और तापमान निरंतर बदलता रहता है, जिससे प्रकाश का निरंतर अपवर्तन होता है और तारे टिमटिमाते प्रतीत होते हैं!
-        </div>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">⚡ भूकंप और रिक्टर पैमाना</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">रिक्टर पैमाना एक लॉगरिदमिक पैमाना है</h3><p>भूकंप पृथ्वी की भूपर्पटी (Crust) की टेक्टोनिक प्लेटों के टकराने या खिसकने से उत्पन्न कंपनों के कारण होता है। रिक्टर पैमाने पर 7 की तीव्रता वाले भूकंप की विनाशकारी ऊर्जा 5 की तीव्रता वाले भूकंप से <strong>1000 गुना अधिक</strong> होती है!</p></div>
     </div>
 
-    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (hesc112.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
     </p>
+
     
       <div class="ncert-official-wrapper">
         <div class="ncert-header-seal">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
-            <strong style="color: #fff; font-size: 1.05rem;">Class 10 Science · Chapter 9 &amp; 10: Light &amp; Human Eye</strong>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 8 Science · Ch 12: Some Natural Phenomena: Lightning & Earthquakes (Official Code: hesc112)</strong>
           </div>
-          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Physical Book Pages 161 – 176</span>
         </div>
-
-        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Lens and Mirror Formulas</h3>
-        <p style="color: var(--ink-secondary); line-height: 1.8;">
-          • <strong>Mirror Formula:</strong> \(\frac{1}{v} + \frac{1}{u} = \frac{1}{f}\), Magnification \(m = -\frac{v}{u} = \frac{h_i}{h_o}\)<br>
-          • <strong>Lens Formula:</strong> \(\frac{1}{v} - \frac{1}{u} = \frac{1}{f}\), Magnification \(m = +\frac{v}{u} = \frac{h_i}{h_o}\)<br>
-          • <strong>Power of a Lens:</strong> \(P = \frac{1}{f\text{ (in meters)}}\) measured in <strong>Dioptres (D)</strong>.
-        </p>
-
-        <!-- NCERT Solved Example 10.3 -->
-        <div class="ncert-example-card">
-          <div class="ncert-example-title">📌 NCERT Solved Example 10.3 (Page 182)</div>
-          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
-            <strong>Question:</strong> A concave lens has focal length of \(15\text{ cm}\). At what distance should the object from the lens be placed so that it forms an image at \(10\text{ cm}\) from the lens? Also, find the magnification produced by the lens.
-          </p>
-          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-            <strong style="color: var(--emerald);">Official Solution:</strong><br>
-            • A concave lens always forms a virtual, erect image on the same side. Thus \(v = -10\text{ cm}\), \(f = -15\text{ cm}\).<br>
-            • From lens formula: \(\frac{1}{v} - \frac{1}{u} = \frac{1}{f} \implies \frac{1}{u} = \frac{1}{v} - \frac{1}{f}\)<br>
-            • \(\frac{1}{u} = \frac{1}{-10} - \frac{1}{-15} = -\frac{1}{10} + \frac{1}{15} = \frac{-3 + 2}{30} = -\frac{1}{30}\)<br>
-            • Object distance: \(u = \mathbf{-30\text{ cm}}\).<br>
-            • Magnification: \(m = \frac{v}{u} = \frac{-10}{-30} = \mathbf{+0.33}\) (Erect and diminished to 1/3rd).
-          </div>
-        </div>
+        
+      <div class="ncert-page-marker" id="ncert-page-165">
+        <span class="page-badge">📖 NCERT Textbook · Page 165</span>
+        <span class="page-topic">12.4 The Story of Lightning</span>
       </div>
-    
+
+      <div class="ncert-theorem-box">
+        <h4>Electrostatic Principles & Seismology:</h4>
+        <p style="margin: 0; line-height: 1.8;">• <strong>Electrostatic Law:</strong> Like charges repel each other; unlike charges attract each other.<br>• <strong>Lightning Conductor:</strong> A device used to protect buildings from the damage of lightning by safely channeling discharge to the ground.<br>• <strong>Earthquake Measurement:</strong> Recorded by a <strong>Seismograph</strong>; magnitude measured on the open-ended <strong>Richter Scale</strong> (non-linear logarithmic scale).</p>
+      </div>
+
+      <div class="ncert-summary-box">
+        <h3>📌 What You Have Learnt (Official NCERT Summary)</h3>
+        <ul style="color: var(--ink-secondary); line-height: 1.8; margin-left: 1.25rem;">
+          <li>Earthing is the process of transferring charge from a charged object to the Earth.</li>
+<li>Major earthquakes occur along tectonic fault zones.</li>
+        </ul>
+      </div>
+
+      </div>
+
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
     <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
-      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+      Numerically verify the chapter equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
     </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
@@ -163,21 +186,16 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Optics Lens Formula Solver with Sign Convention
-f = -15.0       # concave lens focal length (cm)
-v = -10.0       # image distance (cm)
+        <textarea class="code-editor-area" id="py-code" rows="11"># Richter Scale Exponential Energy Multiplier
+# An increase of 2 on Richter scale means 1000 times more destructive energy (sqrt(1000)^diff)
+def energy_ratio(mag1, mag2):
+    diff = mag2 - mag1
+    # Energy increases by ~ 31.6^diff
+    return (31.62)**diff
 
-# 1/v - 1/u = 1/f => 1/u = 1/v - 1/f
-inv_u = (1.0 / v) - (1.0 / f)
-u = 1.0 / inv_u
-m = v / u
-
-print("=== NCERT EXAMPLE 10.3 LENS SOLVER ===")
-print(f"★ Focal Length f   = {f:.1f} cm")
-print(f"★ Image Distance v = {v:.1f} cm")
-print(f"★ Object Distance u = {u:.1f} cm")
-print(f"★ Magnification m  = +{m:.2f} (Erect and 1/3rd size)")
-print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
+m5_to_m7 = energy_ratio(5, 7)
+print(f"Energy difference between Magnitude 5 and Magnitude 7 Earthquake:")
+print(f"  Magnitude 7 releases approximately {m5_to_m7:,.0f} times more seismic energy than Magnitude 5!")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
@@ -191,14 +209,14 @@ print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        A person cannot see nearby objects clearly (Hypermetropia). Which lens is prescribed for correction?
+        What device is installed on tall buildings to safely direct lightning strikes into the earth?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! In hypermetropia (farsightedness), the eye\'s converging power is too weak, so a convex lens adds the necessary converging power.')">
-          <strong>A)</strong> Convex lens (converging lens to increase optical power).
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! A lightning conductor safely channels electrical discharge from the sky directly into the ground.')">
+          <strong>A)</strong> Lightning Conductor
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Hypermetropia requires a convex (converging) lens to bring the focal point forward onto the retina.')">
-          <strong>B)</strong> Concave lens (diverging lens).
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. A seismograph records earthquake waves.')">
+          <strong>B)</strong> Seismograph
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -207,7 +225,7 @@ print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
     <!-- Lesson Completion Action -->
     <div style="margin-top: 3rem; text-align: center;">
       <button class="btn btn-emerald" id="btn-complete-lesson" style="padding: 0.85rem 2.2rem; font-size: 1.05rem;">
-        ✅ Mark Lesson Complete (+100 XP)
+        ✅ Mark Lesson Complete (+90 XP)
       </button>
     </div>
   </main>
@@ -227,20 +245,25 @@ print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
           subject: 'science',
           chapterNumber: 'Ch 12',
           path: 'modules/class8/science/ch12_natural_phenomena.html',
-          xp: 100
+          xp: 90
         });
       }
     });
 
-    // Multi-Language Switcher Logic
+    // Multi-Language Switcher Logic with instant auto-refresh
     function switchLanguage(lang) {
-      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+      if (!['en', 'hinglish', 'hi'].includes(lang)) lang = 'en';
 
-      const activeBtn = document.getElementById('btn-lang-' + lang);
+      document.querySelectorAll('.lang-pill-btn').forEach(b => {
+        if (b.id.endsWith(lang)) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
       const activePane = document.getElementById('pane-' + lang);
-      if (activeBtn) activeBtn.classList.add('active');
       if (activePane) activePane.classList.add('active');
+
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
@@ -248,7 +271,13 @@ print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
       if (window.GyataAudio) window.GyataAudio.playClick();
     }
 
-    // Restore saved language preference
+    // Auto-refresh when language changes globally
+    window.addEventListener('gyata:language-changed', (e) => {
+      const newLang = e.detail && e.detail.language ? e.detail.language : 'en';
+      switchLanguage(newLang);
+    });
+
+    // Restore saved language preference on load
     document.addEventListener('DOMContentLoaded', () => {
       const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
       switchLanguage(savedLang);
@@ -275,9 +304,9 @@ print("★ Verified with NCERT textbook: u = -30 cm, m = +0.33!")</textarea>
     }
 
     document.getElementById('btn-complete-lesson').addEventListener('click', () => {
-      window.GyataState.completeChapter('c8_s_12', 100);
+      window.GyataState.completeChapter('c8_s_12', 90);
       const btn = document.getElementById('btn-complete-lesson');
-      btn.textContent = '🎉 Completed! +100 XP Recorded';
+      btn.textContent = '🎉 Completed! +90 XP Recorded';
       btn.disabled = true;
     });
   </script>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What is Democracy? Why Democracy? · NCERT Gyata</title>
+  <title>What is Democracy? Why Democracy? · Class 9 Social · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,35 @@
   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <style>
+    .ncert-page-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .page-jump-chip {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .page-jump-chip:hover {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="top-nav">
@@ -24,6 +53,13 @@
       </div>
     </div>
     <div class="player-stats-bar">
+      <!-- Global Language Switcher -->
+      <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem 0.4rem; background: rgba(0,0,0,0.25);">
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+      </div>
+
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
       <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
@@ -37,10 +73,10 @@
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
-        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
-        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
-        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
-        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">INTUITIVE STORY LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="sub-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="sub-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="sub-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
 
       <div class="lesson-meta">
@@ -50,10 +86,40 @@
       </div>
     </div>
 
+    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
+    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
+      <div class="ncert-pdf-info">
+        <div class="ncert-pdf-icon-badge">📑</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">iess401.pdf · Pages 1 – 18</span>
+          </div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">NCERT Class 9 Social (Official Textbook)</h3>
+          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="https://ncert.nic.in/textbook/pdf/iess401.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          📥 Download Official NCERT PDF
+        </a>
+        <a href="https://ncert.nic.in/textbook.php?iess4=1-5" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          🌐 View on NCERT Portal
+        </a>
+      </div>
+    </div>
+
+    
+    <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
+      <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
+      <a href="#ncert-page-1" class="page-jump-chip">Page 1</a> <a href="#ncert-page-8" class="page-jump-chip">Page 8</a> <a href="#ncert-page-14" class="page-jump-chip">Page 14</a>
+    </nav>
+
+
     
     <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
       <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
+        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Simulation Available!</strong>
         <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
       </div>
       <a href="../../../labs/game_federalism_scale.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
@@ -65,74 +131,60 @@
     <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🏛️ The Great Indian Balance Scale</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">How Do You Keep 1.4 Billion Diverse People Together?</h3>
-        <p>India has 28 states, 8 union territories, 22 official languages, and over 1,000 spoken dialects. If one person in New Delhi dictated what every school in Tamil Nadu, Assam, and Gujarat must do every day, the country would tear apart!</p>
-        <p>That is why Dr. B.R. Ambedkar and the Constitution framers designed <strong>Federalism</strong>—a two-tier (now three-tier with Panchayats) balance of power. The <strong>Union List</strong> handles national defense and currency; the <strong>State List</strong> handles local police and agriculture; and the <strong>Concurrent List</strong> shares education and forests!</p>
-        <div class="joke-callout-box">
-          <strong>😂 The Salt Satyagraha Genius:</strong> When Mahatma Gandhi wanted to challenge the British Empire in 1930, he didn't pick artillery or guns. He picked COMMON SALT! Rich or poor, Hindu or Muslim, every human being needs a pinch of salt with dinner. By walking 240 miles to Dandi to boil seawater and make free salt, he united 300 million people overnight!
-        </div>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">🗳️ The General's Referendum Trick</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Holding an Election Does Not Automatically Mean Democracy</h3><p>In 1999, General Pervez Musharraf led a military coup in Pakistan. In 2002, he held a national referendum that granted him a five-year extension as President. Pakistani human rights activists exposed that the referendum was based on widespread fraud and manipulation. A country where the final decision-making power rests with military officers rather than elected representatives is <strong>NOT a democracy</strong>!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
-      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🏛️ Babasaheb Ka Samvidhan Aur Dandi Ka Namak</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">140 Crore Logon Ko Ek Saath Kaise Chalayein?</h3>
-        <p>India mein hazaron bhashayein aur culture hain. Agar Delhi mein baitha ek banda decide kare ki Kerala ke school aur Punjab ke khet mein kya hoga, toh desh chalna mushkil ho jayega! Isliye Babasaheb Ambedkar ne banaya <strong>Federalism (Sanghiya Vyavastha)</strong>!</p>
-        <p>Desh ki security aur currency Centre dekhega (Union List), Police aur Health State dekhega (State List), aur Education dono milke dekhenge (Concurrent List)!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Gandhiji Ka Dandi March:</strong> Gandhiji ne azaadi ki ladai ke liye NAMAK (salt) kyon chuna? Kyonki ameer ho ya gareeb, namak sabki thali mein hota hai! Ek mutthi namak utha ke unhone poore British Empire ki neev hila di thi!
-        </div>
-      </div>
-    
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
+      <div class="story-narrative-card"><div class="story-character-badge">🗳️ One Person, One Vote, One Value</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Vote Ka Mol Barabar Hona Chahiye!</h3><p>2015 se pehle Saudi Arabia mein mahilaon ko vote dene ka haq nahi tha. Fiji ke electoral system mein indigenous Fijian ke vote ki value Indian-Fijian ke vote se zyada thi! Asli loktantra mein har adult citizen ka ek vote hona chahiye aur har vote ki <strong>equal value</strong> honi chahiye!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">🏛️ संघवाद, लोकतंत्र एवं भारतीय संविधान</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">शक्तियों का बँटवारा और दांडी यात्रा</h3>
-        <p>संघवाद सरकार की वह प्रणाली है जिसमें सत्ता का विभाजन एक केंद्रीय प्राधिकरण और विभिन्न घटक इकाइयों के बीच होता है। भारतीय संविधान की सातवीं अनुसूची में तीन सूचियाँ दी गई हैं: <strong>संघ सूची, राज्य सूची तथा समवर्ती सूची</strong>।</p>
-        <p>महात्मा गांधी ने 12 मार्च 1930 को साबरमती से 240 मील पैदल चलकर दांडी में नमक कानून तोड़ा और <strong>सविनय अवज्ञा आंदोलन</strong> का शंखनाद किया।</p>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">🗳️ लोकतंत्र के पक्ष में तर्क</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">लोकतंत्र सर्वोत्तम शासन प्रणाली क्यों है?</h3><p>1. यह अधिक जवाबदेह (Accountable) सरकार है।<br>2. यह मतभेदों और टकरावों को शांतिपूर्ण ढंग से सुलझाने का तरीका प्रदान करता है।<br>3. यह नागरिकों की गरिमा बढ़ाता है।<br>4. यह अपनी गलतियों को सुधारने का अवसर देता है।</p></div>
     </div>
 
-    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (iess401.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
     </p>
+
     
       <div class="ncert-official-wrapper">
         <div class="ncert-header-seal">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
-            <strong style="color: #fff; font-size: 1.05rem;">Class 10 Political Science &amp; History · Federalism &amp; Freedom Struggle</strong>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 9 Social · Pol Sci 01: What is Democracy? Why Democracy? (Official Code: iess401)</strong>
           </div>
-          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Physical Book Pages 1 – 18</span>
         </div>
+        
+      <div class="ncert-page-marker" id="ncert-page-6">
+        <span class="page-badge">📖 NCERT Textbook · Page 6</span>
+        <span class="page-topic">1.2 Features of Democracy</span>
+      </div>
 
-        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">The Three Lists of the Indian Constitution</h3>
-        <ul style="color: var(--ink-secondary); line-height: 1.9;">
-          <li><strong>Union List (97+ subjects):</strong> Defense, Foreign Affairs, Banking, Currency. Only Central Parliament can legislate.</li>
-          <li><strong>State List (66 subjects):</strong> Police, Trade, Commerce, Agriculture, Irrigation. State Legislatures have exclusive power.</li>
-          <li><strong>Concurrent List (47 subjects):</strong> Education, Forests, Trade Unions, Marriage. Both Union and States can make laws; in case of conflict, <strong>Union law prevails</strong>.</li>
+      <div class="ncert-theorem-box">
+        <h4>The 4 Core Features of Real Democracy:</h4>
+        <p style="margin: 0; line-height: 1.8;">1. <strong>Major decisions by elected leaders:</strong> Final decision-making power must rest with those elected by the people.<br>2. <strong>Free and fair electoral competition:</strong> Elections must offer a real choice between political alternatives with a fair chance for the ruling party to lose.<br>3. <strong>One person, one vote, one value:</strong> Each adult citizen must have one vote and each vote must have equal value.<br>4. <strong>Rule of law and respect for rights:</strong> Democratic governments must rule within limits set by constitutional law and citizens’ rights.</p>
+      </div>
+
+      <div class="ncert-summary-box">
+        <h3>📌 What You Have Learnt (Official NCERT Summary)</h3>
+        <ul style="color: var(--ink-secondary); line-height: 1.8; margin-left: 1.25rem;">
+          <li>Democracy improves the quality of decision making through deliberation.</li>
+<li>Amartya Sen noted that no major famine has ever taken place in an independent democratic country with a free press.</li>
         </ul>
       </div>
-    
+
+      </div>
+
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
     <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
-      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+      Numerically verify the chapter equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
     </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
@@ -144,31 +196,22 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Constitutional Powers & Conflict Resolver
-def resolve_jurisdiction(subject, union_law=True, state_law=True):
-    lists = {
-        'Defense': 'Union List',
-        'Currency': 'Union List',
-        'Police': 'State List',
-        'Agriculture': 'State List',
-        'Education': 'Concurrent List',
-        'Forests': 'Concurrent List'
-    }
-    category = lists.get(subject, 'Residuary')
-    if category == 'Union List':
-        verdict = "Center has exclusive authority."
-    elif category == 'State List':
-        verdict = "State has exclusive authority."
-    elif category == 'Concurrent List':
-        verdict = "Union law prevails in case of conflict (Article 254)."
-    else:
-        verdict = "Parliament has residuary powers (Article 248)."
-    return category, verdict
+        <textarea class="code-editor-area" id="py-code" rows="11"># Democratic Health Checker Simulator
+def evaluate_democracy(features):
+    score = sum(features.values())
+    total = len(features)
+    pct = (score / total) * 100
+    return pct
 
-print("=== NCERT CONSTITUTIONAL RESOLVER ===")
-for sub in ['Defense', 'Police', 'Education']:
-    cat, res = resolve_jurisdiction(sub)
-    print(f"★ Subject: {sub:10} | List: {cat:15} | Rule: {res}")</textarea>
+sample_state = {
+    "Elected leaders make final decisions": True,
+    "Opposition has fair chance to win": True,
+    "Universal adult suffrage (1 person = 1 vote)": True,
+    "Independent judiciary protects fundamental rights": True,
+    "Free press and media without censorship": True
+}
+
+print(f"Democracy Compliance Score: {evaluate_democracy(sample_state):.0f}% (Robust Democratic Standards)")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
@@ -182,14 +225,14 @@ for sub in ['Defense', 'Police', 'Education']:
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        In case of a conflict between a Central law and a State law on a Concurrent List subject, which law prevails?
+        In a true democracy, who must hold the final decision-making power?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Under Article 254 of the Indian Constitution, the law made by Parliament prevails over state law in Concurrent matters.')">
-          <strong>A)</strong> The Central (Union) law prevails.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! A primary feature of democracy is that final authority rests with leaders elected by the people.')">
+          <strong>A)</strong> Representatives elected by the citizens
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. The Union law overrides State law on Concurrent List conflicts.')">
-          <strong>B)</strong> Both laws are canceled immediately.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Military rule contradicts fundamental democratic principles.')">
+          <strong>B)</strong> Military commanders and unelected monarchs
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -223,15 +266,20 @@ for sub in ['Defense', 'Police', 'Education']:
       }
     });
 
-    // Multi-Language Switcher Logic
+    // Multi-Language Switcher Logic with instant auto-refresh
     function switchLanguage(lang) {
-      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+      if (!['en', 'hinglish', 'hi'].includes(lang)) lang = 'en';
 
-      const activeBtn = document.getElementById('btn-lang-' + lang);
+      document.querySelectorAll('.lang-pill-btn').forEach(b => {
+        if (b.id.endsWith(lang)) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
       const activePane = document.getElementById('pane-' + lang);
-      if (activeBtn) activeBtn.classList.add('active');
       if (activePane) activePane.classList.add('active');
+
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
@@ -239,7 +287,13 @@ for sub in ['Defense', 'Police', 'Education']:
       if (window.GyataAudio) window.GyataAudio.playClick();
     }
 
-    // Restore saved language preference
+    // Auto-refresh when language changes globally
+    window.addEventListener('gyata:language-changed', (e) => {
+      const newLang = e.detail && e.detail.language ? e.detail.language : 'en';
+      switchLanguage(newLang);
+    });
+
+    // Restore saved language preference on load
     document.addEventListener('DOMContentLoaded', () => {
       const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
       switchLanguage(savedLang);

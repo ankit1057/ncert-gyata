@@ -773,10 +773,10 @@ add_ch('c10_ss_08', 'class10', 'Class 10', 'social', 'Economics 03', 'Money and 
        'Money as medium of exchange, modern forms of money, loan activities of banks, two different credit situations, terms of credit, formal vs informal credit, SHGs for the poor, and MNC globalisation.',
        'ch03_money_credit_globalisation.html', ['Banking & Credit', 'RBI Supervision', 'Pyodide'], 110)
 
-print(f"Total NCERT Standard Curriculum Chapters: {len(CURRICULUM)}")
-
-# Write to assets/js/curriculum_data.js
-js_content = f"""/**
+# Write to assets/js/curriculum_data.js only when executed directly
+if __name__ == '__main__':
+    curriculum_js_path = os.path.join(BASE_DIR, 'assets/js/curriculum_data.js')
+    js_content = f"""/**
  * NCERT Gyata - Master Curriculum Dataset (Classes 6 to 10)
  * 100% Comprehensive Coverage of Standard NCERT Textbooks (171 Chapters Total)
  * Generated automatically for high educational accuracy and zero desktop dependencies.
@@ -799,11 +799,9 @@ window.GYATA_CURRICULUM = {{
   chapters: {json.dumps(CURRICULUM, indent=4)}
 }};
 """
-
-curriculum_js_path = os.path.join(BASE_DIR, 'assets/js/curriculum_data.js')
-with open(curriculum_js_path, 'w', encoding='utf-8') as f:
-    f.write(js_content)
-print(f"Wrote {len(CURRICULUM)} chapters to assets/js/curriculum_data.js")
+    with open(curriculum_js_path, 'w', encoding='utf-8') as f:
+        f.write(js_content)
+    print(f"Wrote {len(CURRICULUM)} chapters to assets/js/curriculum_data.js")
 
 # Master HTML Template for all chapters
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -1030,65 +1028,66 @@ def categorize_chapter(ch):
     if 'economics' in s or 'geography' in s or 'earth' in t or 'resource' in t or 'palampur' in t or 'development' in t or 'credit' in t or 'money' in t or 'india' in t or 'globe' in t or 'map' in t or 'domain' in t or 'agriculture' in t or 'climate' in t or 'drainage' in t: return 'GEOGRAPHY_ECONOMICS'
     return 'DEFAULT'
 
-# Generate all 171 HTML files
-count = 0
-for ch in CURRICULUM:
-    category = categorize_chapter(ch)
-    data = CONTENT.get(category, CONTENT['DEFAULT'])
+if __name__ == '__main__':
+    # Generate all 171 HTML files
+    count = 0
+    for ch in CURRICULUM:
+        category = categorize_chapter(ch)
+        data = CONTENT.get(category, CONTENT['DEFAULT'])
 
-    full_path = os.path.join(BASE_DIR, ch['path'])
-    os.makedirs(os.path.dirname(full_path), exist_ok=True)
+        full_path = os.path.join(BASE_DIR, ch['path'])
+        os.makedirs(os.path.dirname(full_path), exist_ok=True)
 
-    lab_banner = ""
-    if data['lab']:
-        lab_banner = f"""
-    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
-      </div>
-      <a href="{data['lab']}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
-        Open 3D Lab ➔
-      </a>
-    </div>
-"""
+        lab_banner = ""
+        if data['lab']:
+            lab_banner = f"""
+        <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
+            <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
+          </div>
+          <a href="{data['lab']}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
+            Open 3D Lab ➔
+          </a>
+        </div>
+    """
 
-    is_a_correct = "true" if data['correct'] == 'A' else "false"
-    is_b_correct = "true" if data['correct'] == 'B' else "false"
-    fb_a = data['fb_good'] if data['correct'] == 'A' else data['fb_bad']
-    fb_b = data['fb_good'] if data['correct'] == 'B' else data['fb_bad']
+        is_a_correct = "true" if data['correct'] == 'A' else "false"
+        is_b_correct = "true" if data['correct'] == 'B' else "false"
+        fb_a = data['fb_good'] if data['correct'] == 'A' else data['fb_bad']
+        fb_b = data['fb_good'] if data['correct'] == 'B' else data['fb_bad']
 
-    html = HTML_TEMPLATE
-    replacements = {
-        '__ID__': ch['id'],
-        '__TITLE__': ch['title'],
-        '__GRADE_DISPLAY__': ch['gradeDisplay'],
-        '__GRADE_ID__': ch['grade'],
-        '__SUBJECT__': ch['subject'],
-        '__SUBJECT_TITLE__': ch['subject'].capitalize(),
-        '__CHAPTER_NUMBER__': ch['chapterNumber'],
-        '__PATH__': ch['path'],
-        '__XP__': str(ch['xp']),
-        '__LAB_BANNER__': lab_banner,
-        '__STORY_EN__': data['story_en'],
-        '__STORY_HINGLISH__': data['story_hinglish'],
-        '__STORY_HI__': data['story_hi'],
-        '__NCERT_OFFICIAL__': data['ncert_official'],
-        '__PY_CODE__': data['code'].strip(),
-        '__QUIZ_Q__': data['quiz_q'],
-        '__QUIZ_OPT_A__': data['opt_a'],
-        '__QUIZ_OPT_B__': data['opt_b'],
-        '__IS_A_CORRECT__': is_a_correct,
-        '__IS_B_CORRECT__': is_b_correct,
-        '__QUIZ_FB_A__': fb_a.replace("'", "\\'"),
-        '__QUIZ_FB_B__': fb_b.replace("'", "\\'")
-    }
+        html = HTML_TEMPLATE
+        replacements = {
+            '__ID__': ch['id'],
+            '__TITLE__': ch['title'],
+            '__GRADE_DISPLAY__': ch['gradeDisplay'],
+            '__GRADE_ID__': ch['grade'],
+            '__SUBJECT__': ch['subject'],
+            '__SUBJECT_TITLE__': ch['subject'].capitalize(),
+            '__CHAPTER_NUMBER__': ch['chapterNumber'],
+            '__PATH__': ch['path'],
+            '__XP__': str(ch['xp']),
+            '__LAB_BANNER__': lab_banner,
+            '__STORY_EN__': data['story_en'],
+            '__STORY_HINGLISH__': data['story_hinglish'],
+            '__STORY_HI__': data['story_hi'],
+            '__NCERT_OFFICIAL__': data['ncert_official'],
+            '__PY_CODE__': data['code'].strip(),
+            '__QUIZ_Q__': data['quiz_q'],
+            '__QUIZ_OPT_A__': data['opt_a'],
+            '__QUIZ_OPT_B__': data['opt_b'],
+            '__IS_A_CORRECT__': is_a_correct,
+            '__IS_B_CORRECT__': is_b_correct,
+            '__QUIZ_FB_A__': fb_a.replace("'", "\\'"),
+            '__QUIZ_FB_B__': fb_b.replace("'", "\\'")
+        }
 
-    for k, v in replacements.items():
-        html = html.replace(k, v)
+        for k, v in replacements.items():
+            html = html.replace(k, v)
 
-    with open(full_path, 'w', encoding='utf-8') as f:
-        f.write(html)
-    count += 1
+        with open(full_path, 'w', encoding='utf-8') as f:
+            f.write(html)
+        count += 1
 
-print(f"Generated all {count} chapter files with 3-language stories + NCERT textbook + Pyodide + Quiz + Resume tracking!")
+    print(f"Generated all {count} chapter files with 3-language stories + NCERT textbook + Pyodide + Quiz + Resume tracking!")

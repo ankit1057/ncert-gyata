@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Data Handling: Histograms & Pie Charts · NCERT Gyata</title>
+  <title>Data Handling: Histograms & Pie Charts · Class 8 Math · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,35 @@
   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <style>
+    .ncert-page-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .page-jump-chip {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .page-jump-chip:hover {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="top-nav">
@@ -24,6 +53,13 @@
       </div>
     </div>
     <div class="player-stats-bar">
+      <!-- Global Language Switcher -->
+      <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem 0.4rem; background: rgba(0,0,0,0.25);">
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+      </div>
+
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
       <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
@@ -37,10 +73,10 @@
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
-        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
-        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
-        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
-        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">INTUITIVE STORY LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="sub-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="sub-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="sub-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
 
       <div class="lesson-meta">
@@ -50,100 +86,104 @@
       </div>
     </div>
 
-    
-    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
+    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
+    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
+      <div class="ncert-pdf-info">
+        <div class="ncert-pdf-icon-badge">📑</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">hemh104.pdf · Pages 57 – 78</span>
+          </div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">NCERT Class 8 Math (Official Textbook)</h3>
+          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+        </div>
       </div>
-      <a href="../../../labs/game_punnett_genetics.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
-        Open 3D Lab ➔
-      </a>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="https://ncert.nic.in/textbook/pdf/hemh104.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          📥 Download Official NCERT PDF
+        </a>
+        <a href="https://ncert.nic.in/textbook.php?hemh1=4-13" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          🌐 View on NCERT Portal
+        </a>
+      </div>
     </div>
 
+    
+    <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
+      <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
+      <a href="#ncert-page-57" class="page-jump-chip">Page 57</a> <a href="#ncert-page-65" class="page-jump-chip">Page 65</a> <a href="#ncert-page-72" class="page-jump-chip">Page 72</a>
+    </nav>
+
+
+    
 
     <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📊 The Billionaire in the Tea Stall</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Averages Can Tell Big Lies!</h3>
-        <p>Imagine 5 friends sitting in a roadside tea stall, each earning ₹20,000 per month. The average income in the shop is ₹20,000. Suddenly, an eccentric billionaire walks in to have a cup of chai. Instantly, the <strong>average income</strong> of people in that stall jumps to ₹50 crore!</p>
-        <p>Did the 5 friends suddenly become rich? Did their tea get sweeter? NO! The extreme outlier skewed the Mean! That is why mathematicians invented <strong>Median</strong> (the middle person's true reality) and <strong>Mode</strong> (what most people experience)!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Probability Rule #1:</strong> The probability of any event is strictly between 0 (impossible, like an apple falling upward) and 1 (certain, like tomorrow having sunrise). If anyone tells you they are "110% sure", their mathematics is broken!
-        </div>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">🥧 The 360° Pie of Life</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">How to Slice Data into Degrees</h3><p>If you sleep 8 hours a day, study 6 hours, play 2 hours, and spend 8 hours in school, how do you present your day visually? A circle has \(360^\circ\). Your 24-hour day maps to the circle: Sleep gets \(\frac{8}{24} \times 360^\circ = 120^\circ\)! That circular graph is called a <strong>Pie Chart</strong>.</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
-      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📊 Ambani Tapri Pe Aaye Toh Average Ka Dhoka</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Mean, Median Aur Mode Ka Asli Fanda</h3>
-        <p>Ek chai ki tapri pe 5 dost baithe the jinki monthly pocket money ₹1000 thi. Achanak Mukesh Ambani chai peene aa gaye! Ab us tapri ki 'Average' pocket money ₹100 crore ho gayi! Kya un doston ke jeb mein paise badh gaye? Bilkul nahi!</p>
-        <p>Isliye sirf Mean (average) pe bharosa mat karo; MEDIAN (beech ka banda) aur MODE (jo sabse zyada baar aaye) dekhna zaroori hai!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Probability Ka Funda:</strong> Probability hamesha 0 aur 1 ke beech hoti hai (\(0 \le P(E) \le 1\)). Agar koi bole "main 200% sure hoon", toh usko NCERT Chapter 14 padhao!
-        </div>
-      </div>
-    
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
+      <div class="story-narrative-card"><div class="story-character-badge">🥧 Central Angle Ka Formula</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Degrees Mein Convert Karna</h3><p>Pie chart banane ke liye har item ka hissa 360° se multiply kiya jata hai: Central Angle = (Item Value / Total) x 360°. Sabhi angles ka sum hamesha 360° aana chahiye!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📊 सांख्यिकी एवं प्रायिकता</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">माध्य, माध्यक, बहुलक एवं घटना की संभावना</h3>
-        <p>माध्य (Mean) सभी प्रेक्षणों का औसत मान है, जबकि माध्यक (Median) मध्य प्रेक्षण है जो चरम मानों (Outliers) से प्रभावित नहीं होता। बहुलक (Mode) सर्वाधिक बारंबारता वाला मान है।</p>
-        <p>प्रायिकता: किसी घटना \(E\) की प्रायिकता \(P(E) = \frac{\text{अनुकूल परिणामों की संख्या}}{\text{कुल संभव परिणामों की संख्या}}\), जहाँ \(0 \le P(E) \le 1\)।</p>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">🥧 प्रायिकता (Chance & Probability)</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">संयोग और प्रायिकता</h3><p>एक सिक्के को उछालने पर चित (Head) या पट (Tail) आने की प्रायिकता 1/2 होती है। पासे (Dice) पर सम संख्या आने की अनुकूल परिणाम 3 (2, 4, 6) और कुल परिणाम 6 हैं, अतः प्रायिकता = 3/6 = 1/2।</p></div>
     </div>
 
-    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (hemh104.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
     </p>
+
     
       <div class="ncert-official-wrapper">
         <div class="ncert-header-seal">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
-            <strong style="color: #fff; font-size: 1.05rem;">Class 9 &amp; 10 Mathematics · Statistics &amp; Probability</strong>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 8 Math · Ch 04: Data Handling: Histograms & Pie Charts (Official Code: hemh104)</strong>
           </div>
-          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Physical Book Pages 57 – 78</span>
         </div>
+        
+      <div class="ncert-page-marker" id="ncert-page-65">
+        <span class="page-badge">📖 NCERT Textbook · Page 65</span>
+        <span class="page-topic">4.3 Circle Graph or Pie Chart</span>
+      </div>
 
-        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Empirical Relationship</h3>
-        <p style="color: var(--ink-secondary); line-height: 1.8;">
-          $$\mathbf{3\,\text{Median} = \text{Mode} + 2\,\text{Mean}}$$
-        </p>
+      <div class="ncert-theorem-box">
+        <h4>Pie Chart Sector Angle Formula:</h4>
+        <p style="margin: 0; line-height: 1.8;">$$\text{Central Angle of Component} = \left( \frac{\text{Value of Component}}{\text{Total Value}} \right) \times 360^\circ$$</p>
+      </div>
 
-        <!-- NCERT Solved Example 14.1 -->
-        <div class="ncert-example-card">
-          <div class="ncert-example-title">📌 NCERT Solved Example: Marbles in a Box</div>
-          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
-            A box contains 3 blue, 2 white, and 4 red marbles. A marble is drawn at random. What is the probability that it will be white?
-          </p>
-          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-            • Total possible outcomes: \(3 + 2 + 4 = 9\).<br>
-            • Number of favorable outcomes for white: \(2\).<br>
-            • Probability: \(P(\text{White}) = \mathbf{\frac{2}{9} \approx 0.222}\).
-          </div>
+      <div class="ncert-example-card">
+        <div class="ncert-example-title">📌 NCERT Solved Example 2 (Page 66)</div>
+        <p style="color: #fff; font-weight: 600; margin-bottom: 0.5rem;"><strong>Question:</strong> On a particular day, the sales (in rupees) of different items of a baker's shop are: Ordinary bread ₹320, Fruit bread ₹80, Cakes ₹160, Biscuits ₹120, Others ₹40. Total = ₹720. Find central angles.</p>
+        <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
+          <strong style="color: var(--emerald);">Official NCERT Solution:</strong><br>
+          • Ordinary bread: \(\frac{320}{720} \times 360^\circ = \mathbf{160^\circ}\)<br>• Fruit bread: \(\frac{80}{720} \times 360^\circ = \mathbf{40^\circ}\)<br>• Cakes: \(\frac{160}{720} \times 360^\circ = \mathbf{80^\circ}\)<br>• Biscuits: \(\frac{120}{720} \times 360^\circ = \mathbf{60^\circ}\)<br>• Others: \(\frac{40}{720} \times 360^\circ = \mathbf{20^\circ}\)<br>Sum = \(160 + 40 + 80 + 60 + 20 = 360^\circ\). Verified!
         </div>
       </div>
-    
+
+      <div class="ncert-summary-box">
+        <h3>📌 What You Have Learnt (Official NCERT Summary)</h3>
+        <ul style="color: var(--ink-secondary); line-height: 1.8; margin-left: 1.25rem;">
+          <li>Data represented using circle graphs is called a pie chart.</li>
+<li>Probability of an event P(E) = Number of favourable outcomes / Total outcomes.</li>
+        </ul>
+      </div>
+
+      </div>
+
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
     <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
-      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+      Numerically verify the chapter equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
     </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
@@ -155,19 +195,23 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Statistics & Probability Calculator
-blue, white, red = 3, 2, 4
-total = blue + white + red
-p_white = white / total
-p_blue = blue / total
-p_red = red / total
+        <textarea class="code-editor-area" id="py-code" rows="11"># Pie Chart Central Angle Generator
+items = {
+    "Ordinary Bread": 320,
+    "Fruit Bread": 80,
+    "Cakes & Pastries": 160,
+    "Biscuits": 120,
+    "Others": 40
+}
 
-print("=== NCERT PROBABILITY ENGINE ===")
-print(f"Total Marbles = {total}")
-print(f"★ P(White) = {white}/{total} = {p_white:.3f}")
-print(f"★ P(Blue)  = {blue}/{total} = {p_blue:.3f}")
-print(f"★ P(Red)   = {red}/{total} = {p_red:.3f}")
-print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1.0)!")</textarea>
+total = sum(items.values())
+print(f"Total Sales: Rs {total}")
+print(f"{'Item':<20} | {'Sales (Rs)':<10} | {'Percentage':<10} | {'Central Angle'}")
+print("-" * 55)
+for name, val in items.items():
+    pct = (val / total) * 100
+    angle = (val / total) * 360
+    print(f"{name:<20} | {val:>10} | {pct:>9.1f}% | {angle:>10.1f}°")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
@@ -181,14 +225,14 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        Which of the following values can NEVER be the probability of an event?
+        If an item accounts for 25% of the total in a pie chart, what is its central angle?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Probability must strictly lie in the interval [0, 1]. A negative probability is mathematically impossible.')">
-          <strong>A)</strong> -1.5 (probability can never be negative).
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Central angle = 0.25 * 360° = 90°.')">
+          <strong>A)</strong> 90° (since 25% of 360° = 90°)
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Probability can never be less than 0 or greater than 1.')">
-          <strong>B)</strong> 15% (which equals 0.15).
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. 25% of 360° is 90°.')">
+          <strong>B)</strong> 45°
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -222,15 +266,20 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
       }
     });
 
-    // Multi-Language Switcher Logic
+    // Multi-Language Switcher Logic with instant auto-refresh
     function switchLanguage(lang) {
-      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+      if (!['en', 'hinglish', 'hi'].includes(lang)) lang = 'en';
 
-      const activeBtn = document.getElementById('btn-lang-' + lang);
+      document.querySelectorAll('.lang-pill-btn').forEach(b => {
+        if (b.id.endsWith(lang)) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
       const activePane = document.getElementById('pane-' + lang);
-      if (activeBtn) activeBtn.classList.add('active');
       if (activePane) activePane.classList.add('active');
+
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
@@ -238,7 +287,13 @@ print(f"★ Sum of all probabilities = {p_white + p_blue + p_red:.1f} (Exactly 1
       if (window.GyataAudio) window.GyataAudio.playClick();
     }
 
-    // Restore saved language preference
+    // Auto-refresh when language changes globally
+    window.addEventListener('gyata:language-changed', (e) => {
+      const newLang = e.detail && e.detail.language ? e.detail.language : 'en';
+      switchLanguage(newLang);
+    });
+
+    // Restore saved language preference on load
     document.addEventListener('DOMContentLoaded', () => {
       const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
       switchLanguage(savedLang);

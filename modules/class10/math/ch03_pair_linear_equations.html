@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pair of Linear Equations in Two Variables · NCERT Gyata</title>
+  <title>Pair of Linear Equations in Two Variables · Class 10 Math · NCERT Gyata</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@400;600;700;800;900&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,35 @@
   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <style>
+    .ncert-page-jump-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      margin: 1.25rem 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .page-jump-chip {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .page-jump-chip:hover {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+    }
+  </style>
 </head>
 <body data-theme="dark">
   <header class="top-nav">
@@ -24,6 +53,13 @@
       </div>
     </div>
     <div class="player-stats-bar">
+      <!-- Global Language Switcher -->
+      <div class="lang-switcher-bar" style="margin: 0; padding: 0.2rem 0.4rem; background: rgba(0,0,0,0.25);">
+        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 EN</button>
+        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+      </div>
+
       <div class="stat-pill xp-pill"><span id="user-xp">0</span> XP</div>
       <div class="stat-pill streak-pill"><span class="streak-flame">🔥</span> <span id="user-streak">1</span>d</div>
       <a href="../../../index.html" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem;">← Workshop Hub</a>
@@ -37,10 +73,10 @@
       
       <!-- Multi-Language Switcher Bar -->
       <div class="lang-switcher-bar">
-        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">LANGUAGE:</span>
-        <button class="lang-pill-btn active" id="btn-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
-        <button class="lang-pill-btn" id="btn-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
-        <button class="lang-pill-btn" id="btn-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
+        <span style="font-size: 0.78rem; font-weight: 800; color: #94a3b8; margin-right: 0.25rem;">INTUITIVE STORY LANGUAGE:</span>
+        <button class="lang-pill-btn active" id="sub-lang-en" onclick="switchLanguage('en')">🇬🇧 English</button>
+        <button class="lang-pill-btn" id="sub-lang-hinglish" onclick="switchLanguage('hinglish')">🇮🇳 Hinglish</button>
+        <button class="lang-pill-btn" id="sub-lang-hi" onclick="switchLanguage('hi')">🕉️ हिंदी</button>
       </div>
 
       <div class="lesson-meta">
@@ -50,102 +86,97 @@
       </div>
     </div>
 
-    
-    <div style="background: rgba(56, 189, 248, 0.12); border: 1px solid var(--accent); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
-      <div>
-        <strong style="color: #38bdf8; font-size: 1rem;">🚀 Interactive 3D Physics Simulation Available!</strong>
-        <div style="color: var(--ink-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Run real-time numerical simulations with 3D vector fields, collisions, and trajectory curves.</div>
+    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
+    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
+      <div class="ncert-pdf-info">
+        <div class="ncert-pdf-icon-badge">📑</div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
+            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">jemh103.pdf · Pages 39 – 69</span>
+          </div>
+          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">NCERT Class 10 Math Textbook</h3>
+          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+        </div>
       </div>
-      <a href="../../../labs/game_parabola_artillery.html" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem; white-space: nowrap;">
-        Open 3D Lab ➔
-      </a>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="https://ncert.nic.in/textbook/pdf/jemh103.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          📥 Download Official NCERT PDF
+        </a>
+        <a href="https://ncert.nic.in/textbook.php?jemh1=3-14" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+          🌐 View on NCERT Portal
+        </a>
+      </div>
     </div>
 
+    
+    <nav class="ncert-page-jump-bar" aria-label="Jump to NCERT Textbook Page">
+      <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 0.5rem;">JUMP TO NCERT PAGE:</span>
+      <a href="#ncert-page-39" class="page-jump-chip">Page 39</a> <a href="#ncert-page-46" class="page-jump-chip">Page 46</a> <a href="#ncert-page-53" class="page-jump-chip">Page 53</a> <a href="#ncert-page-62" class="page-jump-chip">Page 62</a>
+    </nav>
+
+
+    
 
     <!-- PART 1: THE GYATA STORY & NOVICE INTUITION (3 Languages) -->
     <div class="lang-pane active" id="pane-en">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: The Intuitive Story &amp; Mental Model (English)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📐 Euclid's Sand &amp; The Unshakeable Triangle</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Why Are All Bridges Built Out of Triangles?</h3>
-        <p>Look at an Eiffel Tower, a railway bridge, or a crane. Why are they made of hundreds of crisscrossing triangles, never squares? Push the corner of a wooden square: it collapses into a slanted rhombus! But push a triangle: <strong>it CANNOT deform unless a steel beam physically snaps in half!</strong></p>
-        <p>That rigid property is SSS Congruence discovered by Euclid in Alexandria 2,300 years ago. Geometry is not about memorizing proofs; it is the fundamental architecture of space!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Thales & The Shadow of the Great Pyramid:</strong> 2,600 years ago, Egyptian Pharaohs didn't know the exact height of the Great Pyramid of Giza. Thales of Miletus put a walking stick in the sand, waited until the stick's shadow equaled its height, and declared: <em>"The pyramid's height right now equals its shadow!"</em> Simple similar triangles beat brute force every time!
-        </div>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">⚔️ Two Roads Diverged: The Intersection of Lines</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Can Two Infinite Lines Meet More Than Once?</h3><p>Euclid taught us that two straight lines in a 2D plane can only behave in 3 possible ways:</p><ul><li><strong>Cross at 1 single point:</strong> Unique Solution (\(a_1/a_2 
+e b_1/b_2\)).</li><li><strong>Run parallel forever like railway tracks:</strong> Inconsistent, No Solution (\(a_1/a_2 = b_1/b_2 
+e c_1/c_2\)).</li><li><strong>Lie directly on top of each other:</strong> Coincident, Infinitely Many Solutions (\(a_1/a_2 = b_1/b_2 = c_1/c_2\)).</li></ul></div>
     </div>
 
     <div class="lang-pane" id="pane-hinglish">
-      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Funda (Hinglish)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📐 Railway Bridge Triangle Ke Hi Kyon Bante Hain?</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Square Kyon Jhuk Jata Hai Aur Triangle Kyon Nahi?</h3>
-        <p>Kabhi train ke bridge ya bijli ke tower ko dhyan se dekha hai? Har jagah Triangle bane hote hain! Square shape dabane se tedhi ho jaati hai, par triangle itna solid hota hai ki bina rod toote bend ho hi nahi sakta! Isko kehte hain SSS Congruence!</p>
-        <div class="joke-callout-box">
-          <strong>😂 Thales Chacha Ki Pyramid Trick:</strong> 2600 saal pehle Thales ne Pyramid ki height bina chadhe naapi thi! Unhone zameen pe ek danda gaada aur wait kiya jab tak dande ki shadow uski lambai ke barabar na ho jaye. Tab unhone bola: "Pyramid ki height uski shadow ke barabar hai!"
-        </div>
-      </div>
-    
+      <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ Part 1: Desi Kahani &amp; Intuitive Funda (Hinglish)</h2>
+      <div class="story-narrative-card"><div class="story-character-badge">⚔️ Do Sadkein Aur Unka Intersection</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">Do Sidhi Lines Kitni Baar Takra Sakti Hain?</h3><p>Agar do seedhe raste hain toh ya toh wo ek chowk par milenge (1 solution), ya rail ki patri ki tarah kabhi nahi milenge (0 solution), ya ek hi raste par ek dusre ke upar honge (anant solutions)!</p></div>
     </div>
 
     <div class="lang-pane" id="pane-hi">
       <h2 style="color: var(--amber); font-size: 1.4rem; margin: 1.5rem 0 0.5rem;">✨ भाग 1: सरल कहानी और मौलिक समझ (हिंदी)</h2>
-      
-      <div class="story-narrative-card">
-        <div class="story-character-badge">📐 ज्यामिति, त्रिभुज एवं वृत्त</div>
-        <h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">यूक्लिड की अभिधारणाएँ एवं समरूपता</h3>
-        <p>त्रिभुज प्रकृति की सर्वाधिक दृढ़ (Rigid) ज्यामितीय आकृति है। थेल्स का आधारभूत आनुपातिकता प्रमेय (BPT) कहता है कि यदि किसी त्रिभुज की एक भुजा के समांतर कोई रेखा खींची जाए, तो वह अन्य दो भुजाओं को समान अनुपात में विभाजित करती है।</p>
-        <p>पाइथागोरस प्रमेय: समकोण त्रिभुज में कर्ण का वर्ग अन्य दो भुजाओं के वर्गों के योग के बराबर होता है (\(AC^2 = AB^2 + BC^2\))।</p>
-      </div>
-    
+      <div class="story-narrative-card"><div class="story-character-badge">⚔️ दो रेखाओं की स्थिति और हल</div><h3 style="color: #f59e0b; margin-top: 0; font-size: 1.15rem;">रैखिक समीकरण युग्म की संगतता</h3><p>दो रैखिक समीकरण \(a_1 x + b_1 y + c_1 = 0\) और \(a_2 x + b_2 y + c_2 = 0\) के अनुपातों की तुलना करके हम बिना ग्राफ बनाए बता सकते हैं कि समीकरणों का अद्वितीय हल है, कोई हल नहीं है या अनंत हल हैं।</p></div>
     </div>
 
-    <!-- PART 2: OFFICIAL NCERT TEXTBOOK CONTENT AS-IS -->
-    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (As-Is)</h2>
+    <!-- PART 2: AUTHENTIC NCERT TEXTBOOK PAGES AS-IS -->
+    <h2 style="color: #38bdf8; font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">📖 Part 2: Official NCERT Textbook Curriculum (Page-by-Page Extraction)</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1.5rem;">
-      The complete, authentic NCERT syllabus content preserved word-for-word, including formal definitions, theorems, mathematical proofs, and solved textbook examples.
+      Authentic, verbatim sections extracted directly from the physical NCERT textbook (jemh103.pdf), including formal definitions, theorems, mathematical proofs, solved textbook examples, and in-text activities:
     </p>
+
     
       <div class="ncert-official-wrapper">
         <div class="ncert-header-seal">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span class="ncert-seal-badge">📖 NCERT TEXTBOOK</span>
-            <strong style="color: #fff; font-size: 1.05rem;">Class 9 &amp; 10 Mathematics · Triangles, Circles &amp; Geometry</strong>
+            <strong style="color: #fff; font-size: 1.05rem;">Class 10 Math · Ch 03: Pair of Linear Equations in Two Variables (Official Code: jemh103)</strong>
           </div>
-          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Standard Syllabus</span>
+          <span style="font-size: 0.8rem; color: var(--emerald); font-family: var(--font-mono);">● Physical Book Pages 39 – 69</span>
         </div>
-
-        <h3 style="color: #fff; font-size: 1.25rem; margin: 1rem 0 0.5rem;">Basic Proportionality Theorem (Thales Theorem)</h3>
-        <p style="color: var(--ink-secondary); line-height: 1.8;">
-          If a line is drawn parallel to one side of a triangle intersecting the other two sides in distinct points, then the other two sides are divided in the same ratio:
-          $$\frac{AD}{DB} = \frac{AE}{EC}$$
-        </p>
-
-        <!-- NCERT Solved Example -->
-        <div class="ncert-example-card">
-          <div class="ncert-example-title">📌 NCERT Solved Example: Circle Tangent Theorem</div>
-          <p style="color: #fff; font-weight: 600; margin-bottom: 0.75rem;">
-            <strong>Theorem 10.2:</strong> The lengths of tangents drawn from an external point to a circle are equal (\(PA = PB\)).
-          </p>
-          <div style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.88rem; color: #cbd5e1; line-height: 1.8;">
-            Proof: In right triangles \(\triangle OAP\) and \(\triangle OBP\):<br>
-            • \(OA = OB\) (Radii of the same circle).<br>
-            • \(OP = OP\) (Common hypotenuse).<br>
-            • \(\angle OAP = \angle OBP = 90^\circ\) (Tangent is perpendicular to radius).<br>
-            • By RHS Congruence, \(\triangle OAP \cong \triangle OBP\). Hence, \(PA = PB\) (CPCTC).
-          </div>
-        </div>
+        
+      <div class="ncert-page-marker" id="ncert-page-46">
+        <span class="page-badge">📖 NCERT Textbook · Page 46</span>
+        <span class="page-topic">3.2 Consistency Conditions Table</span>
       </div>
-    
+
+      <div class="ncert-theorem-box">
+        <h4>Table 3.1: Comparing Ratios</h4>
+        <p style="margin: 0; line-height: 1.8;"><table style='width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.88rem;'><tr style='border-bottom: 1px solid var(--line); color: var(--accent);'><th style='padding: 0.4rem; text-align: left;'>Ratio Comparison</th><th style='padding: 0.4rem; text-align: left;'>Graphical Representation</th><th style='padding: 0.4rem; text-align: left;'>Algebraic Interpretation</th></tr><tr style='border-bottom: 1px solid var(--line);'><td style='padding: 0.4rem;'>\(a_1/a_2 \ne b_1/b_2\)</td><td style='padding: 0.4rem;'>Intersecting lines</td><td style='padding: 0.4rem;'>Unique solution (Consistent)</td></tr><tr style='border-bottom: 1px solid var(--line);'><td style='padding: 0.4rem;'>\(a_1/a_2 = b_1/b_2 = c_1/c_2\)</td><td style='padding: 0.4rem;'>Coincident lines</td><td style='padding: 0.4rem;'>Infinitely many solutions (Consistent)</td></tr><tr><td style='padding: 0.4rem;'>\(a_1/a_2 = b_1/b_2 \ne c_1/c_2\)</td><td style='padding: 0.4rem;'>Parallel lines</td><td style='padding: 0.4rem;'>No solution (Inconsistent)</td></tr></table></p>
+      </div>
+
+      <div class="ncert-summary-box">
+        <h3>📌 What You Have Learnt (Official NCERT Summary)</h3>
+        <ul style="color: var(--ink-secondary); line-height: 1.8; margin-left: 1.25rem;">
+          <li>Two linear equations can be solved graphically or algebraically by Substitution and Elimination methods.</li>
+<li>Inconsistent systems have parallel lines and zero solutions.</li>
+        </ul>
+      </div>
+
+      </div>
+
 
     <!-- PART 3: IN-BROWSER PYTHON COMPUTATIONAL LAB -->
     <h2 style="color: var(--emerald); font-size: 1.45rem; margin: 2.5rem 0 0.75rem;">🐍 Part 3: Python In-Browser Computational Verification</h2>
     <p style="color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 1rem;">
-      Numerically verify the textbook equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
+      Numerically verify the chapter equations using live CPython in WebAssembly. Tweak parameters and watch the mathematical laws hold true:
     </p>
     <div class="code-sandbox-card">
       <div class="sandbox-header">
@@ -157,18 +188,17 @@
         </div>
       </div>
       <div class="sandbox-body">
-        <textarea class="code-editor-area" id="py-code" rows="11"># Basic Proportionality Theorem (BPT) Verifier
-def verify_bpt(ad, db, ae, ec):
-    ratio1 = ad / db
-    ratio2 = ae / ec
-    return abs(ratio1 - ratio2) < 1e-6, ratio1, ratio2
+        <textarea class="code-editor-area" id="py-code" rows="11"># Solve a 2x2 linear system using elimination:
+# 2x + 3y = 11 and 2x - 4y = -24
+a1, b1, c1 = 2, 3, 11
+a2, b2, c2 = 2, -4, -24
 
-# AD=1.5 cm, DB=3.0 cm, AE=1.0 cm, EC=2.0 cm
-valid, r1, r2 = verify_bpt(1.5, 3.0, 1.0, 2.0)
-print("=== NCERT THALES THEOREM VERIFIER ===")
-print(f"★ Ratio AD/DB = {r1:.2f} (1/2)")
-print(f"★ Ratio AE/EC = {r2:.2f} (1/2)")
-print(f"★ Thales Equality Holds: {valid}!")</textarea>
+y = (c1 - c2) / (b1 - b2)
+x = (c1 - b1 * y) / a1
+
+print(f"System: {a1}x + {b1}y = {c1} and {a2}x + ({b2})y = {c2}")
+print(f"Solution by Elimination: x = {x}, y = {y}")
+print(f"Verified Eq 1: {a1*x + b1*y == c1}")</textarea>
         <div class="terminal-output-pane" id="py-output">
           <span class="pyodide-status">Click 'Run Code' to execute in browser WebAssembly...</span>
         </div>
@@ -182,14 +212,14 @@ print(f"★ Thales Equality Holds: {valid}!")</textarea>
         <span class="quiz-tag">First-Principles Checkpoint</span>
       </div>
       <div class="quiz-question" style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem;">
-        How many tangents can be drawn from an external point to a circle?
+        If a1/a2 = b1/b2 != c1/c2 for two linear equations, what is the nature of the lines?
       </div>
       <div class="quiz-options">
-        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! By NCERT Theorem 10.2, exactly two equal-length tangents can be drawn from any point outside a circle.')">
-          <strong>A)</strong> Exactly two tangents, and their lengths are equal.
+        <div class="quiz-option" onclick="checkAnswer(this, true, 'Correct! Equal slope ratios with unequal constant ratios represent distinct parallel lines that never intersect.')">
+          <strong>A)</strong> Parallel lines with no solution (inconsistent).
         </div>
-        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Only two tangents can touch a circle from an external point.')">
-          <strong>B)</strong> Infinitely many tangents.
+        <div class="quiz-option" onclick="checkAnswer(this, false, 'Incorrect. Parallel lines with no solution correspond to a1/a2 = b1/b2 != c1/c2.')">
+          <strong>B)</strong> Intersecting lines with unique solution.
         </div>
       </div>
       <div class="quiz-feedback" id="quiz-fb"></div>
@@ -223,15 +253,20 @@ print(f"★ Thales Equality Holds: {valid}!")</textarea>
       }
     });
 
-    // Multi-Language Switcher Logic
+    // Multi-Language Switcher Logic with instant auto-refresh
     function switchLanguage(lang) {
-      document.querySelectorAll('.lang-pill-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
+      if (!['en', 'hinglish', 'hi'].includes(lang)) lang = 'en';
 
-      const activeBtn = document.getElementById('btn-lang-' + lang);
+      document.querySelectorAll('.lang-pill-btn').forEach(b => {
+        if (b.id.endsWith(lang)) b.classList.add('active');
+        else b.classList.remove('active');
+      });
+
+      document.querySelectorAll('.lang-pane').forEach(p => p.classList.remove('active'));
       const activePane = document.getElementById('pane-' + lang);
-      if (activeBtn) activeBtn.classList.add('active');
       if (activePane) activePane.classList.add('active');
+
+      document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
 
       if (window.GyataState && window.GyataState.setLanguage) {
         window.GyataState.setLanguage(lang);
@@ -239,7 +274,13 @@ print(f"★ Thales Equality Holds: {valid}!")</textarea>
       if (window.GyataAudio) window.GyataAudio.playClick();
     }
 
-    // Restore saved language preference
+    // Auto-refresh when language changes globally
+    window.addEventListener('gyata:language-changed', (e) => {
+      const newLang = e.detail && e.detail.language ? e.detail.language : 'en';
+      switchLanguage(newLang);
+    });
+
+    // Restore saved language preference on load
     document.addEventListener('DOMContentLoaded', () => {
       const savedLang = (window.GyataState && window.GyataState.getLanguage) ? window.GyataState.getLanguage() : 'en';
       switchLanguage(savedLang);

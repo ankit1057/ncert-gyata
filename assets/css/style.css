@@ -803,6 +803,109 @@ footer.site-footer {
   border-top: 1px solid var(--line);
 }
 
+/* Official NCERT PDF Reader & Authentic Textbook Styles */
+.ncert-pdf-portal-card {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin: 1.5rem 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.12);
+}
+
+.ncert-pdf-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ncert-pdf-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(2, 132, 199, 0.2);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.ncert-page-marker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 4px solid var(--accent);
+  padding: 0.5rem 1rem;
+  margin: 2rem 0 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.ncert-page-marker .page-badge {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ncert-theorem-box {
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  color: var(--ink);
+}
+
+.ncert-theorem-box h4 {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.ncert-activity-box {
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-left: 5px solid var(--amber);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.ncert-activity-box h4 {
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.ncert-summary-box {
+  background: rgba(16, 185, 129, 0.07);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ncert-summary-box h3 {
+  color: var(--emerald);
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
 /* Responsive Adaptations
    ========================================================================== */
 @media (max-width: 820px) {
