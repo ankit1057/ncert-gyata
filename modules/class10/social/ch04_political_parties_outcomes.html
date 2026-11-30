@@ -86,26 +86,26 @@
       </div>
     </div>
 
-    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
-    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
-      <div class="ncert-pdf-info">
-        <div class="ncert-pdf-icon-badge">📑</div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
-            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">jess404.pdf · Pages 71 – 100</span>
-          </div>
-          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">NCERT Class 10 Social Textbook</h3>
-          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+    <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
+    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+      <div class="ncert-pdf-header-bar">
+        <div class="ncert-pdf-title-group">
+          <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
+          <strong style="color: #fff; font-size: 1.05rem;">NCERT Class 10 Social Textbook · Pol Sci 04: Political Parties & Outcomes of Democracy</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: Pages 71 – 100</span>
+          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
         </div>
       </div>
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="https://ncert.nic.in/textbook/pdf/jess404.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-          📥 Download Official NCERT PDF
-        </a>
-        <a href="https://ncert.nic.in/textbook.php?jess4=4-8" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-          🌐 View on NCERT Portal
-        </a>
+
+      <!-- Live In-Page PDF Frame Embed -->
+      <div class="ncert-pdf-viewer-frame-wrap">
+        <object data="../../../assets/textbooks/jess404.pdf" type="application/pdf" class="ncert-embedded-pdf-object" width="100%" height="820px">
+          <iframe src="../../../assets/textbooks/jess404.pdf" class="ncert-embedded-pdf-iframe" width="100%" height="820px" style="border: none;">
+            <p style="padding: 2rem; color: var(--ink-secondary); text-align: center;">Your browser does not support inline PDF rendering. The full textbook curriculum is extracted in detail below.</p>
+          </iframe>
+        </object>
       </div>
     </div>
 

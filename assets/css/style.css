@@ -803,7 +803,55 @@ footer.site-footer {
   border-top: 1px solid var(--line);
 }
 
-/* Official NCERT PDF Reader & Authentic Textbook Styles */
+/* Official NCERT PDF Embedded In-Page Viewer (Zero Hyperlinks, Pure In-Page Reading) */
+.ncert-embedded-pdf-container {
+  background: #0b1120;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: var(--radius-lg);
+  margin: 1.75rem 0 2.5rem;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.15);
+}
+
+.ncert-pdf-header-bar {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ncert-pdf-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ncert-pdf-viewer-frame-wrap {
+  width: 100%;
+  height: 820px;
+  background: #1e293b;
+  position: relative;
+}
+
+.ncert-embedded-pdf-object,
+.ncert-embedded-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .ncert-pdf-viewer-frame-wrap {
+    height: 580px;
+  }
+}
+
 .ncert-pdf-portal-card {
   background: linear-gradient(135deg, rgba(2, 132, 199, 0.12) 0%, rgba(15, 23, 42, 0.75) 100%);
   border: 1px solid rgba(56, 189, 248, 0.3);

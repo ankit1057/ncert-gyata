@@ -100,26 +100,26 @@ CHAPTER_TEMPLATE = """<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- OFFICIAL NCERT PDF DOWNLOAD & PORTAL CARD -->
-    <div class="ncert-pdf-portal-card" role="region" aria-label="Official NCERT PDF Resources">
-      <div class="ncert-pdf-info">
-        <div class="ncert-pdf-icon-badge">📑</div>
-        <div>
-          <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="ncert-seal-badge">OFFICIAL NCERT TEXTBOOK</span>
-            <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent);">__PDF_CODE__.pdf · __PDF_PAGES__</span>
-          </div>
-          <h3 style="color: #fff; font-size: 1.1rem; margin: 0.35rem 0 0.15rem;">__OFFICIAL_BOOK_TITLE__</h3>
-          <p style="color: var(--ink-secondary); font-size: 0.82rem; margin: 0;">National Council of Educational Research and Training · Authentic NCERT Textbook Edition</p>
+    <!-- OFFICIAL NCERT EMBEDDED TEXTBOOK VIEWER (ZERO HYPERLINKS, 100% IN-PAGE) -->
+    <div class="ncert-embedded-pdf-container" role="region" aria-label="Official NCERT Embedded Textbook">
+      <div class="ncert-pdf-header-bar">
+        <div class="ncert-pdf-title-group">
+          <span class="ncert-seal-badge">📖 OFFICIAL NCERT TEXTBOOK</span>
+          <strong style="color: #fff; font-size: 1.05rem;">__OFFICIAL_BOOK_TITLE__ · __CHAPTER_NUMBER__: __TITLE__</strong>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);">Physical Book: __PDF_PAGES__</span>
+          <span style="background: rgba(16, 185, 129, 0.15); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 700;">✓ In-Page Embedded PDF</span>
         </div>
       </div>
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="https://ncert.nic.in/textbook/pdf/__PDF_CODE__.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-          📥 Download Official NCERT PDF
-        </a>
-        <a href="__PORTAL_URL__" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">
-          🌐 View on NCERT Portal
-        </a>
+
+      <!-- Live In-Page PDF Frame Embed -->
+      <div class="ncert-pdf-viewer-frame-wrap">
+        <object data="../../../assets/textbooks/__PDF_CODE__.pdf" type="application/pdf" class="ncert-embedded-pdf-object" width="100%" height="820px">
+          <iframe src="../../../assets/textbooks/__PDF_CODE__.pdf" class="ncert-embedded-pdf-iframe" width="100%" height="820px" style="border: none;">
+            <p style="padding: 2rem; color: var(--ink-secondary); text-align: center;">Your browser does not support inline PDF rendering. The full textbook curriculum is extracted in detail below.</p>
+          </iframe>
+        </object>
       </div>
     </div>
 
